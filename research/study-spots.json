@@ -1,0 +1,1920 @@
+[
+ {
+  "id": "ikb-ridington-room",
+  "name": "Ridington Room (Irving K. Barber)",
+  "building": "Irving K. Barber Learning Centre",
+  "buildingCode": "IKB",
+  "floor": "1",
+  "category": "library",
+  "lat": 49.2674,
+  "lng": -123.2528,
+  "coordsConfidence": "high",
+  "address": "1961 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "quiet",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": true,
+  "vibe": "Grand 'Harry Potter' reading hall with vaulted ceilings and long wooden tables in the heritage 1925 library core.",
+  "tags": [
+   "heritage",
+   "natural-light",
+   "iconic",
+   "fills-fast-exams"
+  ],
+  "zone": "central",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Irving_K._Barber_Learning_Centre",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://library.ubc.ca/branches-libraries/irving-k-barber-learning-centre"
+  ]
+ },
+ {
+  "id": "ikb-chapman-learning-commons",
+  "name": "Chapman Learning Commons",
+  "building": "Irving K. Barber Learning Centre",
+  "buildingCode": "IKB",
+  "floor": "2",
+  "category": "commons",
+  "lat": 49.2674,
+  "lng": -123.25285,
+  "coordsConfidence": "high",
+  "address": "1961 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check learningcommons.ubc.ca / library hours; usually open with IKB"
+  },
+  "noiseLevel": "moderate",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "in-building",
+  "accessible": true,
+  "vibe": "Open collaborative hub with tutoring, writing help and group tables; hums with activity.",
+  "tags": [
+   "group-work",
+   "tutoring",
+   "power-outlets"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Irving_K._Barber_Learning_Centre",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://learningcommons.ubc.ca/"
+  ]
+ },
+ {
+  "id": "ikb-3rd-floor-silent",
+  "name": "IKB Level 3 silent study",
+  "building": "Irving K. Barber Learning Centre",
+  "buildingCode": "IKB",
+  "floor": "3",
+  "category": "library",
+  "lat": 49.26742,
+  "lng": -123.25275,
+  "coordsConfidence": "high",
+  "address": "1961 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "silent",
+  "seating": "medium",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Hushed upper-level carrels for deep exam focus; floor assignment should be verified on the IKB floor map.",
+  "tags": [
+   "silent",
+   "carrels",
+   "verify-floor"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Irving_K._Barber_Learning_Centre",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/"
+  ]
+ },
+ {
+  "id": "ikb-rare-books",
+  "name": "Rare Books & Special Collections reading room",
+  "building": "Irving K. Barber Learning Centre",
+  "buildingCode": "IKB",
+  "floor": "1",
+  "category": "library",
+  "lat": 49.26738,
+  "lng": -123.25272,
+  "coordsConfidence": "medium",
+  "address": "1961 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Appointment/limited hours; see rbsc.library.ubc.ca"
+  },
+  "noiseLevel": "silent",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": true,
+  "food": "none",
+  "accessible": true,
+  "vibe": "Tucked-away archive reading room where you handle historic books; pencil-only, ID required.",
+  "tags": [
+   "silent",
+   "archive",
+   "appointment",
+   "hidden"
+  ],
+  "zone": "central",
+  "rarity": "legendary",
+  "sources": [
+   "https://library.ubc.ca/rbsc"
+  ]
+ },
+ {
+  "id": "ikb-ikes-cafe",
+  "name": "Ike's Cafe",
+  "building": "Irving K. Barber Learning Centre",
+  "buildingCode": "IKB",
+  "floor": "1",
+  "category": "cafe",
+  "lat": 49.26745,
+  "lng": -123.2529,
+  "coordsConfidence": "medium",
+  "address": "1961 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Weekdays daytime; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Library-lobby coffee stop for fuel between study blocks; seats vanish at peak.",
+  "tags": [
+   "coffee",
+   "snacks"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Irving_K._Barber_Learning_Centre"
+  ]
+ },
+ {
+  "id": "ikb-library-garden",
+  "name": "Library Garden (outside IKB)",
+  "building": "Irving K. Barber Learning Centre",
+  "buildingCode": "IKB",
+  "floor": null,
+  "category": "outdoor",
+  "lat": 49.26762,
+  "lng": -123.2533,
+  "coordsConfidence": "medium",
+  "address": "East Mall, Vancouver, BC",
+  "hours": {
+   "note": "Always accessible outdoors"
+  },
+  "noiseLevel": "quiet",
+  "seating": "medium",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": true,
+  "vibe": "Landscaped garden courtyard beside the library with benches for sunny-day reading.",
+  "tags": [
+   "outdoor",
+   "natural-light",
+   "24h"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "koerner-basement",
+  "name": "Koerner Library basement",
+  "building": "Walter C. Koerner Library",
+  "buildingCode": "KOER",
+  "floor": "Basement",
+  "category": "library",
+  "lat": 49.26645,
+  "lng": -123.25523,
+  "coordsConfidence": "medium",
+  "address": "1958 Main Mall, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "silent",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Deep-quiet subterranean workstations praised by students as ultra-focused with comfy chairs.",
+  "tags": [
+   "silent",
+   "carrels",
+   "power-outlets",
+   "focus"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/koerner-library",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/"
+  ]
+ },
+ {
+  "id": "koerner-upper-floors",
+  "name": "Koerner Library upper floors",
+  "building": "Walter C. Koerner Library",
+  "buildingCode": "KOER",
+  "floor": "4-6",
+  "category": "library",
+  "lat": 49.26647,
+  "lng": -123.25525,
+  "coordsConfidence": "medium",
+  "address": "1958 Main Mall, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "quiet",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Bright upper floors with window desks and long-term cubbies; reliably calm outside exam crunch.",
+  "tags": [
+   "natural-light",
+   "views",
+   "group-rooms"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/koerner-library",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/"
+  ]
+ },
+ {
+  "id": "koerner-learning-commons",
+  "name": "Koerner Level 1 and Learning Commons",
+  "building": "Walter C. Koerner Library",
+  "buildingCode": "KOER",
+  "floor": "1",
+  "category": "commons",
+  "lat": 49.26643,
+  "lng": -123.25518,
+  "coordsConfidence": "medium",
+  "address": "1958 Main Mall, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Busy entry floor with tables and computers; good for between-class work.",
+  "tags": [
+   "computers",
+   "group-work"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/koerner-library"
+  ]
+ },
+ {
+  "id": "woodward-basement",
+  "name": "Woodward Library basement",
+  "building": "Woodward Biomedical Library",
+  "buildingCode": "WOOD",
+  "floor": "Basement",
+  "category": "library",
+  "lat": 49.2646,
+  "lng": -123.2467,
+  "coordsConfidence": "medium",
+  "address": "2198 Health Sciences Mall, Vancouver, BC V6T 1Z3",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "silent",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Underrated, mostly empty lower level beloved by med and sci students for peaceful cramming.",
+  "tags": [
+   "silent",
+   "underrated",
+   "power-outlets"
+  ],
+  "zone": "east",
+  "rarity": "rare",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/woodward-library",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/"
+  ]
+ },
+ {
+  "id": "woodward-upper-floors",
+  "name": "Woodward Library upper floors",
+  "building": "Woodward Biomedical Library",
+  "buildingCode": "WOOD",
+  "floor": "2-3",
+  "category": "library",
+  "lat": 49.26462,
+  "lng": -123.24672,
+  "coordsConfidence": "medium",
+  "address": "2198 Health Sciences Mall, Vancouver, BC V6T 1Z3",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "quiet",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Quiet study tables with a clinical-science crowd and reliable rooms.",
+  "tags": [
+   "quiet",
+   "group-rooms",
+   "health-sciences"
+  ],
+  "zone": "east",
+  "rarity": "common",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/woodward-library"
+  ]
+ },
+ {
+  "id": "xwi7xwa-library",
+  "name": "Xwi7xwa Library",
+  "building": "Xwi7xwa Library (First Nations House of Learning)",
+  "buildingCode": "XWI",
+  "floor": "1",
+  "category": "library",
+  "lat": 49.26738,
+  "lng": -123.2576,
+  "coordsConfidence": "medium",
+  "address": "1985 West Mall, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; shorter hours than main branches"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": true,
+  "vibe": "Indigenous-focused branch in a cedar-and-glass building with a warm, community feel.",
+  "tags": [
+   "indigenous",
+   "cultural",
+   "cozy",
+   "hidden"
+  ],
+  "zone": "west",
+  "rarity": "legendary",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/xwi7xwa-library"
+  ]
+ },
+ {
+  "id": "music-library",
+  "name": "Music Library",
+  "building": "Music Building",
+  "buildingCode": "MUSC",
+  "floor": "Level 1",
+  "category": "library",
+  "lat": 49.26825,
+  "lng": -123.2559,
+  "coordsConfidence": "medium",
+  "address": "6361 Memorial Road, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Small, calm listening-and-score library near the Chan Centre side of campus.",
+  "tags": [
+   "quiet",
+   "small",
+   "music"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/music-library"
+  ]
+ },
+ {
+  "id": "law-library",
+  "name": "Allard Law Library (Reid Collection)",
+  "building": "Peter A. Allard School of Law",
+  "buildingCode": "LAW",
+  "floor": "2",
+  "category": "library",
+  "lat": 49.2699,
+  "lng": -123.2531,
+  "coordsConfidence": "medium",
+  "address": "1822 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check source; law-student priority at times"
+  },
+  "noiseLevel": "quiet",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Professional law library with a serious, suited-up focus.",
+  "tags": [
+   "quiet",
+   "law",
+   "group-rooms"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/law-library"
+  ]
+ },
+ {
+  "id": "education-library",
+  "name": "Education Library",
+  "building": "Neville Scarfe Building",
+  "buildingCode": "SCRF",
+  "floor": "Ground",
+  "category": "library",
+  "lat": 49.26425,
+  "lng": -123.2549,
+  "coordsConfidence": "medium",
+  "address": "2125 Main Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "quiet",
+  "seating": "medium",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Typically quiet and seldom busy; a good fallback when IKB is packed.",
+  "tags": [
+   "quiet",
+   "underrated"
+  ],
+  "zone": "central",
+  "rarity": "rare",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/education-library",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/"
+  ]
+ },
+ {
+  "id": "asian-library",
+  "name": "Asian Library",
+  "building": "Asian Centre",
+  "buildingCode": "ASIA",
+  "floor": "Level 1",
+  "category": "library",
+  "lat": 49.2669,
+  "lng": -123.2588,
+  "coordsConfidence": "medium",
+  "address": "1871 West Mall, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "quiet",
+  "seating": "medium",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Serene library beside Nitobe Garden with East Asian collections and an old-world hush.",
+  "tags": [
+   "quiet",
+   "cultural",
+   "near-garden"
+  ],
+  "zone": "west",
+  "rarity": "rare",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/asian-library"
+  ]
+ },
+ {
+  "id": "david-lam-library",
+  "name": "David Lam Management Research Library",
+  "building": "Henry Angus Building",
+  "buildingCode": "ANGU",
+  "floor": "Level 1",
+  "category": "library",
+  "lat": 49.2648,
+  "lng": -123.2531,
+  "coordsConfidence": "medium",
+  "address": "2053 Main Mall, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check library.ubc.ca/hours; term hours typically ~8am-10pm weekdays, shorter weekends; extended during exams"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Business-school library with a polished feel and bookable group rooms.",
+  "tags": [
+   "quiet",
+   "group-rooms",
+   "business"
+  ],
+  "zone": "central",
+  "rarity": "rare",
+  "sources": [
+   "https://library.ubc.ca/branches-libraries/david-lam-library"
+  ]
+ },
+ {
+  "id": "ams-nest-main",
+  "name": "AMS Student Nest main concourse",
+  "building": "AMS Student Nest",
+  "buildingCode": "NEST",
+  "floor": "Level 2-3",
+  "category": "commons",
+  "lat": 49.26688,
+  "lng": -123.25003,
+  "coordsConfidence": "high",
+  "address": "6133 University Blvd, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check ams.ubc.ca; building generally open daily into evening"
+  },
+  "noiseLevel": "social",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "in-building",
+  "accessible": true,
+  "vibe": "Student hub with food courts and big tables; buzzy and rarely quiet but always full of people.",
+  "tags": [
+   "food",
+   "social",
+   "group-work",
+   "power-outlets"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://www.ams.ubc.ca/",
+   "https://en.wikipedia.org/wiki/Student_Union_Building_(UBC)"
+  ]
+ },
+ {
+  "id": "ams-nest-upper-lounges",
+  "name": "AMS Nest upper-level lounges",
+  "building": "AMS Student Nest",
+  "buildingCode": "NEST",
+  "floor": "Level 3-4",
+  "category": "commons",
+  "lat": 49.26692,
+  "lng": -123.25,
+  "coordsConfidence": "medium",
+  "address": "6133 University Blvd, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check ams.ubc.ca"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Calmer lounge corners above the concourse with big windows.",
+  "tags": [
+   "natural-light",
+   "group-rooms"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://www.ams.ubc.ca/"
+  ]
+ },
+ {
+  "id": "life-building",
+  "name": "UBC Life Building",
+  "building": "Life Building",
+  "buildingCode": "LIFE",
+  "floor": "Level 1",
+  "category": "commons",
+  "lat": 49.2676,
+  "lng": -123.2486,
+  "coordsConfidence": "medium",
+  "address": "6138 Student Union Blvd, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Modern wellness-and-learning building with lounge seating and plenty of light.",
+  "tags": [
+   "natural-light",
+   "modern",
+   "wellness"
+  ],
+  "zone": "east",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "orchard-commons",
+  "name": "Orchard Commons",
+  "building": "Orchard Commons",
+  "buildingCode": "ORCH",
+  "floor": "Level 1-2",
+  "category": "commons",
+  "lat": 49.26047,
+  "lng": -123.24228,
+  "coordsConfidence": "medium",
+  "address": "6363 Agronomy Road, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Check source; open to students daily"
+  },
+  "noiseLevel": "moderate",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Modern mixed-use study commons with classrooms, food and lots of open table space.",
+  "tags": [
+   "modern",
+   "food",
+   "group-work",
+   "natural-light"
+  ],
+  "zone": "south",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "ponderosa-commons",
+  "name": "Ponderosa Commons",
+  "building": "Ponderosa Commons",
+  "buildingCode": "PONC",
+  "floor": "Level 1",
+  "category": "commons",
+  "lat": 49.26385,
+  "lng": -123.2562,
+  "coordsConfidence": "medium",
+  "address": "6445 Ponderosa Mall, Vancouver, BC",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Residence-hub commons with cafe and casual study nooks.",
+  "tags": [
+   "residence",
+   "cafe",
+   "cozy"
+  ],
+  "zone": "west",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "totem-park-commons",
+  "name": "Totem Park Commons Block",
+  "building": "Totem Park Residence",
+  "buildingCode": "TOTE",
+  "floor": "Ground",
+  "category": "residence",
+  "lat": 49.2596,
+  "lng": -123.2565,
+  "coordsConfidence": "medium",
+  "address": "2525 West Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Residents; dining hall hours vary"
+  },
+  "noiseLevel": "social",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Cedar-lodge commons with a big dining hall surrounded by forest.",
+  "tags": [
+   "residence",
+   "dining",
+   "forest"
+  ],
+  "zone": "west",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "place-vanier-commons",
+  "name": "Place Vanier Commons Block",
+  "building": "Place Vanier Residence",
+  "buildingCode": "VANI",
+  "floor": "Ground",
+  "category": "residence",
+  "lat": 49.2648,
+  "lng": -123.2568,
+  "coordsConfidence": "medium",
+  "address": "1935 Lower Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Residents; dining hall hours vary"
+  },
+  "noiseLevel": "social",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Residence dining and lounge hub; busy at meal times, quiet between.",
+  "tags": [
+   "residence",
+   "dining"
+  ],
+  "zone": "west",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "brock-commons-tallwood",
+  "name": "Brock Commons Tallwood House lounge",
+  "building": "Brock Commons Tallwood House",
+  "buildingCode": "BCTH",
+  "floor": "Ground",
+  "category": "residence",
+  "lat": 49.267,
+  "lng": -123.2478,
+  "coordsConfidence": "medium",
+  "address": "6088 Walter Gage Road, Vancouver, BC",
+  "hours": {
+   "note": "Residents only; check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Famous mass-timber tower; ground-floor lounges are airy and warm.",
+  "tags": [
+   "wood",
+   "residence",
+   "architecture"
+  ],
+  "zone": "east",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Brock_Commons"
+  ]
+ },
+ {
+  "id": "gage-south-commons",
+  "name": "Walter Gage Residence lounge",
+  "building": "Walter Gage Residence",
+  "buildingCode": "GAGE",
+  "floor": "Ground",
+  "category": "residence",
+  "lat": 49.2677,
+  "lng": -123.248,
+  "coordsConfidence": "medium",
+  "address": "5959 Student Union Blvd, Vancouver, BC V6T 2C9",
+  "hours": {
+   "note": "Residents; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Tower residence with lounge tables and quick access to the Nest.",
+  "tags": [
+   "residence",
+   "late-night"
+  ],
+  "zone": "east",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "cs-icics-atrium",
+  "name": "ICICS/CS building atrium",
+  "building": "Computer Science / ICICS",
+  "buildingCode": "CICSR",
+  "floor": "Level 1-2",
+  "category": "faculty",
+  "lat": 49.26122,
+  "lng": -123.24926,
+  "coordsConfidence": "medium",
+  "address": "2366 Main Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Building typically open weekdays; card access after hours"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Hacker-friendly nooks and whiteboards where CS students camp with laptops.",
+  "tags": [
+   "laptops",
+   "whiteboards",
+   "tech"
+  ],
+  "zone": "south",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "life-sciences-centre",
+  "name": "Life Sciences Centre atrium",
+  "building": "Life Sciences Centre",
+  "buildingCode": "LSC",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.2624,
+  "lng": -123.2442,
+  "coordsConfidence": "medium",
+  "address": "2350 Health Sciences Mall, Vancouver, BC V6T 1Z3",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": true,
+  "vibe": "Huge glass atrium with long tables; bright, social and full of bio students.",
+  "tags": [
+   "natural-light",
+   "atrium",
+   "bio",
+   "food"
+  ],
+  "zone": "south",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "forestry-sciences-centre",
+  "name": "Forest Sciences Centre atrium",
+  "building": "Forest Sciences Centre",
+  "buildingCode": "FSC",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.261,
+  "lng": -123.2508,
+  "coordsConfidence": "medium",
+  "address": "2424 Main Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Timber-and-glass atrium with warm wood interiors and sunlight.",
+  "tags": [
+   "wood",
+   "natural-light",
+   "quiet",
+   "architecture"
+  ],
+  "zone": "south",
+  "rarity": "rare",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "ceme-engineering",
+  "name": "CEME / engineering atrium",
+  "building": "Chemical & Environmental Mechanical Engineering (CEME)",
+  "buildingCode": "CEME",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.26244,
+  "lng": -123.25002,
+  "coordsConfidence": "medium",
+  "address": "6250 Applied Science Lane, Vancouver, BC",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Modern engineering atrium with project tables and sunny seating.",
+  "tags": [
+   "engineering",
+   "natural-light",
+   "group-work"
+  ],
+  "zone": "south",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "sauder-henry-angus",
+  "name": "Sauder / Henry Angus atrium",
+  "building": "Henry Angus Building",
+  "buildingCode": "ANGU",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.2647,
+  "lng": -123.25345,
+  "coordsConfidence": "medium",
+  "address": "2053 Main Mall, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check source; building generally open weekdays"
+  },
+  "noiseLevel": "moderate",
+  "seating": "large",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": true,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Commerce students' hub with cafe, plush chairs and group study rooms.",
+  "tags": [
+   "business",
+   "cafe",
+   "group-rooms"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "hebb-building",
+  "name": "Hebb Building lobby",
+  "building": "Hebb Building",
+  "buildingCode": "HEBB",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.26565,
+  "lng": -123.2514,
+  "coordsConfidence": "medium",
+  "address": "2045 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Brutalist science building with quiet corridor corners; a bit of a hidden fallback.",
+  "tags": [
+   "hidden",
+   "brutalist",
+   "quiet"
+  ],
+  "zone": "central",
+  "rarity": "rare",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "buchanan-courtyard",
+  "name": "Buchanan Courtyard & lobbies",
+  "building": "Buchanan Buildings",
+  "buildingCode": "BUCH",
+  "floor": "Ground",
+  "category": "faculty",
+  "lat": 49.2671,
+  "lng": -123.2547,
+  "coordsConfidence": "medium",
+  "address": "1866 Main Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Outdoor always; building by class hours"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Arts-faculty courtyard and lobby benches ringed by classes.",
+  "tags": [
+   "arts",
+   "outdoor",
+   "benches"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "chemistry-lobby",
+  "name": "Chemistry Building lobby",
+  "building": "Chemistry Building",
+  "buildingCode": "CHEM",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.26605,
+  "lng": -123.2543,
+  "coordsConfidence": "medium",
+  "address": "2036 Main Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Classic stone science building with lobby benches near the quad.",
+  "tags": [
+   "heritage",
+   "benches"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "math-building",
+  "name": "Mathematics Building lobby",
+  "building": "Math Building",
+  "buildingCode": "MATH",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.266,
+  "lng": -123.2557,
+  "coordsConfidence": "medium",
+  "address": "1984 Mathematics Road, Vancouver, BC V6T 1Z2",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "No-frills study nooks popular with math and stats students.",
+  "tags": [
+   "math",
+   "quiet",
+   "hidden"
+  ],
+  "zone": "central",
+  "rarity": "rare",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "cirs-building",
+  "name": "CIRS (Centre for Interactive Research on Sustainability)",
+  "building": "CIRS",
+  "buildingCode": "CIRS",
+  "floor": "Level 1-3",
+  "category": "faculty",
+  "lat": 49.2622,
+  "lng": -123.2533,
+  "coordsConfidence": "medium",
+  "address": "2260 West Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Sustainable showcase building with multiple floors of tables and charging ports.",
+  "tags": [
+   "sustainable",
+   "natural-light",
+   "power-outlets",
+   "hidden"
+  ],
+  "zone": "south",
+  "rarity": "rare",
+  "sources": [
+   "https://maps.ubc.ca/",
+   "https://learningcommons.ubc.ca/"
+  ]
+ },
+ {
+  "id": "pharm-sciences",
+  "name": "Pharmaceutical Sciences Building atrium",
+  "building": "Pharmaceutical Sciences Building",
+  "buildingCode": "PHRM",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.2634,
+  "lng": -123.2457,
+  "coordsConfidence": "medium",
+  "address": "2405 Wesbrook Mall, Vancouver, BC V6T 1Z3",
+  "hours": {
+   "note": "Check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "medium",
+  "outlets": "many",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Bright, quiet atrium used by pharmacy and health-sciences students.",
+  "tags": [
+   "natural-light",
+   "quiet",
+   "health-sciences"
+  ],
+  "zone": "east",
+  "rarity": "rare",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "beaty-museum-cafe",
+  "name": "Beaty Biodiversity Museum nook",
+  "building": "Beaty Biodiversity Museum",
+  "buildingCode": "BBM",
+  "floor": "Level 1",
+  "category": "faculty",
+  "lat": 49.2632,
+  "lng": -123.251,
+  "coordsConfidence": "medium",
+  "address": "2212 Main Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Museum hours; check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Tuck a laptop under the blue whale skeleton for an unusually inspiring study spot.",
+  "tags": [
+   "museum",
+   "whale",
+   "unique"
+  ],
+  "zone": "south",
+  "rarity": "rare",
+  "sources": [
+   "https://beatymuseum.ubc.ca/"
+  ]
+ },
+ {
+  "id": "brock-hall",
+  "name": "Brock Hall",
+  "building": "Brock Hall",
+  "buildingCode": "BROH",
+  "floor": "Level 1",
+  "category": "commons",
+  "lat": 49.2679,
+  "lng": -123.2531,
+  "coordsConfidence": "medium",
+  "address": "1874 East Mall, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Check source; student services hours"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "few",
+  "wifi": true,
+  "groupRooms": true,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Heritage-style student services building with quiet lobby seats.",
+  "tags": [
+   "heritage",
+   "student-services"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "nest-outdoor-patio",
+  "name": "Nest outdoor patio",
+  "building": "AMS Student Nest",
+  "buildingCode": "NEST",
+  "floor": null,
+  "category": "outdoor",
+  "lat": 49.267,
+  "lng": -123.2499,
+  "coordsConfidence": "medium",
+  "address": "6133 University Blvd, Vancouver, BC V6T 1Z1",
+  "hours": {
+   "note": "Outdoor; weather dependent"
+  },
+  "noiseLevel": "social",
+  "seating": "medium",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Sunny patio seating by the Nest for casual studying and people watching.",
+  "tags": [
+   "outdoor",
+   "social",
+   "sunny"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://www.ams.ubc.ca/"
+  ]
+ },
+ {
+  "id": "rose-garden-benches",
+  "name": "Rose Garden benches",
+  "building": "UBC Rose Garden",
+  "buildingCode": "ROSE",
+  "floor": null,
+  "category": "outdoor",
+  "lat": 49.2704,
+  "lng": -123.2598,
+  "coordsConfidence": "medium",
+  "address": "Northwest Marine Drive, Vancouver, BC",
+  "hours": {
+   "note": "Always open outdoors"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "none",
+  "accessible": null,
+  "vibe": "Peaceful seaside-adjacent bench spot with views toward the mountains; great for daydreaming between readings.",
+  "tags": [
+   "outdoor",
+   "views",
+   "peaceful",
+   "24h"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/University_of_British_Columbia"
+  ]
+ },
+ {
+  "id": "nitobe-garden-benches",
+  "name": "Nitobe Garden surroundings",
+  "building": "Nitobe Memorial Garden",
+  "buildingCode": "NITO",
+  "floor": null,
+  "category": "outdoor",
+  "lat": 49.2664,
+  "lng": -123.2598,
+  "coordsConfidence": "medium",
+  "address": "1895 Lower Mall, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Garden has admission hours and seasonal closures"
+  },
+  "noiseLevel": "silent",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "none",
+  "accessible": null,
+  "vibe": "Authentic Japanese tea garden with a hushed, meditative atmosphere ideal for reading.",
+  "tags": [
+   "garden",
+   "silent",
+   "peaceful"
+  ],
+  "zone": "west",
+  "rarity": "legendary",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nitobe_Memorial_Garden"
+  ]
+ },
+ {
+  "id": "main-mall-library-walk-tables",
+  "name": "Library Walk reading tables",
+  "building": "Main Library / Main Mall",
+  "buildingCode": "MAIN",
+  "floor": null,
+  "category": "outdoor",
+  "lat": 49.2669,
+  "lng": -123.2552,
+  "coordsConfidence": "medium",
+  "address": "Main Mall, Vancouver, BC",
+  "hours": {
+   "note": "Always open outdoors"
+  },
+  "noiseLevel": "moderate",
+  "seating": "medium",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Open-air tables along Main Mall for fresh-air breaks and group chats.",
+  "tags": [
+   "outdoor",
+   "central"
+  ],
+  "zone": "central",
+  "rarity": "common",
+  "sources": [
+   "https://maps.ubc.ca/"
+  ]
+ },
+ {
+  "id": "botanical-garden-picnic",
+  "name": "Botanical Garden cafe patio",
+  "building": "UBC Botanical Garden",
+  "buildingCode": "UBCBG",
+  "floor": null,
+  "category": "cafe",
+  "lat": 49.2493,
+  "lng": -123.2504,
+  "coordsConfidence": "medium",
+  "address": "6804 SW Marine Drive, Vancouver, BC V6T 1Z4",
+  "hours": {
+   "note": "Garden hours; admission required"
+  },
+  "noiseLevel": "quiet",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "in-building",
+  "accessible": null,
+  "vibe": "Forest-garden retreat far south of campus for a restorative reading break.",
+  "tags": [
+   "garden",
+   "forest",
+   "quiet",
+   "remote"
+  ],
+  "zone": "south",
+  "rarity": "legendary",
+  "sources": [
+   "https://botanicalgarden.ubc.ca/"
+  ]
+ },
+ {
+  "id": "thunderbird-park-stands",
+  "name": "Thunderbird Park stands",
+  "building": "Thunderbird Stadium",
+  "buildingCode": "THUN",
+  "floor": null,
+  "category": "outdoor",
+  "lat": 49.256,
+  "lng": -123.2472,
+  "coordsConfidence": "medium",
+  "address": "6288 Stadium Road, Vancouver, BC",
+  "hours": {
+   "note": "Event days vary; check source"
+  },
+  "noiseLevel": "quiet",
+  "seating": "large",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Big open stadium stands: when empty, an echoing quiet place to read in the sun.",
+  "tags": [
+   "outdoor",
+   "sunny",
+   "open"
+  ],
+  "zone": "south",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Thunderbird_Stadium"
+  ]
+ },
+ {
+  "id": "lm-main-mall-flagpole",
+  "name": "Main Mall Flagpole",
+  "building": "Main Mall Flagpole",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.267,
+  "lng": -123.2542,
+  "coordsConfidence": "medium",
+  "address": "Main Mall, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Iconic campus gathering point where Main Mall meets the academic core.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "central",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/University_of_British_Columbia"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-ladner-clock-tower",
+  "name": "Ladner Clock Tower",
+  "building": "Ladner Clock Tower",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.26565,
+  "lng": -123.25315,
+  "coordsConfidence": "medium",
+  "address": "Main Mall, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Landmark clock and carillon tower rising over the mall.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "central",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ladner_Clock_Tower"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-museum-of-anthropology",
+  "name": "Museum of Anthropology (MOA)",
+  "building": "Museum of Anthropology (MOA)",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.26935,
+  "lng": -123.2593,
+  "coordsConfidence": "medium",
+  "address": "6393 NW Marine Drive, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Arthur Erickson concrete-and-glass museum with Haida totems.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Museum_of_Anthropology_at_UBC"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-rose-garden",
+  "name": "UBC Rose Garden",
+  "building": "UBC Rose Garden",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.2704,
+  "lng": -123.2598,
+  "coordsConfidence": "medium",
+  "address": "Northwest Marine Drive, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Rose garden terrace with ocean and mountain views.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/University_of_British_Columbia"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-nitobe-memorial-garden",
+  "name": "Nitobe Memorial Garden",
+  "building": "Nitobe Memorial Garden",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.2664,
+  "lng": -123.2598,
+  "coordsConfidence": "medium",
+  "address": "1895 Lower Mall, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Traditional Japanese garden and tea house.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "west",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nitobe_Memorial_Garden"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-wreck-beach-trail-6",
+  "name": "Wreck Beach Trail 6 stairs",
+  "building": "Wreck Beach Trail 6 stairs",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.2699,
+  "lng": -123.2616,
+  "coordsConfidence": "medium",
+  "address": "Northwest Marine Drive Trail 6, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Long stair descent to Wreck Beach, a famous clothing-optional shore; Trail 4 and 6 are common access points.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wreck_Beach"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-beaty-biodiversity-museum",
+  "name": "Beaty Biodiversity Museum",
+  "building": "Beaty Biodiversity Museum",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.2632,
+  "lng": -123.251,
+  "coordsConfidence": "medium",
+  "address": "2212 Main Mall, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Blue whale skeleton hangs in the atrium.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "south",
+  "rarity": "rare",
+  "sources": [
+   "https://beatymuseum.ubc.ca/"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-thunderbird-stadium",
+  "name": "Thunderbird Stadium",
+  "building": "Thunderbird Stadium",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.256,
+  "lng": -123.2472,
+  "coordsConfidence": "medium",
+  "address": "6288 Stadium Road, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Home of UBC Thunderbirds football.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "south",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Thunderbird_Stadium"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-chan-centre",
+  "name": "Chan Centre for the Performing Arts",
+  "building": "Chan Centre for the Performing Arts",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.2686,
+  "lng": -123.265,
+  "coordsConfidence": "medium",
+  "address": "6265 Crescent Road, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Iconic cylindrical concert hall.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chan_Centre_for_the_Performing_Arts"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-botanical-garden",
+  "name": "UBC Botanical Garden",
+  "building": "UBC Botanical Garden",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.2493,
+  "lng": -123.2504,
+  "coordsConfidence": "medium",
+  "address": "6804 SW Marine Drive, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Canopy walkway and rainforest garden.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "south",
+  "rarity": "rare",
+  "sources": [
+   "https://botanicalgarden.ubc.ca/"
+  ],
+  "landmark": true
+ },
+ {
+  "id": "lm-pacific-spirit-park-edge",
+  "name": "Pacific Spirit Regional Park edge",
+  "building": "Pacific Spirit Regional Park edge",
+  "buildingCode": null,
+  "floor": null,
+  "category": "landmark",
+  "lat": 49.271,
+  "lng": -123.244,
+  "coordsConfidence": "medium",
+  "address": "University Blvd / West entrance, Vancouver, BC",
+  "hours": {
+   "note": "Outdoor/varies; check source"
+  },
+  "noiseLevel": "moderate",
+  "seating": "small",
+  "outlets": "none",
+  "wifi": true,
+  "groupRooms": false,
+  "bookable": false,
+  "food": "nearby",
+  "accessible": null,
+  "vibe": "Gateway to forest trails bordering campus.",
+  "tags": [
+   "landmark",
+   "exploration"
+  ],
+  "zone": "north",
+  "rarity": "rare",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Pacific_Spirit_Regional_Park"
+  ],
+  "landmark": true
+ }
+]

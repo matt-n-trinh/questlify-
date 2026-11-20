@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "mapbox-gl/dist/mapbox-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #eef2f7;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #ffffff;
+  --surface-2: rgba(15, 23, 42, 0.04);
+  --border: rgba(15, 23, 42, 0.09);
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb; /* UBC-ish blue */
+  --accent-2: #f2a900; /* UBC gold */
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --success: #16a34a;
+  --danger: #dc2626;
+  --xp: #7c3aed;
+  --shadow: 0 10px 40px -12px rgba(15, 23, 42, 0.25);
+}
+
+.dark {
+  --bg: #070b14;
+  --surface: rgba(13, 18, 31, 0.78);
+  --surface-solid: #0d121f;
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e8edf6;
+  --muted: #8b97ad;
+  --accent: #5b8cff;
+  --accent-2: #fbbf24;
+  --accent-soft: rgba(91, 140, 255, 0.14);
+  --success: #22c55e;
+  --danger: #f87171;
+  --xp: #a78bfa;
+  --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.7);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-solid: var(--surface-solid);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-gold: var(--accent-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-xp: var(--xp);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
+  --shadow-panel: var(--shadow);
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ---------- Map markers ---------- */
+.place-marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px 999px 999px 4px;
+  transform: rotate(-45deg);
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.3s ease, filter 0.3s ease;
+}
+.place-marker > span {
+  transform: rotate(45deg);
+  font-size: 15px;
+  line-height: 1;
+}
+.place-marker:hover {
+  transform: rotate(-45deg) scale(1.15);
+}
+.place-marker.locked {
+  border-color: rgba(255, 255, 255, 0.7);
+  opacity: 0.85;
+  width: 26px;
+  height: 26px;
+}
+.place-marker.locked > span {
+  font-size: 12px;
+  color: white;
+  font-weight: 700;
+}
+.place-marker.selected {
+  transform: rotate(-45deg) scale(1.3);
+  outline: 3px solid var(--accent-2);
+}
+.place-marker.legendary:not(.locked) {
+  box-shadow: 0 0 0 4px rgba(242, 169, 0, 0.45), 0 0 22px 4px rgba(242, 169, 0, 0.6);
+}
+.place-marker.rare:not(.locked) {
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+}
+
+.player-marker {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 3px solid white;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.25);
+  position: relative;
+}
+.player-marker::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 999px;
+  border: 2px solid rgba(37, 99, 235, 0.5);
+  animation: ping 2s ease-out infinite;
+}
+@keyframes ping {
+  0% { transform: scale(0.5); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib {
+  opacity: 0.6;
+}
+
+@keyframes toast-in {
+  from { transform: translateY(12px) scale(0.96); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.toast-in { animation: toast-in 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+
+@keyframes panel-in {
+  from { transform: translateX(-12px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.panel-in { animation: panel-in 0.22s ease-out; }
