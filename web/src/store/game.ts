@@ -59,6 +59,10 @@ interface GameState {
   toasts: Toast[];
   flyTo: (LatLng & { zoom?: number; nonce: number }) | null;
   lastReveal: (LatLng & { nonce: number }) | null;
+  /** Set when the player levels up; the UI shows a celebration and then clears it. */
+  celebration: { level: number; title: string; nonce: number } | null;
+  /** Places sharing one map pin (same building) the user clicked; Explore lists them. */
+  focusGroup: string[] | null;
 
   // ---- actions ----
   setPlayer: (p: Player) => void;
@@ -70,6 +74,8 @@ interface GameState {
   toggleKind: (k: PlaceKind) => void;
   setSearch: (s: string) => void;
   requestFlyTo: (p: LatLng, zoom?: number) => void;
+  clearCelebration: () => void;
+  setFocusGroup: (ids: string[] | null) => void;
 
   checkIn: (placeId: string) => { ok: boolean; error?: string };
   checkOut: () => void;
@@ -118,6 +124,8 @@ export const useGame = create<GameState>()(
       toasts: [],
       flyTo: null,
       lastReveal: null,
+      celebration: null,
+      focusGroup: null,
 
       awardXp: (amount, reason) => {
         if (amount <= 0) return;
@@ -126,7 +134,7 @@ export const useGame = create<GameState>()(
         set({ xp, xpLog: [{ id: uid(), at: new Date().toISOString(), amount, reason }, ...get().xpLog].slice(0, 200) });
         const after = levelInfo(xp);
         if (after.level > before) {
-          get().pushToast({ title: `Level ${after.level}!`, body: `You are now a ${after.title}.`, tone: "unlock" });
+          set({ celebration: { level: after.level, title: after.title, nonce: Date.now() } });
           if (after.level % 5 === 0) set({ streakFreezes: get().streakFreezes + 1 });
         }
       },
@@ -172,7 +180,7 @@ export const useGame = create<GameState>()(
       setPanel: (p) => set({ panel: p }),
       togglePanel: (p) => set({ panel: get().panel === p ? null : p }),
       selectPlace: (id, fly = true) => {
-        set({ selectedPlaceId: id });
+        set({ selectedPlaceId: id, ...(id ? {} : { focusGroup: null }) });
         if (id && fly) {
           const pl = PLACE_BY_ID[id];
           if (pl) get().requestFlyTo(pl, 17.2);
@@ -180,6 +188,8 @@ export const useGame = create<GameState>()(
       },
       toggleKind: (k) => set({ kindFilter: { ...get().kindFilter, [k]: !get().kindFilter[k] } }),
       setSearch: (search) => set({ search }),
+      clearCelebration: () => set({ celebration: null }),
+      setFocusGroup: (focusGroup) => set({ focusGroup, selectedPlaceId: null }),
       requestFlyTo: (p, zoom) => set({ flyTo: { lat: p.lat, lng: p.lng, zoom, nonce: Date.now() } }),
 
       checkIn: (placeId) => {

@@ -27,7 +27,66 @@ function walkMinutes(m: number) {
 
 export function ExplorePanel() {
   const selectedId = useGame((s) => s.selectedPlaceId);
-  return selectedId && PLACE_BY_ID[selectedId] ? <PlaceDetail place={PLACE_BY_ID[selectedId]} /> : <PlaceList />;
+  const focusGroup = useGame((s) => s.focusGroup);
+  if (selectedId && PLACE_BY_ID[selectedId]) return <PlaceDetail place={PLACE_BY_ID[selectedId]} />;
+  if (focusGroup?.length) return <GroupList ids={focusGroup} />;
+  return <PlaceList />;
+}
+
+/** Several places share one pin (e.g. the IKB building) — list them. */
+function GroupList({ ids }: { ids: string[] }) {
+  const discovered = useGame((s) => s.discovered);
+  const player = useGame((s) => s.player);
+  const selectPlace = useGame((s) => s.selectPlace);
+  const setFocusGroup = useGame((s) => s.setFocusGroup);
+  const places = ids.map((id) => PLACE_BY_ID[id]).filter(Boolean);
+  const building = places.find((p) => discovered[p.id])?.building;
+  const known = places.filter((p) => discovered[p.id]).length;
+  const d = player && places[0] ? distanceMeters(places[0], player) : null;
+
+  return (
+    <div className="pb-6">
+      <div className="flex items-center gap-2 px-4 pt-4">
+        <button onClick={() => setFocusGroup(null)} className="grid size-9 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-fg" aria-label="Back">
+          <ArrowLeft className="size-5" />
+        </button>
+        <span className="text-xs text-muted">Explore</span>
+      </div>
+      <PanelHeader
+        title={building ?? `${places.length} places here`}
+        subtitle={`${known} of ${places.length} discovered${d !== null ? ` · ${fmtDistance(d)} away` : ""}`}
+      />
+      <ul className="space-y-2 px-5">
+        {places.map((p) => {
+          const unlocked = !!discovered[p.id];
+          return (
+            <li key={p.id}>
+              <button
+                onClick={() => selectPlace(p.id, true)}
+                className="flex w-full items-center gap-3 rounded-2xl border border-line bg-surface-2 p-3 text-left transition hover:border-accent/40 hover:bg-accent-soft"
+              >
+                <div
+                  className="grid size-10 shrink-0 place-items-center rounded-xl text-lg"
+                  style={{ background: unlocked ? `${KIND_META[p.kind].color}22` : "var(--surface-2)" }}
+                >
+                  {unlocked ? KIND_META[p.kind].emoji : <Lock className="size-4 text-muted" />}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate text-sm font-medium">{unlocked ? p.name : "Undiscovered place"}</div>
+                  <div className="truncate text-xs text-muted">
+                    {unlocked ? [p.floor ? `Floor ${p.floor}` : null, p.noiseLevel].filter(Boolean).join(" · ") || p.category : `Visit to reveal · +${XP.discover[p.rarity]} XP`}
+                  </div>
+                </div>
+                {p.rarity !== "common" && (
+                  <Pill tone={p.rarity === "legendary" ? "gold" : "xp"} className="shrink-0 capitalize">{p.rarity}</Pill>
+                )}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
 }
 
 function PlaceList() {

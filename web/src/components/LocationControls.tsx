@@ -13,10 +13,11 @@ export function LocationControls() {
   const setArmed = useGame((s) => s.setTeleportArmed);
   const player = useGame((s) => s.player);
   const requestFlyTo = useGame((s) => s.requestFlyTo);
+  const panelOpen = useGame((s) => s.panel !== null);
   const { status, error } = useGpsStatus();
 
   return (
-    <div className="pointer-events-none absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 pl-[400px]">
+    <div className={clsx("pointer-events-none absolute bottom-4 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 transition-[padding] duration-300", panelOpen ? "pl-[400px]" : "pl-[64px]")}>
       {mode === "simulate" && (
         <div className="glass pointer-events-auto flex items-center gap-2 rounded-xl px-3 py-1.5 text-[11px] text-muted">
           <Keyboard className="size-3.5" />

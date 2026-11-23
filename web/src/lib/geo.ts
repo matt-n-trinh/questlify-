@@ -30,13 +30,13 @@ export function distanceMeters(a: LatLng, b: LatLng): number {
  * Builds the fog polygon: the campus rectangle with holes cut out around
  * every revealed point. Returned as a single Feature for a Mapbox fill layer.
  */
-export function buildFogPolygon(revealed: LatLng[]): Feature<Polygon | MultiPolygon> {
+export function buildFogPolygon(revealed: LatLng[], radiusM = REVEAL_RADIUS_M): Feature<Polygon | MultiPolygon> {
   const [w, s, e, n] = FOG_BOUNDS;
   const box = polygon([[[w, s], [e, s], [e, n], [w, n], [w, s]]]);
   if (revealed.length === 0) return box;
 
   const circles = revealed.map((p) =>
-    circle([p.lng, p.lat], REVEAL_RADIUS_M / 1000, { steps: 28, units: "kilometers" }),
+    circle([p.lng, p.lat], radiusM / 1000, { steps: 32, units: "kilometers" }),
   );
   let holes: Feature<Polygon | MultiPolygon> | null = circles[0];
   if (circles.length > 1) {
@@ -50,4 +50,18 @@ export function buildFogPolygon(revealed: LatLng[]): Feature<Polygon | MultiPoly
 /** Soft "edge glow" rings around revealed points, used for the reveal animation. */
 export function revealCircle(p: LatLng, radiusM = REVEAL_RADIUS_M) {
   return circle([p.lng, p.lat], radiusM / 1000, { steps: 40, units: "kilometers" });
+}
+
+/** Compass bearing in degrees (0 = north, clockwise) from a to b. */
+export function bearingDeg(a: LatLng, b: LatLng): number {
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const y = Math.sin(toRad(b.lng - a.lng)) * Math.cos(toRad(b.lat));
+  const x =
+    Math.cos(toRad(a.lat)) * Math.sin(toRad(b.lat)) -
+    Math.sin(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.cos(toRad(b.lng - a.lng));
+  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
+}
+
+export function compassLabel(deg: number): string {
+  return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
 }

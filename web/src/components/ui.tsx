@@ -23,7 +23,7 @@ export function Card({ className, children, onClick }: { className?: string; chi
       onClick={onClick}
       className={clsx(
         "rounded-2xl border border-line bg-surface-2 p-4",
-        onClick && "cursor-pointer transition hover:border-accent/40 hover:bg-accent-soft",
+        onClick && "cursor-pointer transition hover:-translate-y-px hover:border-accent/40 hover:bg-accent-soft active:translate-y-0",
         className,
       )}
     >
@@ -64,8 +64,8 @@ export function Button({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: "primary" | "ghost" | "outline" | "gold" | "danger"; size?: "sm" | "md" | "lg" }) {
   const variants = {
-    primary: "bg-accent text-white hover:brightness-110 shadow-sm shadow-accent/30",
-    gold: "bg-gold text-slate-950 hover:brightness-105",
+    primary: "bg-accent text-white hover:brightness-110 shadow-md shadow-accent/30 ring-1 ring-inset ring-white/15",
+    gold: "bg-gold text-slate-950 hover:brightness-105 shadow-md shadow-gold/30",
     ghost: "text-fg hover:bg-surface-2",
     outline: "border border-line text-fg hover:bg-surface-2",
     danger: "bg-danger text-white hover:brightness-110",
