@@ -3,38 +3,41 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- Design tokens ---------- */
 :root {
-  --bg: #eef2f7;
-  --surface: rgba(255, 255, 255, 0.86);
+  --bg: #f5f6f8;
+  --surface: #ffffff;
   --surface-solid: #ffffff;
-  --surface-2: rgba(15, 23, 42, 0.05);
-  --border: rgba(15, 23, 42, 0.12);
+  --surface-2: #f1f3f6;
+  --border: #e3e6eb;
   --text: #0f172a;
-  --muted: #566176;
-  --accent: #2563eb; /* UBC-ish blue */
-  --accent-2: #f2a900; /* UBC gold */
-  --accent-soft: rgba(37, 99, 235, 0.1);
-  --success: #16a34a;
+  --muted: #64708a;
+  --accent: #0055b7; /* UBC blue */
+  --accent-2: #e8a400; /* UBC gold */
+  --accent-soft: #e8f0fb;
+  --success: #15803d;
   --danger: #dc2626;
-  --xp: #7c3aed;
-  --shadow: 0 1px 0 rgba(255,255,255,0.7) inset, 0 1px 2px rgba(15,23,42,0.06), 0 16px 40px -14px rgba(15, 23, 42, 0.28);
+  --xp: #6d28d9;
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 28px -10px rgba(15, 23, 42, 0.18);
+  color-scheme: light;
 }
 
 .dark {
-  --bg: #070b14;
-  --surface: rgba(13, 18, 31, 0.78);
-  --surface-solid: #0d121f;
-  --surface-2: rgba(255, 255, 255, 0.05);
-  --border: rgba(255, 255, 255, 0.1);
-  --text: #e8edf6;
-  --muted: #8b97ad;
-  --accent: #5b8cff;
+  --bg: #0a0d14;
+  --surface: #121722;
+  --surface-solid: #121722;
+  --surface-2: #1a2130;
+  --border: #252d3d;
+  --text: #e8ecf3;
+  --muted: #8d98ad;
+  --accent: #5b9dff;
   --accent-2: #fbbf24;
-  --accent-soft: rgba(91, 140, 255, 0.14);
+  --accent-soft: rgba(91, 157, 255, 0.14);
   --success: #22c55e;
   --danger: #f87171;
   --xp: #a78bfa;
-  --shadow: 0 1px 0 rgba(255,255,255,0.05) inset, 0 16px 44px -12px rgba(0, 0, 0, 0.75);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -63,12 +66,13 @@ body {
   color: var(--text);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
+/* Floating card surface used by the sidebar, sheet and map chips */
 .glass {
   background: var(--surface);
-  backdrop-filter: blur(22px) saturate(1.5);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
 }
@@ -78,87 +82,64 @@ body {
   scrollbar-color: var(--border) transparent;
 }
 
-/* ---------- Map markers ---------- */
-.place-marker {
-  width: 34px;
-  height: 34px;
-  border-radius: 999px 999px 999px 4px;
-  transform: rotate(-45deg);
-  display: grid;
-  place-items: center;
-  border: 2px solid white;
-  box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
-  cursor: pointer;
-  transition: transform 0.18s ease, opacity 0.3s ease, filter 0.3s ease;
+.no-scrollbar {
+  scrollbar-width: none;
 }
-.place-marker > span {
-  transform: rotate(45deg);
-  font-size: 15px;
-  line-height: 1;
-}
-.place-marker:hover {
-  transform: rotate(-45deg) scale(1.15);
-}
-.place-marker.locked {
-  border-color: rgba(255, 255, 255, 0.7);
-  opacity: 0.85;
-  width: 26px;
-  height: 26px;
-}
-.place-marker.locked > span {
-  font-size: 12px;
-  color: white;
-  font-weight: 700;
-}
-.place-marker.selected {
-  transform: rotate(-45deg) scale(1.3);
-  outline: 3px solid var(--accent-2);
-}
-.place-marker.legendary:not(.locked) {
-  box-shadow: 0 0 0 4px rgba(242, 169, 0, 0.45), 0 0 22px 4px rgba(242, 169, 0, 0.6);
-}
-.place-marker.rare:not(.locked) {
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.player-marker {
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: var(--accent);
-  border: 3px solid white;
-  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.25);
-  position: relative;
+/* ---------- Mapbox controls: match the app ---------- */
+.mapboxgl-ctrl-group {
+  border-radius: 12px !important;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow) !important;
+  overflow: hidden;
+  background: var(--surface) !important;
 }
-.player-marker::after {
-  content: "";
-  position: absolute;
-  inset: -14px;
-  border-radius: 999px;
-  border: 2px solid rgba(37, 99, 235, 0.5);
-  animation: ping 2s ease-out infinite;
+.mapboxgl-ctrl-group button {
+  width: 34px !important;
+  height: 34px !important;
 }
-@keyframes ping {
-  0% { transform: scale(0.5); opacity: 1; }
-  100% { transform: scale(1.8); opacity: 0; }
+.dark .mapboxgl-ctrl-group button .mapboxgl-ctrl-icon {
+  filter: invert(1) brightness(1.4);
 }
-
 .mapboxgl-ctrl-logo,
 .mapboxgl-ctrl-attrib {
-  opacity: 0.6;
+  opacity: 0.55;
+}
+/* Phones: keep the Mapbox logo, attribution and compass visible above the bottom sheet
+   (the sheet covers the bottom of the map) — show them under the top-right map buttons. */
+@media (max-width: 767px) {
+  .mapboxgl-ctrl-bottom-right {
+    top: 176px;
+    bottom: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+  }
+  .mapboxgl-ctrl-bottom-left {
+    top: 132px;
+    bottom: auto !important;
+  }
+  .mapboxgl-ctrl-zoom-in,
+  .mapboxgl-ctrl-zoom-out {
+    display: none !important;
+  }
 }
 
+/* ---------- Motion ---------- */
 @keyframes toast-in {
-  from { transform: translateX(24px) scale(0.97); opacity: 0; }
+  from { transform: translateY(-8px) scale(0.98); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
-.toast-in { animation: toast-in 0.38s cubic-bezier(0.2, 0.9, 0.25, 1.05) both; }
+.toast-in { animation: toast-in 0.28s cubic-bezier(0.2, 0.9, 0.25, 1.05) both; }
 
 @keyframes panel-in {
-  from { transform: translateX(-18px) scale(0.985); opacity: 0; }
+  from { transform: translateY(6px); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
-.panel-in { animation: panel-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.panel-in { animation: panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 @keyframes toast-bar {
   from { transform: scaleX(1); }
@@ -167,13 +148,13 @@ body {
 .toast-bar { transform-origin: left; animation: toast-bar 4.2s linear forwards; }
 
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-.fade-in { animation: fade-in 0.3s ease-out both; }
+.fade-in { animation: fade-in 0.25s ease-out both; }
 
 @keyframes pop-in {
-  from { transform: scale(0.8); opacity: 0; }
+  from { transform: scale(0.9); opacity: 0; }
   to { transform: none; opacity: 1; }
 }
-.pop-in { animation: pop-in 0.5s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
+.pop-in { animation: pop-in 0.4s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
 
 @keyframes float-slow {
   0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -182,7 +163,7 @@ body {
 .float-slow { animation: float-slow 9s ease-in-out infinite; }
 
 @keyframes ring-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 var(--ring-color, rgba(242,169,0,0.45)); }
+  0%, 100% { box-shadow: 0 0 0 0 var(--ring-color, rgba(232,164,0,0.45)); }
   50% { box-shadow: 0 0 0 14px transparent; }
 }
 .ring-pulse { animation: ring-pulse 2.2s ease-out infinite; }
@@ -201,18 +182,25 @@ body {
   will-change: transform, opacity;
 }
 
-@keyframes fog-sweep {
-  0%, 100% { r: 46; }
-  50% { r: 62; }
+@keyframes shimmer {
+  from { background-position: -200px 0; }
+  to { background-position: 200px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 0, var(--border) 50%, var(--surface-2) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.2s linear infinite;
 }
 
-/* ---------- Focus & motion ---------- */
+/* ---------- Focus & motion preferences ---------- */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 10px;
 }
-input:focus-visible { outline-offset: 0; }
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible { outline-offset: 0; }
 
 ::selection { background: var(--accent-soft); }
 

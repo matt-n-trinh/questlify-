@@ -12,12 +12,11 @@ import {
   Play,
   RotateCcw,
   SkipForward,
-  Sparkles,
   Square,
   Timer as TimerIcon,
   Zap,
 } from "lucide-react";
-import { Button, Card, PanelHeader, Pill, ProgressBar, SegmentedControl } from "@/components/ui";
+import { Button, Card, EmptyState, PanelHeader, Pill, ProgressBar, SectionTitle, SegmentedControl } from "@/components/ui";
 import { PLACES, PLACE_BY_ID } from "@/data/places";
 import { XP, computeStreak, dayKey, formatMinutes, startOfDay, studyXp } from "@/lib/game";
 import type { StudyType } from "@/lib/types";
@@ -43,13 +42,14 @@ const TYPE_ICON: Record<StudyType, typeof TimerIcon> = { pomodoro: TimerIcon, fo
 
 function Chips({ value, options, onChange, suffix }: { value: number; options: number[]; onChange: (v: number) => void; suffix: string }) {
   return (
-    <div className="flex gap-1.5">
+    <div className="flex gap-2">
       {options.map((o) => (
         <button
           key={o}
+          type="button"
           onClick={() => onChange(o)}
           className={clsx(
-            "rounded-lg border px-2.5 py-1 text-xs font-medium transition",
+            "h-10 min-w-12 rounded-lg border px-3 text-xs font-medium transition",
             value === o ? "border-accent/40 bg-accent-soft text-accent" : "border-line text-muted hover:text-fg",
           )}
         >
@@ -65,15 +65,15 @@ function Ring({ progress, children, tone }: { progress: number; children: React.
   const r = 92;
   const c = 2 * Math.PI * r;
   return (
-    <div className="relative mx-auto h-56 w-56">
+    <div className="relative mx-auto aspect-square w-full max-w-60">
       <svg viewBox="0 0 208 208" className="h-full w-full -rotate-90">
-        <circle cx="104" cy="104" r={r} fill="none" strokeWidth="10" className="stroke-line" />
+        <circle cx="104" cy="104" r={r} fill="none" strokeWidth="8" className="stroke-line" />
         <circle
           cx="104"
           cy="104"
           r={r}
           fill="none"
-          strokeWidth="10"
+          strokeWidth="8"
           strokeLinecap="round"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - Math.max(0, Math.min(1, progress)))}
@@ -96,7 +96,6 @@ export function StudyPanel() {
   const active = t.kind !== null && t.running;
   const now = useNow(true, active ? 250 : 15000);
 
-  // ----- derived -----
   const todayKey = dayKey(new Date(now));
   const pomosToday = sessions.filter((s) => s.type === "pomodoro" && dayKey(s.startedAt) === todayKey).length;
   const streak = computeStreak(sessions, frozenDays, new Date(now));
@@ -117,99 +116,87 @@ export function StudyPanel() {
         title="Study"
         subtitle="Focus, log, and earn XP"
         right={
-          pomosToday > 0 ? (
-            <Pill tone="accent">
-              <TimerIcon className="h-3 w-3" /> {pomosToday} today
-            </Pill>
-          ) : undefined
+          <Pill tone={streak.current > 0 ? "gold" : "default"}>
+            <Flame className="size-3" aria-hidden /> {streak.current}d
+          </Pill>
         }
       />
 
-      <div className="space-y-4 px-5">
+      <div className="space-y-3 px-4">
         <SegmentedControl<Mode>
+          className="w-full"
           value={mode}
           onChange={setMode}
           options={[
             { value: "pomodoro", label: "Pomodoro" },
             { value: "focus", label: "Focus" },
-            { value: "manual", label: "Log manually" },
+            { value: "manual", label: "Log" },
           ]}
         />
 
-        {/* Context */}
         {place ? (
-          <div className="flex items-center gap-3 rounded-2xl border border-success/25 bg-gradient-to-br from-success/15 to-transparent p-3.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-success/20 text-success">
-              <Sparkles className="h-4 w-4" />
-            </div>
-            <div className="min-w-0 text-sm">
-              <div className="truncate font-medium">Checked in at {place.name}</div>
-              <div className="text-xs text-muted">
-                {boosted ? `${XP.checkedInMultiplier}× XP boost active` : "Study at a study spot for the XP boost"}
-              </div>
-            </div>
+          <div className="flex items-center gap-3 rounded-2xl bg-success/10 px-4 py-3 text-sm">
+            <MapPin className="size-4 shrink-0 text-success" aria-hidden />
+            <span className="min-w-0 truncate">
+              Checked in at <span className="font-medium">{place.name}</span>
+              {boosted && <span className="text-muted"> · {XP.checkedInMultiplier}× XP</span>}
+            </span>
           </div>
         ) : (
-          <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface-2 p-3.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-              <MapPin className="h-4 w-4" />
-            </div>
-            <div className="min-w-0 flex-1 text-xs text-muted">
-              Check in at a study spot on the map for {XP.checkedInMultiplier}× XP
-            </div>
-            <Button size="sm" variant="outline" onClick={() => useGame.getState().setPanel("explore")}>
-              Explore
+          <div className="flex items-center gap-3 rounded-2xl bg-surface-2 px-4 py-2">
+            <span className="min-w-0 flex-1 text-sm text-muted">Check in at a study spot for {XP.checkedInMultiplier}× XP</span>
+            <Button size="sm" variant="outline" className="h-10 shrink-0" onClick={() => useGame.getState().setPanel("explore")}>
+              Find a study spot
             </Button>
           </div>
         )}
 
         {mode === "pomodoro" && (
-          <Card className="bg-gradient-to-b from-accent-soft/60 to-surface-2 py-6">
+          <Card className="px-4 py-6">
             <Ring progress={progress} tone={isBreak ? "success" : "accent"}>
-              <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wider text-muted">
-                {isBreak ? <Coffee className="h-3.5 w-3.5" /> : <BookOpen className="h-3.5 w-3.5" />}
-                {pomoActive ? (isBreak ? "Break" : "Focus") : "Ready"}
+              <div className="flex items-center gap-1.5 text-xs font-medium text-muted">
+                {isBreak ? <Coffee className="size-3.5" aria-hidden /> : <BookOpen className="size-3.5" aria-hidden />}
+                {pomoActive ? (isBreak ? "Break" : t.running ? "Focus" : "Paused") : "Ready"}
               </div>
               <div className="mt-1 font-display text-5xl font-semibold tabular-nums tracking-tight">{fmtClock(displayMs)}</div>
               <div className="mt-1 text-xs text-muted">
-                {pomoActive && !t.running ? "Paused" : `${pomosToday} pomodoro${pomosToday === 1 ? "" : "s"} today`}
+                {pomosToday} pomodoro{pomosToday === 1 ? "" : "s"} today
               </div>
             </Ring>
 
-            <div className="mt-5 flex items-center justify-center gap-2">
+            <div className="mt-6 flex items-center justify-center gap-3">
               {!pomoActive ? (
-                <Button size="lg" disabled={otherBusy} onClick={() => t.startPomodoro()}>
-                  <Play className="h-4 w-4" /> Start focus
+                <Button size="lg" className="h-14 min-w-44 rounded-2xl text-base" disabled={otherBusy} onClick={() => t.startPomodoro()}>
+                  <Play className="size-5" aria-hidden /> Start focus
                 </Button>
               ) : (
                 <>
-                  <Button variant="outline" size="md" aria-label="Reset" onClick={() => t.reset()}>
-                    <RotateCcw className="h-4 w-4" />
+                  <Button variant="outline" className="size-12 rounded-full p-0" aria-label="Reset" onClick={() => t.reset()}>
+                    <RotateCcw className="size-4" aria-hidden />
                   </Button>
-                  {t.running ? (
-                    <Button size="lg" onClick={() => t.pause()}>
-                      <Pause className="h-4 w-4" /> Pause
-                    </Button>
-                  ) : (
-                    <Button size="lg" onClick={() => t.resume()}>
-                      <Play className="h-4 w-4" /> Resume
-                    </Button>
-                  )}
-                  <Button variant="outline" size="md" aria-label="Skip" onClick={() => t.skip()}>
-                    <SkipForward className="h-4 w-4" />
+                  <Button
+                    size="lg"
+                    className="h-14 min-w-36 rounded-2xl text-base"
+                    onClick={() => (t.running ? t.pause() : t.resume())}
+                  >
+                    {t.running ? <Pause className="size-5" aria-hidden /> : <Play className="size-5" aria-hidden />}
+                    {t.running ? "Pause" : "Resume"}
+                  </Button>
+                  <Button variant="outline" className="size-12 rounded-full p-0" aria-label="Skip" onClick={() => t.skip()}>
+                    <SkipForward className="size-4" aria-hidden />
                   </Button>
                 </>
               )}
             </div>
             {otherBusy && <p className="mt-3 text-center text-xs text-muted">Stop your focus stopwatch to start a pomodoro.</p>}
 
-            <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-4">
-              <div>
-                <div className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted">Focus</div>
+            <div className="mt-6 space-y-3 border-t border-line pt-4">
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-muted">Focus</span>
                 <Chips value={t.focusMin} options={[15, 25, 50]} suffix="m" onChange={(v) => !pomoActive && t.setDurations(v, undefined)} />
               </div>
-              <div>
-                <div className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted">Break</div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="text-xs font-medium text-muted">Break</span>
                 <Chips value={t.breakMin} options={[5, 10]} suffix="m" onChange={(v) => !pomoActive && t.setDurations(undefined, v)} />
               </div>
             </div>
@@ -217,66 +204,56 @@ export function StudyPanel() {
         )}
 
         {mode === "focus" && (
-          <Card className="bg-gradient-to-b from-accent-soft/60 to-surface-2 py-6 text-center">
-            <div className="text-xs font-medium uppercase tracking-wider text-muted">Stopwatch</div>
+          <Card className="px-4 py-6 text-center">
+            <div className="text-xs font-medium text-muted">Stopwatch</div>
             <div className="my-3 font-display text-6xl font-semibold tabular-nums tracking-tight">
               {fmtClock(t.kind === "focus" ? timerDisplayMs(t, now) : 0)}
             </div>
             <p className="mb-5 text-xs text-muted">Open-ended deep work. Minutes are logged when you stop.</p>
             {t.kind === "focus" ? (
-              <Button size="lg" variant="danger" onClick={() => t.stopFocus()}>
-                <Square className="h-4 w-4" /> Stop &amp; log
+              <Button size="lg" variant="danger" className="h-14 min-w-44 rounded-2xl text-base" onClick={() => t.stopFocus()}>
+                <Square className="size-4" aria-hidden /> Stop &amp; log
               </Button>
             ) : (
-              <Button size="lg" disabled={pomoActive} onClick={() => t.startFocus()}>
-                <Play className="h-4 w-4" /> Start
+              <Button size="lg" className="h-14 min-w-44 rounded-2xl text-base" disabled={pomoActive} onClick={() => t.startFocus()}>
+                <Play className="size-5" aria-hidden /> Start
               </Button>
             )}
-            {pomoActive && t.kind !== "focus" && <p className="mt-3 text-xs text-muted">Reset your pomodoro first.</p>}
+            {pomoActive && <p className="mt-3 text-xs text-muted">Reset your pomodoro first.</p>}
           </Card>
         )}
 
         {mode === "manual" && <ManualLog />}
 
-        {/* Today summary */}
         <Card>
-          <div className="flex items-center justify-between">
+          <div className="flex items-baseline justify-between">
             <div className="text-sm font-medium">Today</div>
-            <Pill tone={streak.current > 0 ? "gold" : "default"}>
-              <Flame className="h-3 w-3" /> {streak.current}-day streak
-            </Pill>
+            <div className="text-xs text-muted">
+              <span className="font-display text-base font-semibold text-fg">{formatMinutes(todayMin)}</span> / {XP.minStreakMinutes}m goal
+            </div>
           </div>
-          <div className="mt-3 flex items-baseline justify-between text-xs text-muted">
-            <span>
-              <span className="font-display text-lg font-semibold text-fg">{formatMinutes(todayMin)}</span> studied
-            </span>
-            <span>Goal {XP.minStreakMinutes}m</span>
-          </div>
-          <ProgressBar className="mt-2" value={todayMin / XP.minStreakMinutes} tone={todayMin >= XP.minStreakMinutes ? "success" : "accent"} />
-          <p className="mt-3 text-xs text-muted">
-            {todayMin >= XP.minStreakMinutes ? "Streak secured for today." : `${XP.minStreakMinutes - todayMin} more min keeps your streak alive.`}
+          <ProgressBar className="mt-3" value={todayMin / XP.minStreakMinutes} tone={todayMin >= XP.minStreakMinutes ? "success" : "accent"} />
+          <p className="mt-2.5 text-xs text-muted">
+            {todayMin >= XP.minStreakMinutes
+              ? "Streak secured for today."
+              : `${XP.minStreakMinutes - todayMin} more min keeps your streak alive.`}
+            {" "}25 min = {studyXp(25, boosted, false)} XP{boosted ? " boosted" : ""}.
           </p>
-          <div className="mt-3 rounded-xl bg-xp/10 px-3 py-2 text-xs text-xp">
-            <Zap className="mr-1 inline h-3 w-3" />
-            25 min {boosted ? "boosted" : "of study"} = {studyXp(25, boosted, false)} XP
-            {" · "}pomodoro = {studyXp(t.focusMin, boosted, true)} XP
-          </div>
         </Card>
 
-        {/* Recent */}
         <div>
-          <div className="mb-2 text-sm font-medium">Recent sessions</div>
+          <SectionTitle>Recent sessions</SectionTitle>
           {sessions.length === 0 ? (
-            <Card className="text-center text-sm text-muted">No sessions yet. Start your first one!</Card>
+            <EmptyState title="No sessions yet" body="Start a timer or log time to see it here." />
           ) : (
             <div className="space-y-2">
-              {sessions.slice(0, 8).map((s) => {
+              {sessions.slice(0, 6).map((s) => {
                 const I = TYPE_ICON[s.type];
                 const pl = s.placeId ? PLACE_BY_ID[s.placeId] : undefined;
                 return (
-                  <div key={s.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface-2 px-3 py-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                      <I className="h-4 w-4" />
+                  <div key={s.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface-solid px-3 py-2.5">
+                    <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                      <I className="size-4" aria-hidden />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="truncate text-sm font-medium">
@@ -305,7 +282,7 @@ function ManualLog() {
 
   const n = Number(minutes);
   const valid = Number.isFinite(n) && n >= 5 && n <= 600;
-  const field = "h-10 w-full rounded-xl border border-line bg-surface-2 px-3 text-sm outline-none transition focus:border-accent/60";
+  const field = "h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-base outline-none transition focus:border-accent/60";
 
   const submit = () => {
     if (!valid) return;
@@ -329,7 +306,7 @@ function ManualLog() {
   };
 
   return (
-    <Card className="space-y-3.5">
+    <Card className="space-y-3.5 p-4">
       <label className="block">
         <span className="mb-1 block text-xs font-medium text-muted">Minutes (5–600)</span>
         <input type="number" min={5} max={600} value={minutes} onChange={(e) => setMinutes(e.target.value)} className={field} />

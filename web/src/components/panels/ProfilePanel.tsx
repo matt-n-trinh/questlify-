@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import clsx from "clsx";
-import { Compass, Flame, Gem, Library, type LucideIcon, Map, Moon, Timer, Utensils } from "lucide-react";
+import { Coffee, Flame, Library, type LucideIcon, Map, MapPin, Moon, Sunrise, Timer } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useShallow } from "zustand/react/shallow";
-import { Button, Card, PanelHeader, ProgressBar, Stat } from "@/components/ui";
-import { PLACES, ZONES, placesInZone } from "@/data/places";
-import { computeStreak, dayKey, formatMinutes, levelInfo, minutesByDay } from "@/lib/game";
+import { Button, Card, PanelHeader, ProgressBar, SectionTitle, SegmentedControl, Stat } from "@/components/ui";
+import { KIND_META, PLACES, PLACE_BY_ID } from "@/data/places";
+import type { PlaceKind } from "@/lib/types";
+import { dayKey, formatMinutes, levelInfo, minutesByDay } from "@/lib/game";
 import { selectStats, useGame } from "@/store/game";
 
 const SWATCHES = ["#2563eb", "#f43f5e", "#f59e0b", "#10b981", "#8b5cf6", "#0ea5e9"];
@@ -46,9 +48,9 @@ function NameEditor({ initial, onSave }: { initial: string; onSave: (name: strin
         onChange={(e) => setDraft(e.target.value)}
         maxLength={24}
         aria-label="Display name"
-        className="h-10 min-w-0 flex-1 rounded-xl border border-line bg-surface-solid px-3 text-sm outline-none transition focus:border-accent"
+        className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface-2 px-3 text-base outline-none transition focus:border-accent"
       />
-      <Button type="submit" size="md" disabled={!dirty}>
+      <Button type="submit" className="h-11" disabled={!dirty}>
         Save
       </Button>
     </form>
@@ -63,6 +65,73 @@ interface BadgeDef {
   earned: boolean;
 }
 
+const THEMES = [
+  { value: "light", label: "Light" },
+  { value: "dark", label: "Dark" },
+  { value: "system", label: "System" },
+];
+
+function Settings() {
+  const demoMode = useGame((s) => s.demoMode);
+  const setDemoMode = useGame((s) => s.setDemoMode);
+  const resetProgress = useGame((s) => s.resetProgress);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  return (
+    <Card className="space-y-4">
+      <div className="flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <div className="text-sm font-medium">Demo mode</div>
+          <p className="mt-0.5 text-xs leading-relaxed text-muted">
+            Check in from anywhere. Handy for presenting. Turn off to require being within ~100 m (GPS).
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={demoMode}
+          aria-label="Demo mode"
+          onClick={() => setDemoMode(!demoMode)}
+          className={clsx(
+            "relative h-7 w-12 shrink-0 rounded-full transition",
+            demoMode ? "bg-accent" : "bg-surface-2 ring-1 ring-line",
+          )}
+        >
+          <span
+            className={clsx(
+              "absolute top-1 size-5 rounded-full bg-white shadow transition-all",
+              demoMode ? "left-6" : "left-1",
+            )}
+          />
+        </button>
+      </div>
+      <div>
+        <div className="mb-1.5 text-sm font-medium">Theme</div>
+        <SegmentedControl
+          className="w-full"
+          value={mounted ? (theme ?? "system") : "system"}
+          options={THEMES}
+          onChange={setTheme}
+        />
+      </div>
+      <Button
+        variant="outline"
+        className="w-full text-danger"
+        onClick={() => {
+          if (window.confirm("Reset all progress on this device? This cannot be undone.")) resetProgress();
+        }}
+      >
+        Reset progress
+      </Button>
+    </Card>
+  );
+}
+
 export function ProfilePanel() {
   // Fixed at mount; avoids calling Date.now() during render.
   const [now] = useState(() => new Date());
@@ -75,14 +144,14 @@ export function ProfilePanel() {
         avatarColor: s.avatarColor,
         xp: s.xp,
         xpLog: s.xpLog,
-        discovered: s.discovered,
+        visited: s.visited,
         sessions: s.sessions,
         frozenDays: s.frozenDays,
         streakFreezes: s.streakFreezes,
         studyMinutes: stats.studyMinutes,
         minutesAtPlaces: stats.minutesAtPlaces,
         questsCompleted: stats.questsCompleted,
-        placesDiscovered: stats.placesDiscovered,
+        placesVisited: stats.placesVisited,
         streakCurrent: stats.streak.current,
         streakBest: stats.streak.best,
       };
@@ -90,192 +159,164 @@ export function ProfilePanel() {
   );
   const setProfile = useGame((s) => s.setProfile);
   const applyStreakFreeze = useGame((s) => s.applyStreakFreeze);
-  const resetProgress = useGame((s) => s.resetProgress);
 
   const level = levelInfo(p.xp);
-  const discoveredSet = new Set(Object.keys(p.discovered));
-  const discoveredPlaces = PLACES.filter((pl) => discoveredSet.has(pl.id));
-  const countWhere = (pred: (pl: (typeof PLACES)[number]) => boolean) => discoveredPlaces.filter(pred).length;
+  const visitedPlaces = Object.keys(p.visited)
+    .map((id) => PLACE_BY_ID[id])
+    .filter((pl): pl is (typeof PLACES)[number] => !!pl);
+  const countKind = (k: PlaceKind) => visitedPlaces.filter((pl) => pl.kind === k).length;
+  const totalKind = (k: PlaceKind) => PLACES.filter((pl) => pl.kind === k).length;
 
-  // Streak / freeze
   const yesterdayKey = dayKey(shiftDays(now, -1));
   const freezeUsedForYesterday = p.frozenDays.includes(yesterdayKey);
   const byDay = minutesByDay(p.sessions);
-  const streak = computeStreak(p.sessions, p.frozenDays, now);
   const last14 = Array.from({ length: 14 }, (_, i) => {
     const d = shiftDays(now, i - 13);
     const key = dayKey(d);
-    const minutes = byDay[key] ?? 0;
-    return { key, minutes, label: d.toLocaleDateString(undefined, { weekday: "short" }) };
+    return { key, minutes: byDay[key] ?? 0, label: d.toLocaleDateString(undefined, { weekday: "short" }) };
   });
 
-  // Badges
-  const libraryCount = countWhere((pl) => pl.category === "library");
-  const foodCount = countWhere((pl) => pl.kind === "food");
-  const legendaryCount = countWhere((pl) => pl.rarity === "legendary");
+  const libraryCount = visitedPlaces.filter((pl) => pl.kind === "study" && pl.type === "library").length;
   const badges: BadgeDef[] = [
-    { id: "first", title: "First Discovery", desc: "Find your first place", icon: Compass, earned: p.placesDiscovered >= 1 },
+    { id: "first", title: "First check-in", desc: "Visit your first spot", icon: MapPin, earned: p.placesVisited >= 1 },
     {
       id: "owl",
-      title: "Night Owl",
-      desc: "Start a study session after 10pm",
+      title: "Night owl",
+      desc: "Study after 10pm",
       icon: Moon,
       earned: p.sessions.some((s) => new Date(s.startedAt).getHours() >= 22),
     },
-    { id: "library", title: "Library Legend", desc: "Discover 4 libraries", icon: Library, earned: libraryCount >= 4 },
-    { id: "streak7", title: "Week on Fire", desc: "Reach a 7-day streak", icon: Flame, earned: p.streakBest >= 7 },
-    { id: "hours10", title: "10 Hours", desc: "Log 10 hours of study", icon: Timer, earned: p.studyMinutes >= 600 },
-    { id: "explorer", title: "Explorer", desc: "Discover 25 places", icon: Map, earned: p.placesDiscovered >= 25 },
-    { id: "legend", title: "Legendary Finder", desc: "Discover a legendary spot", icon: Gem, earned: legendaryCount >= 1 },
-    { id: "foodie", title: "Foodie", desc: "Discover 8 food spots", icon: Utensils, earned: foodCount >= 8 },
+    {
+      id: "early",
+      title: "Early bird",
+      desc: "Study before 8am",
+      icon: Sunrise,
+      earned: p.sessions.some((s) => new Date(s.startedAt).getHours() < 8),
+    },
+    { id: "library", title: "Library regular", desc: "Visit 3 libraries", icon: Library, earned: libraryCount >= 3 },
+    { id: "streak7", title: "7-day streak", desc: "Study 7 days in a row", icon: Flame, earned: p.streakBest >= 7 },
+    { id: "hours10", title: "10 hours", desc: "Study 10 hours total", icon: Timer, earned: p.studyMinutes >= 600 },
+    { id: "explorer", title: "25 places", desc: "Visit 25 places", icon: Map, earned: p.placesVisited >= 25 },
+    { id: "coffee", title: "Coffee lover", desc: "Visit 5 cafés", icon: Coffee, earned: countKind("cafe") >= 5 },
   ];
   const badgesEarned = badges.filter((b) => b.earned).length;
-
-  const recentXp = p.xpLog.slice(0, 10);
+  const recentXp = p.xpLog.slice(0, 6);
 
   return (
-    <div className="flex flex-col gap-4 pb-6">
-      <PanelHeader title="Profile" subtitle="Your campus record" />
+    <div className="pb-6">
+      <PanelHeader title="Profile" subtitle={level.title} />
 
-      <div className="space-y-4 px-5">
-        {/* Header */}
-        <Card className="flex flex-col gap-4">
-          <div className="flex items-center gap-4">
+      <div className="space-y-3 px-4">
+        <Card className="space-y-4">
+          <div className="flex items-center gap-3">
             <div
               aria-hidden
-              className="grid h-16 w-16 shrink-0 place-items-center rounded-full font-display text-lg font-semibold text-white shadow-sm"
+              className="grid size-14 shrink-0 place-items-center rounded-full font-display text-lg font-semibold text-white"
               style={{ background: p.avatarColor }}
             >
               {initials(p.displayName)}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate font-display text-lg font-semibold">{p.displayName}</div>
-              <div className="text-xs text-muted">{level.title}</div>
+              <div className="truncate font-display text-base font-semibold">{p.displayName}</div>
+              <div className="text-xs text-muted">
+                Level {level.level} · {p.xp.toLocaleString()} XP
+              </div>
             </div>
+          </div>
+          <div>
+            <ProgressBar value={level.progress} tone="xp" />
+            <div className="mt-1.5 text-xs text-muted">{level.toNext.toLocaleString()} XP to level {level.level + 1}</div>
           </div>
           <NameEditor key={p.displayName} initial={p.displayName} onSave={(name) => setProfile(name, p.avatarColor)} />
-          <div>
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-wider text-muted">Avatar colour</div>
-            <div className="flex gap-2">
-              {SWATCHES.map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  aria-label={`Use colour ${c}`}
-                  aria-pressed={p.avatarColor === c}
-                  onClick={() => setProfile(p.displayName, c)}
-                  className={clsx(
-                    "h-7 w-7 rounded-full transition hover:scale-110",
-                    p.avatarColor === c && "ring-2 ring-fg ring-offset-2 ring-offset-surface-solid",
-                  )}
-                  style={{ background: c }}
-                />
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-2.5">
+            {SWATCHES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                aria-label={`Use colour ${c}`}
+                aria-pressed={p.avatarColor === c}
+                onClick={() => setProfile(p.displayName, c)}
+                className={clsx(
+                  "size-8 rounded-full transition",
+                  p.avatarColor === c && "ring-2 ring-fg ring-offset-2 ring-offset-surface-solid",
+                )}
+                style={{ background: c }}
+              />
+            ))}
           </div>
         </Card>
 
-        {/* Level */}
-        <Card>
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <div className="text-[11px] font-medium uppercase tracking-wider text-muted">Level {level.level}</div>
-              <div className="font-display text-lg font-semibold">{level.title}</div>
-            </div>
-            <div className="text-right text-xs text-muted">{level.toNext.toLocaleString()} XP to next level</div>
-          </div>
-          <ProgressBar value={level.progress} tone="xp" className="mt-3" />
-        </Card>
-
-        {/* Stats */}
         <div className="grid grid-cols-2 gap-3">
-          <Stat label="Total XP" value={p.xp.toLocaleString()} />
           <Stat label="Study time" value={formatMinutes(p.studyMinutes)} />
           <Stat label="Time at spots" value={formatMinutes(p.minutesAtPlaces)} />
-          <Stat label="Places" value={`${p.placesDiscovered} / ${PLACES.length}`} hint="discovered" />
-          <Stat label="Quests" value={p.questsCompleted} hint="completed" />
-          <Stat label="Streak" value={`${p.streakCurrent}d`} hint={`best ${p.streakBest}d`} />
+          <Stat label="Places visited" value={`${p.placesVisited} / ${PLACES.length}`} />
+          <Stat label="Quests done" value={p.questsCompleted} />
         </div>
 
-        {/* Streak */}
-        <Card className="space-y-4">
+        <Card className="space-y-3">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2 font-display text-lg font-semibold">
-                <span aria-hidden>🔥</span>
-                {streak.current}-day streak
+              <div className="flex items-center gap-1.5 font-display text-base font-semibold">
+                <Flame className="size-4 text-gold" aria-hidden /> {p.streakCurrent}-day streak
               </div>
               <div className="text-xs text-muted">
-                Freezes: <span className="font-semibold text-fg">{p.streakFreezes}</span> <span aria-hidden>❄️</span>
+                Best {p.streakBest}d · {p.streakFreezes} freeze{p.streakFreezes === 1 ? "" : "s"}
               </div>
             </div>
             <Button
               variant="outline"
-              size="sm"
+              className="h-10"
               disabled={p.streakFreezes <= 0 || freezeUsedForYesterday}
               onClick={() => applyStreakFreeze()}
             >
-              Use freeze for yesterday
+              Freeze yesterday
             </Button>
           </div>
-          <div className="grid grid-cols-7 gap-1.5">
+          <div className="grid gap-1" style={{ gridTemplateColumns: "repeat(14, minmax(0, 1fr))" }}>
             {last14.map((day) => (
-              <div key={day.key} className="flex flex-col items-center gap-1">
-                <div
-                  title={`${day.key}: ${day.minutes} min`}
-                  className={clsx(
-                    "aspect-square w-full rounded-md",
-                    day.minutes >= 25 ? "bg-success" : day.minutes > 0 ? "bg-success/30" : "bg-surface-2 ring-1 ring-line",
-                  )}
-                />
-                <span className="text-[9px] text-muted">{day.label.slice(0, 2)}</span>
-              </div>
+              <div
+                key={day.key}
+                title={`${day.key}: ${day.minutes} min`}
+                className={clsx(
+                  "aspect-square rounded-[4px]",
+                  day.minutes >= 25 ? "bg-success" : day.minutes > 0 ? "bg-success/30" : "bg-surface-2",
+                )}
+              />
             ))}
           </div>
-          <p className="text-[11px] text-muted">Last 14 days. Green squares hit 25+ study minutes.</p>
+          <p className="text-[11px] text-muted">Last 14 days. Solid green = 25+ study minutes.</p>
         </Card>
 
-        {/* Exploration by zone */}
         <Card className="space-y-3">
-          <div className="font-display text-base font-semibold">Exploration by zone</div>
-          {ZONES.map((z) => {
-            const zonePlaces = placesInZone(z.id);
-            const found = zonePlaces.filter((pl) => discoveredSet.has(pl.id)).length;
-            return (
-              <div key={z.id}>
-                <div className="mb-1 flex items-baseline justify-between gap-2 text-xs">
-                  <span className="font-medium">{z.name}</span>
-                  <span className="tabular-nums text-muted">
-                    {found} / {zonePlaces.length}
-                  </span>
-                </div>
-                <ProgressBar value={zonePlaces.length ? found / zonePlaces.length : 0} />
+          <div className="text-sm font-medium">Visited by type</div>
+          {(["study", "cafe", "food"] as const).map((k) => (
+            <div key={k}>
+              <div className="mb-1 flex items-baseline justify-between text-xs">
+                <span className="font-medium">{KIND_META[k].label}</span>
+                <span className="tabular-nums text-muted">
+                  {countKind(k)} / {totalKind(k)}
+                </span>
               </div>
-            );
-          })}
+              <ProgressBar value={totalKind(k) ? countKind(k) / totalKind(k) : 0} />
+            </div>
+          ))}
         </Card>
 
-        {/* Badges */}
         <div>
-          <div className="mb-2 flex items-baseline justify-between">
-            <div className="font-display text-base font-semibold">Badges</div>
-            <div className="text-xs text-muted">
-              {badgesEarned} / {badges.length} unlocked
-            </div>
-          </div>
-          <ul className="grid grid-cols-2 gap-3">
+          <SectionTitle right={<span className="text-[11px] text-muted">{badgesEarned} / {badges.length}</span>}>Badges</SectionTitle>
+          <ul className="grid grid-cols-2 gap-2">
             {badges.map((b) => {
               const Icon = b.icon;
               return (
                 <li
                   key={b.id}
                   className={clsx(
-                    "rounded-2xl border p-3 transition",
-                    b.earned ? "border-gold/40 bg-gold/10" : "border-line bg-surface-2 opacity-50 grayscale",
+                    "rounded-2xl border p-3",
+                    b.earned ? "border-gold/40 bg-gold/10" : "border-line bg-surface-solid opacity-50",
                   )}
                 >
-                  <Icon className={clsx("h-5 w-5", b.earned ? "text-gold" : "text-muted")} aria-hidden />
-                  <div className="mt-2 text-sm font-semibold leading-tight">{b.title}</div>
+                  <Icon className={clsx("size-5", b.earned ? "text-amber-700 dark:text-gold" : "text-muted")} aria-hidden />
+                  <div className="mt-2 text-sm font-medium leading-tight">{b.title}</div>
                   <div className="mt-0.5 text-[11px] leading-snug text-muted">{b.desc}</div>
                 </li>
               );
@@ -283,11 +324,10 @@ export function ProfilePanel() {
           </ul>
         </div>
 
-        {/* Recent XP */}
-        <Card className="space-y-2">
-          <div className="font-display text-base font-semibold">Recent XP activity</div>
+        <Card className="space-y-1">
+          <div className="text-sm font-medium">Recent XP</div>
           {recentXp.length === 0 ? (
-            <p className="text-sm text-muted">No XP yet. Check in somewhere to get started.</p>
+            <p className="pt-1 text-xs text-muted">No XP yet. Check in somewhere to get started.</p>
           ) : (
             <ul className="divide-y divide-line">
               {recentXp.map((e) => (
@@ -305,20 +345,10 @@ export function ProfilePanel() {
           )}
         </Card>
 
-        {/* Danger zone */}
-        <Card className="space-y-3 border-danger/30">
-          <div className="font-display text-base font-semibold text-danger">Danger zone</div>
-          <p className="text-xs text-muted">Wipes XP, discoveries, sessions and streaks stored on this device.</p>
-          <Button
-            variant="danger"
-            size="sm"
-            onClick={() => {
-              if (window.confirm("Reset all demo progress on this device? This cannot be undone.")) resetProgress();
-            }}
-          >
-            Reset demo progress
-          </Button>
-        </Card>
+        <div>
+          <SectionTitle>Settings</SectionTitle>
+          <Settings />
+        </div>
       </div>
     </div>
   );

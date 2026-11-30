@@ -1,25 +1,34 @@
 import raw from "./places.json";
-import type { Place, PlaceKind, ZoneId } from "@/lib/types";
+import roomsRaw from "./rooms.json";
+import type { Place, PlaceKind, Room } from "@/lib/types";
 
+/** Study spots (researched) + cafés & food (official UBC open data). Built by scripts/build-data.py */
 export const PLACES: Place[] = raw as Place[];
 export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map((p) => [p.id, p]));
 
-export const KIND_META: Record<PlaceKind, { label: string; color: string; emoji: string }> = {
-  study: { label: "Study spots", color: "#3b82f6", emoji: "📚" },
-  food: { label: "Food & coffee", color: "#f97316", emoji: "☕" },
-  landmark: { label: "Landmarks", color: "#a855f7", emoji: "🗺️" },
-  shop: { label: "Shops", color: "#14b8a6", emoji: "🛍️" },
+/** Bookable UBC Library rooms (LibCal) grouped by building code. */
+export const ROOMS_BY_BUILDING = roomsRaw as Record<string, Room[]>;
+
+export const KIND_META: Record<PlaceKind, { label: string; short: string; color: string; icon: "book" | "coffee" | "utensils" }> = {
+  study: { label: "Study spots", short: "Study", color: "#2563eb", icon: "book" },
+  cafe: { label: "Coffee & tea", short: "Coffee", color: "#b45309", icon: "coffee" },
+  food: { label: "Food", short: "Food", color: "#e11d48", icon: "utensils" },
 };
 
-export const ZONES: { id: ZoneId; name: string; blurb: string }[] = [
-  { id: "north", name: "North Point", blurb: "MOA, Rose Garden, Law, cliffs to Wreck Beach" },
-  { id: "west", name: "West Gardens", blurb: "Nitobe, Asian Centre, Chan Centre" },
-  { id: "central", name: "Main Mall Core", blurb: "IKB, Koerner, the Nest, Buchanan" },
-  { id: "east", name: "East Mall", blurb: "Life Building, Woodward, Gage" },
-  { id: "south", name: "Science Quarter", blurb: "CS, Life Sciences, Forestry, Beaty" },
-  { id: "far-south", name: "Wesbrook Frontier", blurb: "Thunderbird, Botanical Garden, Wesbrook Village" },
-];
+export const NOISE_LABEL: Record<string, string> = {
+  silent: "Silent",
+  quiet: "Quiet",
+  moderate: "Some chatter",
+  social: "Social / loud",
+};
 
-export function placesInZone(zone: ZoneId) {
-  return PLACES.filter((p) => p.zone === zone);
+export const CROWD_LABEL: Record<string, string> = {
+  "usually-packed": "Usually packed",
+  "busy-peak-hours": "Busy at peak hours",
+  moderate: "Moderate",
+  "usually-empty": "Usually quiet",
+};
+
+export function logoUrl(domain: string, size = 64) {
+  return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=${size}`;
 }

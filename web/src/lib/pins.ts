@@ -1,30 +1,42 @@
 import { PLACES } from "@/data/places";
-import { distanceMeters } from "./geo";
 import type { Place } from "./types";
 
-/** Places closer than this share one map pin (e.g. the six IKB spots). */
-const GROUP_RADIUS_M = 24;
+export type PinKind = "study" | "eat";
 
 export interface PinGroup {
-  id: string;
+  key: string;
+  kind: PinKind;
   lat: number;
   lng: number;
   places: Place[];
+  buildingCode: string | null;
+  building: string | null;
 }
 
-function buildGroups(): PinGroup[] {
-  const groups: PinGroup[] = [];
+/**
+ * One map pin per building per kind: all study spots inside IKB share a pin,
+ * all food outlets in the Nest share a pin. Keeps the map clean and every pin
+ * sits on its building's official UBC coordinate.
+ */
+function build(): PinGroup[] {
+  const map = new Map<string, PinGroup>();
   for (const p of PLACES) {
-    const g = groups.find((x) => distanceMeters(x, p) <= GROUP_RADIUS_M);
-    if (g) {
-      g.places.push(p);
-      g.lat = g.places.reduce((a, x) => a + x.lat, 0) / g.places.length;
-      g.lng = g.places.reduce((a, x) => a + x.lng, 0) / g.places.length;
-    } else {
-      groups.push({ id: `g-${p.id}`, lat: p.lat, lng: p.lng, places: [p] });
+    const kind: PinKind = p.kind === "study" ? "study" : "eat";
+    const key = `${kind}:${p.buildingCode ?? p.id}`;
+    let g = map.get(key);
+    if (!g) {
+      g = { key, kind, lat: 0, lng: 0, places: [], buildingCode: p.buildingCode ?? null, building: p.building ?? null };
+      map.set(key, g);
     }
+    g.places.push(p);
   }
-  return groups;
+  for (const g of map.values()) {
+    // study spots already sit on the building point; food outlets use the mean of their own (official) points
+    g.lat = g.places.reduce((a, p) => a + p.lat, 0) / g.places.length;
+    g.lng = g.places.reduce((a, p) => a + p.lng, 0) / g.places.length;
+  }
+  return [...map.values()];
 }
 
-export const PIN_GROUPS: PinGroup[] = buildGroups();
+export const PIN_GROUPS: PinGroup[] = build();
+export const PIN_GROUP_BY_KEY: Record<string, PinGroup> = Object.fromEntries(PIN_GROUPS.map((g) => [g.key, g]));

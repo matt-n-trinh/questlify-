@@ -5,7 +5,7 @@ import { Sparkles } from "lucide-react";
 import { useGame } from "@/store/game";
 import { Button } from "./ui";
 
-const COLORS = ["#f2a900", "#5b8cff", "#a78bfa", "#22c55e", "#fb7185", "#fbbf24"];
+const COLORS = ["#e8a400", "#5b9dff", "#a78bfa", "#22c55e", "#fb7185"];
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -31,18 +31,18 @@ interface Bit {
 
 function makeBits(seed: number): Bit[] {
   const r = mulberry32(seed);
-  return Array.from({ length: 72 }, () => {
+  return Array.from({ length: 32 }, () => {
     const angle = r() * Math.PI * 2;
-    const dist = 160 + r() * 380;
+    const dist = 100 + r() * 220;
     return {
-      w: 6 + r() * 6,
-      h: 8 + r() * 10,
+      w: 5 + r() * 4,
+      h: 7 + r() * 7,
       color: COLORS[Math.floor(r() * COLORS.length)],
       dx: Math.cos(angle) * dist,
-      dy: Math.sin(angle) * dist * 0.8 + 220 + r() * 160,
-      rot: (r() - 0.5) * 1080,
-      dur: 1.6 + r() * 1.4,
-      delay: r() * 0.18,
+      dy: Math.sin(angle) * dist * 0.7 + 120 + r() * 100,
+      rot: (r() - 0.5) * 720,
+      dur: 1.2 + r() * 0.9,
+      delay: r() * 0.12,
     };
   });
 }
@@ -55,7 +55,7 @@ export function LevelUpCelebration() {
 
   useEffect(() => {
     if (!nonce) return;
-    const t = setTimeout(clear, 4500);
+    const t = setTimeout(clear, 3500);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") clear();
     };
@@ -73,7 +73,7 @@ export function LevelUpCelebration() {
       key={celebration.nonce}
       role="dialog"
       aria-label={`Level ${celebration.level} reached`}
-      className="fade-in absolute inset-0 z-[60] grid place-items-center overflow-hidden bg-black/55 backdrop-blur-sm"
+      className="fade-in absolute inset-0 z-[60] grid place-items-center overflow-hidden bg-black/40 p-6"
       onClick={clear}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
@@ -96,25 +96,19 @@ export function LevelUpCelebration() {
           />
         ))}
       </div>
-      <div className="pop-in relative flex flex-col items-center text-center" onClick={(e) => e.stopPropagation()}>
-        <div className="mb-6 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-gold">
-          <Sparkles className="size-4" /> Level up
+      <div
+        className="pop-in relative w-full max-w-xs rounded-3xl border border-line bg-surface-solid p-6 text-center shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+          <Sparkles className="size-3.5 text-gold" aria-hidden /> Level up
         </div>
-        <div
-          className="ring-pulse relative grid size-44 place-items-center rounded-full"
-          style={{
-            background: "conic-gradient(from 200deg, #f2a900, #a78bfa, #5b8cff, #f2a900)",
-            ["--ring-color" as string]: "rgba(242,169,0,0.5)",
-            boxShadow: "0 0 80px 10px rgba(167,139,250,0.45), 0 0 140px 30px rgba(242,169,0,0.25)",
-          }}
-        >
-          <div className="grid size-[9.5rem] place-items-center rounded-full bg-[#0b1020]">
-            <span className="font-display text-7xl font-bold text-white">{celebration.level}</span>
-          </div>
+        <div className="mx-auto mt-4 grid size-24 place-items-center rounded-full bg-accent-soft ring-4 ring-accent/20">
+          <span className="font-display text-5xl font-semibold text-accent">{celebration.level}</span>
         </div>
-        <h2 className="mt-8 font-display text-4xl font-semibold tracking-tight text-white">Level {celebration.level}</h2>
-        <p className="mt-1 text-lg text-gold">{celebration.title}</p>
-        <Button size="lg" variant="gold" className="mt-8 px-8" onClick={clear} autoFocus>
+        <h2 className="mt-4 font-display text-xl font-semibold tracking-tight">{celebration.title}</h2>
+        <p className="mt-1 text-sm text-muted">You reached level {celebration.level}.</p>
+        <Button size="lg" className="mt-5 w-full" onClick={clear} autoFocus>
           Keep going
         </Button>
       </div>

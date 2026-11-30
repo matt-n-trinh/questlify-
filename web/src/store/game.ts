@@ -2,16 +2,15 @@
 
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { PLACES, PLACE_BY_ID } from "@/data/places";
+import { PLACE_BY_ID } from "@/data/places";
 import { getEvents, eventStatus } from "@/data/events";
 import { QUESTS } from "@/data/quests";
-import {
-  BREADCRUMB_SPACING_M,
-  CHECKIN_RADIUS_M,
-  distanceMeters,
-} from "@/lib/geo";
+import { CHECKIN_RADIUS_M, distanceMeters, formatDistance } from "@/lib/geo";
 import {
   XP,
+  MAX_CHECKIN_MIN,
+  isCheckInStale,
+  minutesByDay,
   checkinMinutes,
   computeStreak,
   dayKey,
@@ -24,11 +23,15 @@ import {
 import type { CheckIn, LatLng, PlaceKind, StudySession, Toast, XpEvent } from "@/lib/types";
 
 export type PanelId = "explore" | "quests" | "study" | "leaderboard" | "profile";
-export type LocationMode = "simulate" | "gps";
+export type SheetSize = "peek" | "half" | "full";
+/** One map pin = all study spots, or all places to eat, in one building. */
+export interface PinGroupRef {
+  key: string;
+  ids: string[];
+}
 
-interface Player extends LatLng {
-  accuracy?: number;
-  source: LocationMode;
+export interface UserLocation extends LatLng {
+  accuracy: number;
 }
 
 interface GameState {
@@ -37,8 +40,8 @@ interface GameState {
   avatarColor: string;
   xp: number;
   xpLog: XpEvent[];
-  breadcrumbs: LatLng[];
-  discovered: Record<string, string>; // placeId -> ISO time
+  /** placeId -> ISO time of the first check-in there */
+  visited: Record<string, string>;
   activeCheckIn: CheckIn | null;
   checkins: CheckIn[]; // completed
   sessions: StudySession[];
@@ -47,36 +50,37 @@ interface GameState {
   frozenDays: string[];
   streakFreezes: number;
   onboarded: boolean;
+  /** Demo mode lets you check in from anywhere (for presenting on a laptop). */
+  demoMode: boolean;
 
   // ---- session-only UI ----
-  player: Player | null;
-  locationMode: LocationMode;
-  teleportArmed: boolean;
+  userLocation: UserLocation | null;
   panel: PanelId | null;
+  sheet: SheetSize;
   selectedPlaceId: string | null;
+  selectedGroup: PinGroupRef | null;
   kindFilter: Record<PlaceKind, boolean>;
   search: string;
   toasts: Toast[];
   flyTo: (LatLng & { zoom?: number; nonce: number }) | null;
-  lastReveal: (LatLng & { nonce: number }) | null;
-  /** Set when the player levels up; the UI shows a celebration and then clears it. */
   celebration: { level: number; title: string; nonce: number } | null;
-  /** Places sharing one map pin (same building) the user clicked; Explore lists them. */
-  focusGroup: string[] | null;
 
   // ---- actions ----
-  setPlayer: (p: Player) => void;
-  setLocationMode: (m: LocationMode) => void;
-  setTeleportArmed: (v: boolean) => void;
+  setUserLocation: (l: UserLocation | null) => void;
   setPanel: (p: PanelId | null) => void;
   togglePanel: (p: PanelId) => void;
+  setSheet: (s: SheetSize) => void;
   selectPlace: (id: string | null, fly?: boolean) => void;
+  selectGroup: (g: PinGroupRef | null) => void;
   toggleKind: (k: PlaceKind) => void;
+  setOnlyKind: (k: PlaceKind | null) => void;
   setSearch: (s: string) => void;
   requestFlyTo: (p: LatLng, zoom?: number) => void;
   clearCelebration: () => void;
-  setFocusGroup: (ids: string[] | null) => void;
+  setDemoMode: (v: boolean) => void;
 
+  /** Whether the user may check in here right now, and why not. */
+  canCheckIn: (placeId: string) => { ok: boolean; reason?: string; distance?: number };
   checkIn: (placeId: string) => { ok: boolean; error?: string };
   checkOut: () => void;
   addStudySession: (s: Omit<StudySession, "id">) => void;
@@ -91,15 +95,17 @@ interface GameState {
   resetProgress: () => void;
 }
 
-const DEFAULT_FILTER: Record<PlaceKind, boolean> = { study: true, food: true, landmark: true, shop: true };
+/** Re-checking in at the same place within this window gives no XP. */
+const CHECKIN_COOLDOWN_MS = 60 * 60_000;
+
+const ALL_KINDS: Record<PlaceKind, boolean> = { study: true, cafe: true, food: true };
 
 const initialProgress = {
   displayName: "You",
   avatarColor: "#2563eb",
   xp: 0,
   xpLog: [] as XpEvent[],
-  breadcrumbs: [] as LatLng[],
-  discovered: {} as Record<string, string>,
+  visited: {} as Record<string, string>,
   activeCheckIn: null as CheckIn | null,
   checkins: [] as CheckIn[],
   sessions: [] as StudySession[],
@@ -108,24 +114,23 @@ const initialProgress = {
   frozenDays: [] as string[],
   streakFreezes: 1,
   onboarded: false,
+  demoMode: true,
 };
 
 export const useGame = create<GameState>()(
   persist(
     (set, get) => ({
       ...initialProgress,
-      player: null,
-      locationMode: "simulate",
-      teleportArmed: false,
+      userLocation: null,
       panel: "explore",
+      sheet: "peek",
       selectedPlaceId: null,
-      kindFilter: DEFAULT_FILTER,
+      selectedGroup: null,
+      kindFilter: ALL_KINDS,
       search: "",
       toasts: [],
       flyTo: null,
-      lastReveal: null,
       celebration: null,
-      focusGroup: null,
 
       awardXp: (amount, reason) => {
         if (amount <= 0) return;
@@ -135,82 +140,80 @@ export const useGame = create<GameState>()(
         const after = levelInfo(xp);
         if (after.level > before) {
           set({ celebration: { level: after.level, title: after.title, nonce: Date.now() } });
-          if (after.level % 5 === 0) set({ streakFreezes: get().streakFreezes + 1 });
+          const bonus = Math.floor(after.level / 5) - Math.floor(before / 5);
+          if (bonus > 0) set({ streakFreezes: get().streakFreezes + bonus });
         }
       },
 
-      setPlayer: (p) => {
-        const s = get();
-        set({ player: p });
-        // breadcrumb trail → clears fog
-        const last = s.breadcrumbs[s.breadcrumbs.length - 1];
-        if (!last || distanceMeters(last, p) >= BREADCRUMB_SPACING_M) {
-          set({ breadcrumbs: [...s.breadcrumbs, { lat: p.lat, lng: p.lng }].slice(-2000), lastReveal: { lat: p.lat, lng: p.lng, nonce: Date.now() } });
-        }
-        // discover places within radius
-        const now = new Date().toISOString();
-        const found = PLACES.filter((pl) => !s.discovered[pl.id] && distanceMeters(pl, p) <= CHECKIN_RADIUS_M);
-        if (found.length) {
-          const discovered = { ...get().discovered };
-          for (const pl of found) discovered[pl.id] = now;
-          set({ discovered });
-          for (const pl of found) {
-            const amt = XP.discover[pl.rarity];
-            get().awardXp(amt, `Discovered ${pl.name}`);
-            get().pushToast({
-              title: pl.rarity === "common" ? "New place discovered" : `${pl.rarity === "legendary" ? "Legendary" : "Rare"} spot found!`,
-              body: `${pl.name} · +${amt} XP`,
-              tone: "unlock",
-            });
-          }
-        }
-        // auto check-out if you walk away from your check-in
-        const ci = get().activeCheckIn;
-        if (ci && p.source === "gps") {
-          const pl = PLACE_BY_ID[ci.placeId];
-          if (pl && distanceMeters(pl, p) > CHECKIN_RADIUS_M * 2.5) {
-            get().checkOut();
-            get().pushToast({ title: "Checked out", body: `You left ${pl.name}.`, tone: "info" });
-          }
-        }
+      setUserLocation: (userLocation) => set({ userLocation }),
+      setPanel: (panel) => set({ panel, ...(panel && get().sheet === "peek" ? { sheet: "half" as SheetSize } : {}) }),
+      togglePanel: (p) => (get().panel === p ? set({ panel: null }) : get().setPanel(p)),
+      setSheet: (sheet) => set({ sheet }),
+      selectGroup: (g) => {
+        set({ selectedGroup: g, selectedPlaceId: null });
+        if (g) set({ panel: "explore", ...(get().sheet === "peek" ? { sheet: "half" as SheetSize } : {}) });
       },
-
-      setLocationMode: (m) => set({ locationMode: m, teleportArmed: false }),
-      setTeleportArmed: (v) => set({ teleportArmed: v }),
-      setPanel: (p) => set({ panel: p }),
-      togglePanel: (p) => set({ panel: get().panel === p ? null : p }),
       selectPlace: (id, fly = true) => {
-        set({ selectedPlaceId: id, ...(id ? {} : { focusGroup: null }) });
-        if (id && fly) {
+        set({ selectedPlaceId: id });
+        if (id) {
+          set({ panel: "explore", ...(get().sheet === "peek" ? { sheet: "half" as SheetSize } : {}) });
           const pl = PLACE_BY_ID[id];
-          if (pl) get().requestFlyTo(pl, 17.2);
+          if (pl && fly) get().requestFlyTo(pl, 17.4);
         }
       },
-      toggleKind: (k) => set({ kindFilter: { ...get().kindFilter, [k]: !get().kindFilter[k] } }),
+      toggleKind: (k) => {
+        const next = { ...get().kindFilter, [k]: !get().kindFilter[k] };
+        // never allow "nothing selected" — fall back to everything
+        set({ kindFilter: Object.values(next).some(Boolean) ? next : ALL_KINDS });
+      },
+      setOnlyKind: (k) => set({ kindFilter: k ? { study: k === "study", cafe: k === "cafe", food: k === "food" } : ALL_KINDS }),
       setSearch: (search) => set({ search }),
-      clearCelebration: () => set({ celebration: null }),
-      setFocusGroup: (focusGroup) => set({ focusGroup, selectedPlaceId: null }),
       requestFlyTo: (p, zoom) => set({ flyTo: { lat: p.lat, lng: p.lng, zoom, nonce: Date.now() } }),
+      clearCelebration: () => set({ celebration: null }),
+      setDemoMode: (demoMode) => set({ demoMode }),
 
-      checkIn: (placeId) => {
+      canCheckIn: (placeId) => {
         const s = get();
         const pl = PLACE_BY_ID[placeId];
-        if (!pl) return { ok: false, error: "Unknown place" };
-        if (!s.player) return { ok: false, error: "We need your location first. Turn on GPS or use “Teleport” in demo mode." };
-        const d = distanceMeters(pl, s.player);
-        if (d > CHECKIN_RADIUS_M) return { ok: false, error: `You're ${Math.round(d)} m away. Get within ${CHECKIN_RADIUS_M} m to check in.` };
-        if (s.activeCheckIn?.placeId === placeId) return { ok: true };
+        if (!pl) return { ok: false, reason: "Unknown place" };
+        if (s.userLocation) {
+          const d = distanceMeters(pl, s.userLocation);
+          // be forgiving with GPS accuracy (indoors it is often ±50 m)
+          if (d <= CHECKIN_RADIUS_M + Math.min(s.userLocation.accuracy, 80)) return { ok: true, distance: d };
+          if (s.demoMode) return { ok: true, distance: d };
+          return { ok: false, distance: d, reason: `You're ${formatDistance(d)} away. Get closer to check in.` };
+        }
+        if (s.demoMode) return { ok: true };
+        return { ok: false, reason: "Turn on location to check in." };
+      },
+
+      checkIn: (placeId) => {
+        const pl = PLACE_BY_ID[placeId];
+        const allowed = get().canCheckIn(placeId);
+        if (!pl || !allowed.ok) return { ok: false, error: allowed.reason };
+        const s = get();
+        if (s.activeCheckIn?.placeId === placeId && !isCheckInStale(s.activeCheckIn)) return { ok: true };
         if (s.activeCheckIn) get().checkOut();
-        const startedAt = new Date().toISOString();
-        set({ activeCheckIn: { placeId, startedAt } });
-        get().awardXp(XP.checkIn, `Checked in at ${pl.name}`);
-        get().pushToast({ title: `Checked in · ${pl.name}`, body: `+${XP.checkIn} XP. Study here for a ${XP.checkedInMultiplier}× XP boost.`, tone: "xp" });
-        // live event bonus
+        const nowMs = Date.now();
+        const startedAt = new Date(nowMs).toISOString();
+        const firstTime = !get().visited[placeId];
+        // no XP for bouncing out and back in to the same place within the hour
+        const recent = get().checkins.some(
+          (c) => c.placeId === placeId && nowMs - new Date(c.endedAt ?? c.startedAt).getTime() < CHECKIN_COOLDOWN_MS,
+        );
+        set({ activeCheckIn: { placeId, startedAt }, ...(firstTime ? { visited: { ...get().visited, [placeId]: startedAt } } : {}) });
+        const amt = recent ? 0 : XP.checkIn + (firstTime ? XP.newPlace : 0);
+        get().awardXp(amt, `Checked in at ${pl.name}`);
+        get().pushToast({
+          title: `Checked in · ${pl.name}`,
+          body: `${amt ? `+${amt} XP` : "Welcome back"}${firstTime ? " · new spot" : ""}${pl.kind === "study" ? ` · ${XP.checkedInMultiplier}× study XP here` : ""}`,
+          tone: "xp",
+        });
         for (const ev of getEvents()) {
           if (ev.placeId === placeId && eventStatus(ev) === "live" && !get().claimedEvents[ev.id]) {
             set({ claimedEvents: { ...get().claimedEvents, [ev.id]: startedAt } });
             get().awardXp(ev.xp, `Event: ${ev.title}`);
-            get().pushToast({ title: "Event quest complete!", body: `${ev.title} · +${ev.xp} XP`, tone: "unlock" });
+            get().pushToast({ title: "Event complete!", body: `${ev.title} · +${ev.xp} XP`, tone: "unlock" });
           }
         }
         return { ok: true };
@@ -219,8 +222,9 @@ export const useGame = create<GameState>()(
       checkOut: () => {
         const ci = get().activeCheckIn;
         if (!ci) return;
-        const done = { ...ci, endedAt: new Date().toISOString() };
-        set({ activeCheckIn: null, checkins: [done, ...get().checkins] });
+        const cap = new Date(ci.startedAt).getTime() + MAX_CHECKIN_MIN * 60000;
+        const done = { ...ci, endedAt: new Date(Math.min(Date.now(), cap)).toISOString() };
+        set({ activeCheckIn: null, checkins: [done, ...get().checkins].slice(0, 500) });
         const mins = checkinMinutes(done);
         if (mins >= 1) {
           get().pushToast({ title: "Checked out", body: `${mins} min at ${PLACE_BY_ID[ci.placeId]?.name ?? "spot"}`, tone: "info" });
@@ -230,11 +234,12 @@ export const useGame = create<GameState>()(
       addStudySession: (sess) => {
         const s = get();
         if (sess.minutes <= 0) return;
-        const placeId = sess.placeId ?? s.activeCheckIn?.placeId ?? null;
+        const live = s.activeCheckIn && !isCheckInStale(s.activeCheckIn) ? s.activeCheckIn : null;
+        const placeId = sess.placeId ?? (sess.type === "manual" ? null : live?.placeId ?? null);
         const atStudy = !!placeId && PLACE_BY_ID[placeId]?.kind === "study";
         const full: StudySession = { ...sess, placeId, id: uid() };
         const streakBefore = computeStreak(s.sessions, s.frozenDays).current;
-        set({ sessions: [full, ...s.sessions] });
+        set({ sessions: [full, ...s.sessions].slice(0, 1000) });
         const amt = studyXp(sess.minutes, atStudy, sess.type === "pomodoro");
         get().awardXp(amt, `${sess.minutes} min ${sess.type === "manual" ? "logged" : "studied"}`);
         get().pushToast({ title: `+${amt} XP`, body: `${sess.minutes} min of study${atStudy ? " · checked-in boost" : ""}`, tone: "xp" });
@@ -252,7 +257,7 @@ export const useGame = create<GameState>()(
         const key = questPeriodKey(q);
         if (s.claimedQuests[key]) return;
         const prog = questProgress(q, {
-          discovered: s.discovered,
+          visited: s.visited,
           sessions: s.sessions,
           checkins: s.activeCheckIn ? [s.activeCheckIn, ...s.checkins] : s.checkins,
           streak: computeStreak(s.sessions, s.frozenDays).current,
@@ -270,6 +275,10 @@ export const useGame = create<GameState>()(
         y.setDate(y.getDate() - 1);
         const key = dayKey(y);
         if (s.frozenDays.includes(key)) return false;
+        if ((minutesByDay(s.sessions)[key] ?? 0) >= XP.minStreakMinutes) {
+          get().pushToast({ title: "No freeze needed", body: "You already studied 25+ min yesterday.", tone: "info" });
+          return false;
+        }
         set({ streakFreezes: s.streakFreezes - 1, frozenDays: [...s.frozenDays, key] });
         get().pushToast({ title: "Streak freeze used", body: "Yesterday is covered. ❄️", tone: "info" });
         return true;
@@ -277,24 +286,24 @@ export const useGame = create<GameState>()(
 
       pushToast: (t) => {
         const id = uid();
-        set({ toasts: [...get().toasts, { ...t, id }].slice(-5) });
+        set({ toasts: [...get().toasts, { ...t, id }].slice(-3) });
         setTimeout(() => get().dismissToast(id), 4200);
       },
       dismissToast: (id) => set({ toasts: get().toasts.filter((t) => t.id !== id) }),
       setProfile: (displayName, avatarColor) => set({ displayName, avatarColor }),
       finishOnboarding: () => set({ onboarded: true }),
-      resetProgress: () => set({ ...initialProgress, onboarded: true, player: null, selectedPlaceId: null }),
+      resetProgress: () => set({ ...initialProgress, onboarded: true, selectedPlaceId: null, selectedGroup: null }),
     }),
     {
-      name: "ubc-quest-v1",
+      name: "ubc-quest-v2",
+      version: 2,
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({
         displayName: s.displayName,
         avatarColor: s.avatarColor,
         xp: s.xp,
         xpLog: s.xpLog,
-        breadcrumbs: s.breadcrumbs,
-        discovered: s.discovered,
+        visited: s.visited,
         activeCheckIn: s.activeCheckIn,
         checkins: s.checkins,
         sessions: s.sessions,
@@ -303,25 +312,42 @@ export const useGame = create<GameState>()(
         frozenDays: s.frozenDays,
         streakFreezes: s.streakFreezes,
         onboarded: s.onboarded,
-        locationMode: s.locationMode,
-        player: s.player,
+        demoMode: s.demoMode,
       }),
+      // drop progress that points at places that no longer exist (after data updates)
+      merge: (persisted, current) => {
+        const p = (persisted ?? {}) as Partial<GameState>;
+        const valid = (id: string) => !!PLACE_BY_ID[id];
+        return {
+          ...current,
+          ...p,
+          visited: Object.fromEntries(Object.entries(p.visited ?? {}).filter(([id]) => valid(id))),
+          // a check-in older than 4 h is closed automatically when the app loads
+          activeCheckIn: p.activeCheckIn && valid(p.activeCheckIn.placeId) && !isCheckInStale(p.activeCheckIn) ? p.activeCheckIn : null,
+          checkins: [
+            ...(p.activeCheckIn && valid(p.activeCheckIn.placeId) && isCheckInStale(p.activeCheckIn)
+              ? [{ ...p.activeCheckIn, endedAt: new Date(new Date(p.activeCheckIn.startedAt).getTime() + MAX_CHECKIN_MIN * 60000).toISOString() }]
+              : []),
+            ...(p.checkins ?? []).filter((c) => valid(c.placeId)),
+          ],
+        };
+      },
     },
   ),
 );
 
-/** Derived numbers used by HUD, profile and leaderboard. */
-export function selectStats(s: GameState) {
+/** Derived numbers used by the header, profile and leaderboard. */
+export function selectStats(s: GameState, now = new Date()) {
   const allCheckins = s.activeCheckIn ? [s.activeCheckIn, ...s.checkins] : s.checkins;
-  const minutesAtPlaces = allCheckins.reduce((a, c) => a + checkinMinutes(c), 0);
+  const minutesAtPlaces = allCheckins.reduce((a, c) => a + checkinMinutes(c, now), 0);
   const studyMinutes = s.sessions.reduce((a, x) => a + x.minutes, 0);
-  const streak = computeStreak(s.sessions, s.frozenDays);
+  const streak = computeStreak(s.sessions, s.frozenDays, now);
   return {
     level: levelInfo(s.xp),
     streak,
     minutesAtPlaces,
     studyMinutes,
-    placesDiscovered: Object.keys(s.discovered).length,
+    placesVisited: Object.keys(s.visited).length,
     questsCompleted: Object.keys(s.claimedQuests).length + Object.keys(s.claimedEvents).length,
   };
 }

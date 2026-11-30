@@ -1,5 +1,5 @@
 import { PLACE_BY_ID } from "@/data/places";
-import type { CheckIn, Place, Quest, Rarity, StudySession } from "./types";
+import type { CheckIn, Place, Quest, StudySession } from "./types";
 
 // ---------------- XP & levels ----------------
 
@@ -8,7 +8,8 @@ export const XP = {
   checkedInMultiplier: 1.5,
   pomodoroBonus: 10,
   checkIn: 20,
-  discover: { common: 25, rare: 60, legendary: 150 } as Record<Rarity, number>,
+  /** bonus the first time you check in somewhere new */
+  newPlace: 30,
   minStreakMinutes: 25,
 };
 
@@ -124,7 +125,7 @@ export function computeStreak(sessions: StudySession[], frozenDays: string[] = [
 // ---------------- Quest progress ----------------
 
 export interface ProgressInput {
-  discovered: Record<string, string>; // placeId -> ISO
+  visited: Record<string, string>; // placeId -> ISO of first check-in
   sessions: StudySession[];
   checkins: CheckIn[];
   streak: number;
@@ -139,18 +140,19 @@ export function questProgress(q: Quest, input: ProgressInput, now = new Date()) 
   let target = 1;
 
   switch (g.type) {
-    case "discover": {
+    case "newPlaces": {
       target = g.count;
-      current = Object.entries(input.discovered).filter(([id, at]) => {
+      current = Object.entries(input.visited).filter(([id, at]) => {
         const p: Place | undefined = PLACE_BY_ID[id];
         if (!p || !inPeriod(at)) return false;
-        return (!g.kind || p.kind === g.kind) && (!g.zone || p.zone === g.zone) && (!g.rarity || p.rarity === g.rarity);
+        // "food" quests count both cafés and restaurants
+        return !g.kind || p.kind === g.kind || (g.kind === "food" && p.kind === "cafe");
       }).length;
       break;
     }
     case "visit": {
       target = g.placeIds.length;
-      current = g.placeIds.filter((id) => input.discovered[id] && inPeriod(input.discovered[id])).length;
+      current = g.placeIds.filter((id) => input.visited[id] && inPeriod(input.visited[id])).length;
       break;
     }
     case "studyMinutes": {
@@ -176,7 +178,8 @@ export function questProgress(q: Quest, input: ProgressInput, now = new Date()) 
     }
     case "streak": {
       target = g.days;
-      current = input.streak;
+      // milestone: reaching the streak once is enough, even if it later breaks
+      current = Math.max(input.streak, computeStreak(input.sessions).best);
       break;
     }
   }
@@ -186,9 +189,17 @@ export function questProgress(q: Quest, input: ProgressInput, now = new Date()) 
 
 // ---------------- Stats ----------------
 
+/** Check-ins count for at most this long (a forgotten check-in shouldn't count forever). */
+export const MAX_CHECKIN_MIN = 240;
+
 export function checkinMinutes(c: CheckIn, now = new Date()) {
   const end = c.endedAt ? new Date(c.endedAt) : now;
-  return Math.max(0, Math.round((end.getTime() - new Date(c.startedAt).getTime()) / 60000));
+  const mins = Math.round((end.getTime() - new Date(c.startedAt).getTime()) / 60000);
+  return Math.max(0, Math.min(MAX_CHECKIN_MIN, mins));
+}
+
+export function isCheckInStale(c: CheckIn, now = new Date()) {
+  return now.getTime() - new Date(c.startedAt).getTime() > MAX_CHECKIN_MIN * 60000;
 }
 
 export function formatMinutes(min: number) {

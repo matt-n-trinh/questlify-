@@ -1,199 +1,149 @@
-/* ---------- Map pins (grouped markers) ---------- */
+/*
+ * Map pins.
+ * IMPORTANT: Mapbox positions the marker ROOT element itself (position:absolute + transform).
+ * Never set `position` or `transform` on .uq-pin — style only its children, otherwise pins drift
+ * away from their coordinates when the map moves.
+ */
 .uq-pin {
-  position: relative;
-  width: 40px;
-  height: 46px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
   cursor: pointer;
+  outline: none;
 }
-.uq-pin-body {
+.uq-pin-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  transform-origin: 50% 50%;
+}
+.uq-pin:hover .uq-pin-inner,
+.uq-pin:focus-visible .uq-pin-inner {
+  transform: scale(1.12);
+}
+.uq-pin.selected .uq-pin-inner {
+  transform: scale(1.22);
+}
+.uq-pin-dot {
   width: 34px;
   height: 34px;
-  border-radius: 999px 999px 999px 6px;
-  transform: rotate(-45deg);
+  border-radius: 999px;
   display: grid;
   place-items: center;
+  color: #fff;
   border: 2.5px solid #fff;
-  box-shadow: 0 8px 18px -6px rgba(2, 6, 23, 0.6), inset 0 -6px 10px -6px rgba(0, 0, 0, 0.35);
-  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.3), box-shadow 0.25s ease, background 0.3s ease;
-  background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 55%);
+  box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.35), 0 1px 2px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
 }
-.uq-pin-body > span {
-  transform: rotate(45deg);
-  font-size: 16px;
-  line-height: 1;
+.uq-pin-dot svg {
+  width: 17px;
+  height: 17px;
 }
-.uq-pin:hover .uq-pin-body {
-  transform: rotate(-45deg) scale(1.14) translate(1px, -1px);
+.uq-pin.eat .uq-pin-dot {
+  width: 30px;
+  height: 30px;
 }
-.uq-pin.selected .uq-pin-body {
-  transform: rotate(-45deg) scale(1.25);
-  box-shadow: 0 0 0 4px rgba(242, 169, 0, 0.55), 0 10px 24px -6px rgba(2, 6, 23, 0.7);
+.uq-pin.eat .uq-pin-dot svg {
+  width: 15px;
+  height: 15px;
 }
-/* ground shadow */
-.uq-pin::after {
+.uq-pin-dot.logo {
+  background: #fff !important;
+  padding: 3px;
+}
+.uq-pin-dot.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 999px;
+}
+.uq-pin.selected .uq-pin-dot {
+  box-shadow: 0 0 0 3px var(--accent), 0 6px 16px -2px rgba(15, 23, 42, 0.45);
+}
+.uq-pin-dotwrap {
+  position: relative;
+}
+.uq-pin.visited .uq-pin-dotwrap::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 16px;
-  height: 5px;
-  margin-left: -8px;
+  bottom: -2px;
+  right: -3px;
+  width: 11px;
+  height: 11px;
   border-radius: 999px;
-  background: rgba(2, 6, 23, 0.45);
-  filter: blur(2px);
+  background: #16a34a;
+  border: 2px solid #fff;
 }
-
-/* undiscovered */
-.uq-pin.locked .uq-pin-body {
-  width: 28px;
-  height: 28px;
-  margin-top: 4px;
-  border-color: rgba(255, 255, 255, 0.75);
-  background-color: #334155;
-  animation: uq-mystery 3.2s ease-in-out infinite;
-}
-.uq-pin.locked .uq-pin-body > span {
-  font-size: 13px;
-  font-weight: 800;
-  color: #e2e8f0;
-  font-family: var(--font-display), ui-sans-serif, sans-serif;
-}
-@keyframes uq-mystery {
-  0%, 100% { box-shadow: 0 6px 14px -6px rgba(2, 6, 23, 0.6), 0 0 0 0 rgba(148, 163, 184, 0); }
-  50% { box-shadow: 0 6px 14px -6px rgba(2, 6, 23, 0.6), 0 0 0 6px rgba(148, 163, 184, 0.18); }
-}
-
-/* rarity */
-.uq-pin.rare:not(.locked) .uq-pin-body {
-  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.55), 0 8px 18px -6px rgba(2, 6, 23, 0.6);
-}
-.uq-pin.legendary:not(.locked) .uq-pin-body {
-  box-shadow: 0 0 0 3px rgba(242, 169, 0, 0.6), 0 0 22px 2px rgba(242, 169, 0, 0.55);
-}
-
-/* count badge for grouped pins */
 .uq-pin-count {
   position: absolute;
-  top: -6px;
-  right: -4px;
+  top: -5px;
+  right: -7px;
   min-width: 18px;
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: #0f172a;
-  color: #fff;
+  background: var(--text);
+  color: var(--bg);
   font: 700 10px/18px var(--font-inter), ui-sans-serif, sans-serif;
   text-align: center;
-  border: 2px solid #fff;
-  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.4);
-  z-index: 2;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.3);
 }
-
-/* live / upcoming event */
-.uq-pin.event::before {
-  content: "";
+.uq-pin-event {
   position: absolute;
-  left: 50%;
-  bottom: -6px;
-  width: 44px;
-  height: 18px;
-  margin-left: -22px;
-  border-radius: 50%;
-  border: 2px solid #f2a900;
-  animation: uq-event 1.8s ease-out infinite;
-  pointer-events: none;
-}
-.uq-pin-event-dot {
-  position: absolute;
-  top: -6px;
-  left: -4px;
+  top: -5px;
+  left: -7px;
   width: 18px;
   height: 18px;
   border-radius: 999px;
   background: #f2a900;
+  color: #111;
   border: 2px solid #fff;
-  display: grid;
-  place-items: center;
   font-size: 9px;
-  z-index: 2;
+  line-height: 14px;
+  text-align: center;
 }
-@keyframes uq-event {
-  0% { transform: scale(0.4); opacity: 1; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-/* ---------- Player ---------- */
-.uq-player {
-  position: relative;
-  width: 24px;
-  height: 24px;
-}
-.uq-player-dot {
+.uq-pin-label {
+  /* absolutely positioned so the marker's size (and anchor) is just the dot */
   position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: radial-gradient(circle at 35% 30%, #93c5fd, #2563eb 60%);
-  border: 3px solid #fff;
-  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.22), 0 6px 16px -4px rgba(2, 6, 23, 0.6);
-}
-.uq-player::before,
-.uq-player::after {
-  content: "";
-  position: absolute;
-  inset: -16px;
-  border-radius: 999px;
-  border: 2px solid rgba(59, 130, 246, 0.55);
-  animation: uq-ping 2.4s ease-out infinite;
-}
-.uq-player::after {
-  animation-delay: 1.2s;
-}
-@keyframes uq-ping {
-  0% { transform: scale(0.45); opacity: 1; }
-  100% { transform: scale(1.9); opacity: 0; }
-}
-
-/* ---------- Hover tooltip ---------- */
-.uq-tooltip .mapboxgl-popup-content {
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--surface-solid);
+  top: calc(100% + 3px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 140px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  font: 600 11px/1.35 var(--font-inter), ui-sans-serif, sans-serif;
   color: var(--text);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  font: 500 12px/1.35 var(--font-inter), ui-sans-serif, sans-serif;
-  max-width: 240px;
-}
-.uq-tooltip .mapboxgl-popup-tip {
+  background: color-mix(in srgb, var(--surface-solid) 88%, transparent);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   display: none;
+  pointer-events: none;
 }
-.uq-tooltip .uq-tt-title {
-  font-weight: 650;
-  font-size: 13px;
+/* labels appear when zoomed in (class set on the map container) */
+.uq-show-labels .uq-pin.study .uq-pin-label,
+.uq-show-eat-labels .uq-pin.eat .uq-pin-label,
+.uq-pin.selected .uq-pin-label {
+  display: block;
 }
-.uq-tooltip .uq-tt-sub {
-  color: var(--muted);
-  font-size: 11px;
-  margin-top: 2px;
-}
-.uq-tooltip ul {
-  margin: 4px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.uq-tooltip li {
-  font-size: 11.5px;
-  padding: 1px 0;
+.uq-hide-eat .uq-pin.eat:not(.selected) {
+  visibility: hidden;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .uq-pin.locked .uq-pin-body,
-  .uq-pin.event::before,
-  .uq-player::before,
-  .uq-player::after {
-    animation: none;
-  }
+/* ---------- user location ---------- */
+.uq-me {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #2563eb;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.2), 0 2px 6px rgba(15, 23, 42, 0.4);
+}
+
+/* smaller pins on phones so dense areas stay readable */
+@media (max-width: 767px) {
+  .uq-pin-dot { width: 28px; height: 28px; border-width: 2px; }
+  .uq-pin-dot svg { width: 14px; height: 14px; }
+  .uq-pin.eat .uq-pin-dot { width: 26px; height: 26px; }
+  .uq-pin-count { min-width: 16px; height: 16px; font-size: 9px; line-height: 16px; top: -6px; right: -6px; }
 }

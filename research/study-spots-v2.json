@@ -1,0 +1,2535 @@
+[
+ {
+  "id": "ikb-musqueam-reading-room",
+  "name": "IKB Musqueam Reading Room (Silent)",
+  "buildingCode": "IBLC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "4",
+  "type": "library",
+  "summary": "Designated silent study room on level 4 of the Barber Learning Centre, in the historic part of the old main library.",
+  "pros": [
+   "Officially silent, rules are enforced by students",
+   "Heritage setting with big tables",
+   "Away from the loud ground-floor Chapman Learning Commons"
+  ],
+  "cons": [
+   "Fills up fast in midterms and finals",
+   "Seat comfort is basic wooden chairs/tables (unconfirmed)"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "exam prep"
+  ],
+  "noise": "silent",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "heritage",
+   "silent",
+   "natural-light"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces",
+   "https://legacy.students.ubc.ca/ubclife/which-ubc-library-you"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "ikb-nass-reading-room",
+  "name": "IKB Nass Reading Room (Quiet)",
+  "buildingCode": "IBLC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "4",
+  "type": "library",
+  "summary": "Quiet (not silent) study room at the south end of level 4 in IKB.",
+  "pros": [
+   "Quieter than the lower floors",
+   "Less known than the Musqueam room"
+  ],
+  "cons": [
+   "Quiet-not-silent means occasional whispered chatter",
+   "Can fill up in exam season"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "studying with a friend"
+  ],
+  "noise": "quiet",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "quiet"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "ikb-chapman-learning-commons",
+  "name": "IKB Chapman Learning Commons",
+  "buildingCode": "IBLC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "1-2",
+  "type": "commons",
+  "summary": "Large open learning commons on the main floors of IKB with desktop computers, printers, group tables and sectioned study areas.",
+  "pros": [
+   "Huge amount of seating across floors",
+   "Computers and printing on site",
+   "Group study rooms nearby (books via LibCal)",
+   "On-site cafe and long hours"
+  ],
+  "cons": [
+   "Described as 'food-court noisy' by day",
+   "Very hard to find seats at midterms and finals",
+   "Not a quiet space"
+  ],
+  "bestFor": [
+   "group work",
+   "printing",
+   "quick break"
+  ],
+  "noise": "moderate",
+  "crowd": "usually-packed",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "large",
+  "bookableRooms": true,
+  "bookingUrl": "https://libcal.library.ubc.ca/",
+  "food": "in-building",
+  "access": "public",
+  "hours": "IKB opened about 6am-midnight in a recent 2026 guide; verify at hours.library.ubc.ca",
+  "open24h": false,
+  "tags": [
+   "central",
+   "computers",
+   "printing"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces",
+   "https://dailyhive.com/vancouver/places-to-study-ubc-2016",
+   "https://legacy.students.ubc.ca/ubclife/which-ubc-library-you",
+   "https://www.wizeprep.com/blog/ubc-best-hidden-study-spots"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "ikb-group-study-rooms",
+  "name": "IKB Bookable Group Study Rooms",
+  "buildingCode": "IBLC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "1-2",
+  "type": "library",
+  "summary": "Bookable group rooms on IKB levels 1 and 2 reserved through the library room booking system.",
+  "pros": [
+   "Guaranteed private space for groups",
+   "Central location with food nearby",
+   "Some rooms have whiteboards/screens (unconfirmed)"
+  ],
+  "cons": [
+   "Booking caps (a few hours/day, limited days ahead; rules change)",
+   "Slots vanish quickly during exams",
+   "Late bookings forfeited"
+  ],
+  "bestFor": [
+   "group work",
+   "presentations practice"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": true,
+  "bookingUrl": "https://libcal.library.ubc.ca/",
+  "food": "in-building",
+  "access": "students",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "bookable",
+   "whiteboards"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/bookable-study-spaces/",
+   "https://libcal.library.ubc.ca/",
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "ikb-open-study-upper-floors",
+  "name": "IKB Upper-Floor Open Study",
+  "buildingCode": "IBLC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "3",
+  "type": "library",
+  "summary": "Open study tables on IKB's upper floors, calmer than the ground-floor commons.",
+  "pros": [
+   "Quieter than ground floor",
+   "Plenty of tables in the big historic hall"
+  ],
+  "cons": [
+   "Still busy at peak times",
+   "Mixed noise tolerance"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "long sessions"
+  ],
+  "noise": "quiet",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "large",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "central"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces",
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "ikb-ridington-room",
+  "name": "Ridington Room (IKB/MAA, Silent)",
+  "buildingCode": "IBLC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "3-4",
+  "type": "library",
+  "summary": "The famous 'Harry Potter room' with a winding staircase and president portraits; silent study at the north end of levels 3-4 of the old main library space (Music, Art & Architecture Library).",
+  "pros": [
+   "Iconic atmosphere and long tables",
+   "Designated silent area",
+   "Great for photos and focus"
+  ],
+  "cons": [
+   "Popular so seats go early",
+   "Hours follow the MAA branch, shorter than IKB overall",
+   "Tourists may wander through"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "exam prep"
+  ],
+  "noise": "silent",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "MAA Library fall 2026: Mon-Thu 9am-10pm, Fri 9am-6pm, Sat-Sun 11am-6pm (check)",
+  "open24h": false,
+  "tags": [
+   "heritage",
+   "silent",
+   "hidden-gem"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://dailyhive.com/vancouver/places-to-study-ubc-2016",
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://hours.library.ubc.ca/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "maa-library-level4",
+  "name": "Music, Art & Architecture Library Level 4",
+  "buildingCode": "IBLC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "4",
+  "type": "library",
+  "summary": "Quiet study spots on level 4 of the MAA Library branch inside the Barber building.",
+  "pros": [
+   "Numerous quiet nooks",
+   "Less crowded than the main IKB commons"
+  ],
+  "cons": [
+   "Branch closes earlier than IKB",
+   "Fewer outlets reports (unverified)"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Mon-Thu 9am-10pm; Fri 9am-6pm; Sat-Sun 11am-6pm (fall 2026 listing; verify)",
+  "open24h": false,
+  "tags": [
+   "quiet",
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://hours.library.ubc.ca/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "koerner-silent-l1-l2",
+  "name": "Koerner Library Silent Floors (L1-L2)",
+  "buildingCode": "KLIB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "1-2",
+  "type": "library",
+  "summary": "Walter C. Koerner Library levels 1 and 2 are silent-study floors; large humanities/social science library.",
+  "pros": [
+   "Strict silent floors",
+   "Plenty of seating and a decent number of plugs",
+   "Carrels and long tables"
+  ],
+  "cons": [
+   "Usually bustling and full at peak",
+   "Can be stuffy/warm in busy periods (anecdotal)"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "exam prep"
+  ],
+  "noise": "silent",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "large",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Typically 7:30am-10pm Mon-Thu; shorter Fri/weekend; check hours.library.ubc.ca",
+  "open24h": false,
+  "tags": [
+   "silent",
+   "carrels"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://ubcwiki.ca/campus/study",
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "koerner-silent-l4-l5",
+  "name": "Koerner Library Levels 4-5 (Silent)",
+  "buildingCode": "KLIB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "4-5",
+  "type": "library",
+  "summary": "Upper levels of Koerner Library reserved for silent study; carrels and window tables.",
+  "pros": [
+   "Silent enforcement",
+   "Window seats with views (unverified)",
+   "Less foot traffic than lower floors"
+  ],
+  "cons": [
+   "Hard to find seats during exams",
+   "Walk up multiple flights"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "thesis writing"
+  ],
+  "noise": "silent",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "See Koerner hours; holiday hours shorter",
+  "open24h": false,
+  "tags": [
+   "silent",
+   "carrels"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "koerner-group-rooms-l1",
+  "name": "Koerner Level 1 Group Rooms",
+  "buildingCode": "KLIB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "1",
+  "type": "library",
+  "summary": "Bookable group rooms with tables and whiteboards on Koerner Level 1.",
+  "pros": [
+   "Private rooms with blackboards/whiteboards",
+   "Booking via UBC library system"
+  ],
+  "cons": [
+   "Booking limits and fast-fill during exams",
+   "Hard to book same day"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": true,
+  "bookingUrl": "https://libcal.library.ubc.ca/",
+  "food": "nearby",
+  "access": "students",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "bookable",
+   "whiteboards"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/bookable-study-spaces/",
+   "https://ubcwiki.ca/campus/study"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "koerner-basement-nap",
+  "name": "Koerner Basement Quiet Corners",
+  "buildingCode": "KLIB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "B1",
+  "type": "library",
+  "summary": "Lower level of Koerner mentioned by students as quiet and good for naps or low-key reading.",
+  "pros": [
+   "Usually quieter than upper floors",
+   "Good for a break"
+  ],
+  "cons": [
+   "Details vary; not an official quiet-zone listing",
+   "Naps are discouraged at some branches"
+  ],
+  "bestFor": [
+   "quick break",
+   "reading"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "quiet"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://ubcwiki.ca/campus/study"
+  ],
+  "confidence": "inferred"
+ },
+ {
+  "id": "woodward-memorial-room",
+  "name": "Woodward Charles Woodward Memorial Room (Silent)",
+  "buildingCode": "WLIB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "1",
+  "type": "library",
+  "summary": "Silent study room on the first floor of the Woodward Biomedical Library, with large tables and natural light.",
+  "pros": [
+   "Silent room with big tables",
+   "Plugs and natural lighting mentioned by students",
+   "Quieter than IKB"
+  ],
+  "cons": [
+   "Science/health students flood it during exams",
+   "Smaller than Koerner"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "exam prep"
+  ],
+  "noise": "silent",
+  "crowd": "busy-peak-hours",
+  "outlets": "many",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "silent",
+   "natural-light",
+   "heritage"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://services.library.ubc.ca/facilities/quiet-silent-study-spaces/",
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces",
+   "https://ubcwiki.ca/campus/study"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "woodward-garden-level",
+  "name": "Woodward Garden Level (Basement) Study",
+  "buildingCode": "WLIB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "B1",
+  "type": "library",
+  "summary": "Lower-level study area and group rooms at Woodward Library.",
+  "pros": [
+   "Often easier to find a seat",
+   "Group rooms available",
+   "Quiet reputation"
+  ],
+  "cons": [
+   "Basement lighting, no windows (inferred)",
+   "Details of outlets unconfirmed"
+  ],
+  "bestFor": [
+   "group work",
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": true,
+  "bookingUrl": "https://woodward.library.ubc.ca/?p=153",
+  "food": "nearby",
+  "access": "public",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "bookable"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://woodward.library.ubc.ca/?p=153",
+   "https://www.stellaradvisers.com/resources/universities/university-of-british-columbia/guides/ubc-vancouver-libraries-study-spaces"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "woodward-group-rooms",
+  "name": "Woodward Second-Floor Group Rooms",
+  "buildingCode": "WLIB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "2",
+  "type": "library",
+  "summary": "Group rooms 210, 213, 215 and 217 along the east side of level 2; some bookable, others first-come.",
+  "pros": [
+   "Walk-in rooms available on upper floors",
+   "Good for science/pharmacy project groups"
+  ],
+  "cons": [
+   "Bookings capped (3+ people, 2 hrs/day per official page)",
+   "Late arrivals lose booking after 10 mins"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": true,
+  "bookingUrl": "https://woodward.library.ubc.ca/?p=153",
+  "food": "nearby",
+  "access": "students",
+  "hours": "Library hours vary by term and branch - check hours.library.ubc.ca; extended hours near exams",
+  "open24h": false,
+  "tags": [
+   "bookable"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://woodward.library.ubc.ca/?p=153"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "allard-law-library",
+  "name": "Allard Law Library",
+  "buildingCode": "ALRD",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "2",
+  "type": "library",
+  "summary": "Law library on the second floor of Allard Hall with views of Burrard Inlet and the North Shore mountains.",
+  "pros": [
+   "Very quiet, desks with plugs and good lighting",
+   "Views",
+   "Typically calm"
+  ],
+  "cons": [
+   "Group rooms are for Allard law students only",
+   "Gets busy mid-afternoon",
+   "Building is far on West Mall"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "exam prep"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "many",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": true,
+  "bookingUrl": "https://law.library.ubc.ca/?p=3819",
+  "food": "nearby",
+  "access": "public",
+  "hours": "Fall 2026 sample: 8:30am-9pm (Nov 18); check law.library.ubc.ca",
+  "open24h": false,
+  "tags": [
+   "views",
+   "quiet",
+   "natural-light"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/",
+   "https://law.library.ubc.ca/?p=3819",
+   "https://hours.library.ubc.ca/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "asian-library",
+  "name": "Asian Library",
+  "buildingCode": "ACEN",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "library",
+  "summary": "Quiet branch library in the Asian Centre on West Mall, reached by a concrete pathway.",
+  "pros": [
+   "Often nearly empty",
+   "Plenty of plugs and natural light (reviewer)",
+   "Hidden from main traffic"
+  ],
+  "cons": [
+   "Short hours (e.g. 9am-7pm Mon-Thu; Sat 11-4; closed Sun)",
+   "Not enforced silent",
+   "Book rooms by phone/email"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "quiet reading"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "many",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": true,
+  "bookingUrl": "https://asian.library.ubc.ca/room-booking",
+  "food": "nearby",
+  "access": "public",
+  "hours": "Fall 2026: Mon-Thu 9-7, Fri 9-5, Sat 11-4, Sun closed (verify)",
+  "open24h": false,
+  "tags": [
+   "hidden-gem",
+   "quiet",
+   "natural-light"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/",
+   "https://asian.library.ubc.ca/room-booking",
+   "https://hours.library.ubc.ca/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "xwi7xwa-library",
+  "name": "Xwi7xwa Library",
+  "buildingCode": "FNLH",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "library",
+  "summary": "Indigenous-focused branch library at the Eastern Door of the First Nations Longhouse, at the foot of the West Mall stairway.",
+  "pros": [
+   "Very quiet, few people",
+   "Welcoming cultural space and collection"
+  ],
+  "cons": [
+   "Limited seating and plugs",
+   "Short hours (about 9-5 on weekdays)",
+   "Collections-first rather than a study hall"
+  ],
+  "bestFor": [
+   "reading",
+   "quiet break"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "few",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "About 9am-5pm weekdays (verify)",
+  "open24h": false,
+  "tags": [
+   "hidden-gem",
+   "cultural"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://services.library.ubc.ca/?p=2628",
+   "https://hours.library.ubc.ca/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "education-library-scarfe",
+  "name": "Education Library (Scarfe)",
+  "buildingCode": "SCRF",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "library",
+  "summary": "Seldom-busy education branch library with large windows and carrels in the Scarfe Building.",
+  "pros": [
+   "Plenty of seats due to little traffic",
+   "Large windows and carrels",
+   "Quiet basement areas (Ubyssey guide)"
+  ],
+  "cons": [
+   "Edu-oriented collection; limited hours",
+   "Far from central campus"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Mon-Fri 8-6, Sat noon-6 (older listing)",
+  "open24h": false,
+  "tags": [
+   "quiet",
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://ubyssey.ca/blog/where-to-study/",
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/",
+   "https://hours.library.ubc.ca/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "david-lam-library-l2",
+  "name": "David Lam Library (Sauder) Level 2",
+  "buildingCode": "DLAM",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "2",
+  "type": "library",
+  "summary": "Business library on level 2 with silent study spaces and group breakout rooms.",
+  "pros": [
+   "Quieter than level 1",
+   "Business-school quality seating"
+  ],
+  "cons": [
+   "Priority/hours geared to Sauder students",
+   "Breakout rooms limited"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "group work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": true,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "students",
+  "hours": "Check lam.library.ubc.ca",
+  "open24h": false,
+  "tags": [
+   "quiet"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "scarfe-empty-classrooms",
+  "name": "Scarfe/Henry Angus Empty Classrooms",
+  "buildingCode": "SCRF",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "faculty",
+  "summary": "Unlocked empty classrooms (Scarfe, Buchanan D, Henry Angus) used after class hours during exams.",
+  "pros": [
+   "Whiteboards and big tables",
+   "Often empty in finals"
+  ],
+  "cons": [
+   "Can be locked or in use",
+   "Might be interrupted by classes"
+  ],
+  "bestFor": [
+   "group work",
+   "late night"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Varies",
+  "open24h": false,
+  "tags": [
+   "whiteboards",
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/"
+  ],
+  "confidence": "inferred"
+ },
+ {
+  "id": "nest-floors-2-3",
+  "name": "Nest 2nd & 3rd Floor Study Aisles",
+  "buildingCode": "NEST",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "2-3",
+  "type": "commons",
+  "summary": "Informal study aisles overlooking campus on upper floors of the AMS Student Nest.",
+  "pros": [
+   "Open until 11pm weekdays (8am-11pm weekends)",
+   "Lots of tables and lounge areas",
+   "Food downstairs"
+  ],
+  "cons": [
+   "Fills up most of the time",
+   "Social noise",
+   "Winter closure Dec 24 - Jan 1"
+  ],
+  "bestFor": [
+   "group work",
+   "late night",
+   "studying with friends"
+  ],
+  "noise": "moderate",
+  "crowd": "usually-packed",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "large",
+  "bookableRooms": true,
+  "bookingUrl": "https://www.ams.ubc.ca/your-building/study-rooms/",
+  "food": "in-building",
+  "access": "public",
+  "hours": "Mon-Fri 7am-11pm; Sat-Sun 8am-11pm; closed over winter break",
+  "open24h": false,
+  "tags": [
+   "central",
+   "food",
+   "late-night"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://learningspaces.ubc.ca/classrooms/nest-various-informal-learning-spaces/",
+   "https://www.ams.ubc.ca/your-building/study-rooms/",
+   "https://ubcwiki.ca/campus/study"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "nest-quiet-lounge",
+  "name": "Nest Quiet Lounge Spaces",
+  "buildingCode": "NEST",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "3-4",
+  "type": "lounge",
+  "summary": "Quiet lounge spaces on the upper floors of the Nest (exact location unconfirmed).",
+  "pros": [
+   "Quieter than ground floor",
+   "Comfy seating"
+  ],
+  "cons": [
+   "Exact floor not verified",
+   "Sometimes event noise"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "naps"
+  ],
+  "noise": "quiet",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Mon-Fri 7am-11pm; Sat-Sun 8am-11pm",
+  "open24h": false,
+  "tags": [
+   "quiet",
+   "lounge"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://learningspaces.ubc.ca/classrooms/nest-various-informal-learning-spaces/"
+  ],
+  "confidence": "inferred"
+ },
+ {
+  "id": "nest-bookable-study-rooms",
+  "name": "Nest AMS Bookable Study Rooms",
+  "buildingCode": "NEST",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "commons",
+  "summary": "Study rooms in the Nest bookable through the AMS booking system (CWL login).",
+  "pros": [
+   "Up to 3 hours/day, 3 times/week, 14 days ahead",
+   "Central location"
+  ],
+  "cons": [
+   "Limited supply",
+   "Quickly gone during exams"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": true,
+  "bookingUrl": "https://amsubc.libcal.com/",
+  "food": "in-building",
+  "access": "students",
+  "hours": "Nest hours",
+  "open24h": false,
+  "tags": [
+   "bookable"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://www.ams.ubc.ca/your-building/study-rooms/"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "nest-rooftop-garden",
+  "name": "Nest Rooftop Garden",
+  "buildingCode": "NEST",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "Roof",
+  "type": "outdoor",
+  "summary": "Rooftop garden (primarily an event space) with picnic tables and garden; fine on sunny days.",
+  "pros": [
+   "Fresh air, quiet when no events",
+   "Views"
+  ],
+  "cons": [
+   "Weather dependent",
+   "Can be closed for events"
+  ],
+  "bestFor": [
+   "quick break",
+   "reading"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "none",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Check with AMS",
+  "open24h": false,
+  "tags": [
+   "outdoor",
+   "views"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://www.ams.ubc.ca/student-life/stories/top-places-to-not-study-and-escape-the-crowds/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "life-building-lower-level",
+  "name": "UBC Life Building (Old Sub) Lower Level",
+  "buildingCode": "LIFE",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "Lower",
+  "type": "commons",
+  "summary": "AMS-operated lower level of the Life Building with desks, chairs and food outlets; less crowded than the Nest.",
+  "pros": [
+   "Less crowded than the Nest",
+   "Food outlets nearby",
+   "Many desks and chairs"
+  ],
+  "cons": [
+   "Hours vary",
+   "Some noise from food service"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Check AMS/Life Building posted hours",
+  "open24h": false,
+  "tags": [
+   "food"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://www.wizeprep.com/blog/ubc-best-hidden-study-spots",
+   "https://www.ams.ubc.ca/your-building/study-rooms/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "life-sciences-centre-atrium",
+  "name": "Life Sciences Centre Atrium",
+  "buildingCode": "LSC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Large atrium with tables and nearby cafe in the Life Sciences Centre.",
+  "pros": [
+   "Natural light",
+   "Big tables for groups"
+  ],
+  "cons": [
+   "Noisy during class transitions",
+   "Uncertain outlet count"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "atrium",
+   "natural-light"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "brock-hall-12-seat-study",
+  "name": "Brock Hall 12-Seat Study Area",
+  "buildingCode": "BRCK",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "lounge",
+  "summary": "Small quiet study area beside the Centre for Accessibility, with power outlets at every seat.",
+  "pros": [
+   "Every seat has an outlet",
+   "Little traffic"
+  ],
+  "cons": [
+   "Only 12 seats",
+   "Close to Accessibility services; keep quiet"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "charging"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "many",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Brock Hall hours",
+  "open24h": false,
+  "tags": [
+   "outlets",
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://vancouversummerprogram.ubc.ca/blog/6-awesome-spaces-to-study-on-the-ubc-vancouver-campus/"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "ucen-rose-garden-lounge",
+  "name": "Koerner University Centre Lounge (Rose Garden)",
+  "buildingCode": "UCEN",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "lounge",
+  "summary": "Study lounge tucked in a hidden corner by the Rose Garden with washrooms and a microwave.",
+  "pros": [
+   "Hidden, calm",
+   "Microwave and washrooms",
+   "Garden views"
+  ],
+  "cons": [
+   "Limited seating",
+   "Far from main hubs"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "lunch break"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "hidden-gem",
+   "microwave"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://vancouversummerprogram.ubc.ca/blog/6-awesome-spaces-to-study-on-the-ubc-vancouver-campus/",
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "buchanan-b-lounges",
+  "name": "Buchanan B 2nd/3rd Floor Student Lounges",
+  "buildingCode": "BUCH",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "2-3",
+  "type": "lounge",
+  "summary": "Student lounges in Buchanan Block B, suggested by Learning Commons as hidden spots good for group projects.",
+  "pros": [
+   "Lounge seating",
+   "Good for group talk"
+  ],
+  "cons": [
+   "Noisier than a library",
+   "Arts crowd around class changes"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "lounge",
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "cirs-atrium",
+  "name": "CIRS Atrium",
+  "buildingCode": "CIRS",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Sustainable-building atrium listed by the Learning Commons as a hidden spot.",
+  "pros": [
+   "Quiet, bright building",
+   "Cafe nearby (in building)"
+  ],
+  "cons": [
+   "Fewer seats",
+   "Off the main routes"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "natural-light",
+   "hidden-gem",
+   "sustainable"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "fsc-macmillan-bloedel-atrium",
+  "name": "Forest Sciences Centre MacMillan Bloedel Atrium",
+  "buildingCode": "FSC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Timber-canopied atrium with group tables and couches (capacity ~60), popular with forestry students.",
+  "pros": [
+   "Beautiful wood design and natural light",
+   "Large tables and couches",
+   "Raised study areas"
+  ],
+  "cons": [
+   "Building access may need UBCcard after ~6pm",
+   "Open until 8pm only"
+  ],
+  "bestFor": [
+   "group work",
+   "solo deep work"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Open until ~8pm; UBCcard may be needed after ~6pm",
+  "open24h": false,
+  "tags": [
+   "atrium",
+   "natural-light",
+   "heritage",
+   "wood"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://learningspaces.ubc.ca/classrooms/fsc-macmillan-bloedel-atrium",
+   "https://vancouversummerprogram.ubc.ca/blog/6-awesome-spaces-to-study-on-the-ubc-vancouver-campus/"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "fsc-treehouse-lounge",
+  "name": "Forestry Treehouse Student Lounge",
+  "buildingCode": "FSC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "lounge",
+  "summary": "Raised 'treehouse' study/lounge area within the Forest Sciences Centre atrium.",
+  "pros": [
+   "Elevated perch",
+   "Quirky"
+  ],
+  "cons": [
+   "Details/access unconfirmed",
+   "Likely faculty-oriented"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "~8pm close",
+  "open24h": false,
+  "tags": [
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://vancouversummerprogram.ubc.ca/blog/6-awesome-spaces-to-study-on-the-ubc-vancouver-campus/"
+  ],
+  "confidence": "inferred"
+ },
+ {
+  "id": "iccs-atrium-x-wing",
+  "name": "ICICS/CS Level 2 Atrium & X-Wing",
+  "buildingCode": "ICCS",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "2",
+  "type": "atrium",
+  "summary": "Second-floor atrium overlooking level 1 with large group tables and individual seats in the hallway next to the X-wing.",
+  "pros": [
+   "Group tables and individual seats",
+   "Close to CS classrooms"
+  ],
+  "cons": [
+   "Busy with CS students",
+   "Noise from hallway"
+  ],
+  "bestFor": [
+   "group work",
+   "solo deep work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "atrium",
+   "whiteboards"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://www.cs.ubc.ca/students/undergrad/services/informal-learning-spaces",
+   "https://learningspaces.ubc.ca/find-space/informal-learning-spaces"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "sauder-tjia-chia-atrium",
+  "name": "Sauder Tjia & Chia Atrium",
+  "buildingCode": "ANGU",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Five-level sky-lit atrium at the Sauder School with meeting rooms, lounges and study spaces.",
+  "pros": [
+   "Skylights and natural light",
+   "Many group tables and lounges",
+   "Cafe nearby"
+  ],
+  "cons": [
+   "Can be noisy daytime",
+   "Prime seats go quickly"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "large",
+  "bookableRooms": true,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "atrium",
+   "natural-light",
+   "food"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://learningspaces.ubc.ca/classrooms/angu-concourse/",
+   "https://dailyhive.com/vancouver/places-to-study-at-ubc"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "henry-angus-first-floor",
+  "name": "Henry Angus Birmingham Undergraduate Centre",
+  "buildingCode": "ANGU",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": "1",
+  "type": "faculty",
+  "summary": "Lively first-floor study spot near the Sauder Exchange Cafe; capacity ~50.",
+  "pros": [
+   "Natural light",
+   "Food adjacent"
+  ],
+  "cons": [
+   "Busy and loud at lunch",
+   "Sauder students dominate"
+  ],
+  "bestFor": [
+   "group work",
+   "quick break"
+  ],
+  "noise": "social",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "students",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "natural-light",
+   "food"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://learningspaces.ubc.ca/classrooms/angu-concourse/"
+  ],
+  "confidence": "sourced"
+ },
+ {
+  "id": "engineering-edc-atrium",
+  "name": "Engineering Design Centre Atrium",
+  "buildingCode": "EDC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Large bright atrium (capacity 32 main + 16 upper) in the White Engineering Design Centre.",
+  "pros": [
+   "Sizable seating",
+   "Engineering-friendly"
+  ],
+  "cons": [
+   "Hours tied to EDC",
+   "Gets busy with design teams"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "students",
+  "hours": "See EDC open hours",
+  "open24h": false,
+  "tags": [
+   "atrium",
+   "whiteboards"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://students.engineering.ubc.ca/success/places-to-study/",
+   "https://design.engineering.ubc.ca/student-resources/edc-open-hours/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "kaiser-atrium",
+  "name": "Fred Kaiser Building Atrium",
+  "buildingCode": "KAIS",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Atrium seating (capacity ~24) in the Kaiser Building, used by engineering students.",
+  "pros": [
+   "Natural light",
+   "Central to engineering"
+  ],
+  "cons": [
+   "Small",
+   "Busy at lunch"
+  ],
+  "bestFor": [
+   "group work",
+   "quick break"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "atrium"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://students.engineering.ubc.ca/success/places-to-study/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "engineering-student-centre",
+  "name": "Engineering Student Centre (ESC) Lounge",
+  "buildingCode": "ESC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "lounge",
+  "summary": "Student lounge and study tables run by engineering student societies.",
+  "pros": [
+   "Social, engineering-focused",
+   "Access to food and amenities"
+  ],
+  "cons": [
+   "Noisy",
+   "Seating limited"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "social",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "students",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "social"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://students.engineering.ubc.ca/success/places-to-study/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "chbe-lobby",
+  "name": "CHBE Building Lobby Study Area",
+  "buildingCode": "CHBE",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "faculty",
+  "summary": "Seating and tables in the CHBE building.",
+  "pros": [
+   "Close to chemical/bio engineering classes",
+   "Natural light"
+  ],
+  "cons": [
+   "Limited details",
+   "Can be noisy at class change"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "esb-atrium",
+  "name": "Earth Sciences Building Atrium",
+  "buildingCode": "ESB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "ESB has labs, lecture theatres, a cafe and a museum; atrium used for seating.",
+  "pros": [
+   "Cafe in building",
+   "Natural light"
+  ],
+  "cons": [
+   "Class-change noise",
+   "Unverified outlet count"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "atrium",
+   "cafe"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "pharmaceutical-sciences-atrium",
+  "name": "Pharmaceutical Sciences Atrium",
+  "buildingCode": "PHRM",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Atrium and hallway study spaces in the Pharm Sci building.",
+  "pros": [
+   "Natural light",
+   "Close to pharm classes"
+  ],
+  "cons": [
+   "Seating limited",
+   "Noisy at transitions"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "atrium"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "macleod-study-areas",
+  "name": "MacLeod Building Study Areas",
+  "buildingCode": "MCLD",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "faculty",
+  "summary": "Hallway study tables for Electrical and Computer Engineering.",
+  "pros": [
+   "Close to ECE labs"
+  ],
+  "cons": [
+   "Noisy hallways",
+   "Limited seating"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "few",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "hebb-building-study",
+  "name": "Hebb Building Study Tables",
+  "buildingCode": "HEBB",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "faculty",
+  "summary": "Hallway study space in the Hebb Building.",
+  "pros": [
+   "Close to Physics"
+  ],
+  "cons": [
+   "Limited seating"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "few",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "aerl-study",
+  "name": "AERL Student Space",
+  "buildingCode": "AERL",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "faculty",
+  "summary": "Aquatic Ecosystems Research Lab common spaces.",
+  "pros": [
+   "Quiet",
+   "Less known"
+  ],
+  "cons": [
+   "Mainly for research staff"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "faculty-only",
+  "hours": "Check",
+  "open24h": false,
+  "tags": [
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "beaty-museum-cafe",
+  "name": "Beaty Biodiversity Museum Cafe",
+  "buildingCode": "BETY",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "cafe",
+  "summary": "Cafe and lobby seating in the Beaty Biodiversity Centre.",
+  "pros": [
+   "Interesting setting",
+   "Cafe in building"
+  ],
+  "cons": [
+   "Limited seats",
+   "Closes early"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "few",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Museum hours",
+  "open24h": false,
+  "tags": [
+   "museum"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "orchard-commons-lounge",
+  "name": "Orchard Commons Study Lounge",
+  "buildingCode": "ORCH",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "commons",
+  "summary": "Lounge/commons spaces at Orchard Commons; Vantage College classrooms are noted as empty and open for studying after classes.",
+  "pros": [
+   "Often empty after hours",
+   "Resident-friendly"
+  ],
+  "cons": [
+   "Far from central campus",
+   "Access policies vary"
+  ],
+  "bestFor": [
+   "group work",
+   "late night"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Varies",
+  "open24h": false,
+  "tags": [
+   "hidden-gem"
+  ],
+  "hiddenGem": true,
+  "sources": [
+   "https://learningcommons.ubc.ca/hidden-study-spots-around-campus/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "ponderosa-commons-lounge",
+  "name": "Ponderosa Commons Study Lounges",
+  "buildingCode": "PCW",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "residence",
+  "summary": "Study lounges in Ponderosa Commons houses; Delly/cafe nearby.",
+  "pros": [
+   "Quiet lounges",
+   "Food nearby"
+  ],
+  "cons": [
+   "Residents priority",
+   "Limited seats"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "residents-only",
+  "hours": "Residence hours",
+  "open24h": false,
+  "tags": [
+   "lounge"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "brock-commons-lounge",
+  "name": "Brock Commons Study Lounges",
+  "buildingCode": "BRCN",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "residence",
+  "summary": "Study lounges in Brock Commons tallwood residences.",
+  "pros": [
+   "Modern lounges",
+   "Quiet"
+  ],
+  "cons": [
+   "Residents only"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "residents-only",
+  "hours": "24h for residents",
+  "open24h": false,
+  "tags": [
+   "residence"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "gage-commons",
+  "name": "Gage Commonsblock Study Spaces",
+  "buildingCode": "WGR1",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "residence",
+  "summary": "Study lounges and common areas in Gage Residence.",
+  "pros": [
+   "Close for residents"
+  ],
+  "cons": [
+   "Residents only"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "residents-only",
+  "hours": "Varies",
+  "open24h": false,
+  "tags": [
+   "residence"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "vanier-commons",
+  "name": "Place Vanier Commonsblock Study Spaces",
+  "buildingCode": "VNR03",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "residence",
+  "summary": "Residence study spaces in Vanier Commons.",
+  "pros": [
+   "Close for residents"
+  ],
+  "cons": [
+   "Residents only"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "residents-only",
+  "hours": "Varies",
+  "open24h": false,
+  "tags": [
+   "residence"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "totem-commons",
+  "name": "Totem Park Commonsblock Study",
+  "buildingCode": "TPR1",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "residence",
+  "summary": "Residence commons study areas at Totem Park.",
+  "pros": [
+   "Close for residents"
+  ],
+  "cons": [
+   "Residents only"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "residents-only",
+  "hours": "Varies",
+  "open24h": false,
+  "tags": [
+   "residence"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://vancouver.housing.ubc.ca/my-favourite-study-spaces/"
+  ],
+  "confidence": "inferred"
+ },
+ {
+  "id": "marine-drive-commons",
+  "name": "Marine Drive Commonsblock Study",
+  "buildingCode": "MAR3",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "residence",
+  "summary": "Residence commons study areas at Marine Drive.",
+  "pros": [
+   "Close for residents"
+  ],
+  "cons": [
+   "Residents only"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "residents-only",
+  "hours": "Varies",
+  "open24h": false,
+  "tags": [
+   "residence"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://vancouver.housing.ubc.ca/my-favourite-study-spaces/"
+  ],
+  "confidence": "inferred"
+ },
+ {
+  "id": "exchange-residence",
+  "name": "Exchange Residence Lounge",
+  "buildingCode": "EXCH",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "residence",
+  "summary": "Study/lounge spaces in Exchange Residence.",
+  "pros": [
+   "Modern"
+  ],
+  "cons": [
+   "Residents only"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "residents-only",
+  "hours": "Varies",
+  "open24h": false,
+  "tags": [
+   "residence"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "wesbrook-blenz",
+  "name": "Blenz Coffee (Wesbrook Village)",
+  "buildingCode": "WPRO",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "cafe",
+  "summary": "Cafe with comfy leather chairs, reported good for reading.",
+  "pros": [
+   "Comfortable chairs",
+   "Food/drink on hand"
+  ],
+  "cons": [
+   "Cafe noise",
+   "Purchase expected"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "reading"
+  ],
+  "noise": "moderate",
+  "crowd": "moderate",
+  "outlets": "few",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Cafe hours",
+  "open24h": false,
+  "tags": [
+   "cafe",
+   "comfortable"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://ubyssey.ca/blog/where-to-study/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "wesbrook-perugia",
+  "name": "Perugia Cafe (Wesbrook Village)",
+  "buildingCode": "WPRO",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "cafe",
+  "summary": "Natural-light cafe often playing no music; student reviews praise it for reading.",
+  "pros": [
+   "Natural light",
+   "Often no music"
+  ],
+  "cons": [
+   "Small",
+   "Purchase expected"
+  ],
+  "bestFor": [
+   "solo deep work",
+   "reading"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "few",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Cafe hours",
+  "open24h": false,
+  "tags": [
+   "cafe",
+   "natural-light"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://www.grad.ubc.ca/campus-commmunity/blog/best-campus-cafes-your-needs"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "univillage-starbucks",
+  "name": "Starbucks University Village",
+  "buildingCode": "BOOK",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "cafe",
+  "summary": "Starbucks with long tables good for spreading out.",
+  "pros": [
+   "Long tables",
+   "Long hours"
+  ],
+  "cons": [
+   "Cafe noise",
+   "Busy at lunch"
+  ],
+  "bestFor": [
+   "solo deep work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Cafe hours",
+  "open24h": false,
+  "tags": [
+   "cafe"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://ubyssey.ca/blog/where-to-study/"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "cbh-atrium",
+  "name": "Brain Health Centre (CBH) Atrium",
+  "buildingCode": "CBH",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "atrium",
+  "summary": "Open atrium and cafe in the Djavad Mowafaghian Centre for Brain Health.",
+  "pros": [
+   "Modern",
+   "Cafe"
+  ],
+  "cons": [
+   "Limited seats"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "quiet",
+  "crowd": "moderate",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "in-building",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "atrium",
+   "new"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "abdul-ladha-science-centre",
+  "name": "Abdul Ladha Science Student Centre",
+  "buildingCode": "ALSC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "lounge",
+  "summary": "Science student centre with study area and lounge (listed on UBC informal learning spaces).",
+  "pros": [
+   "Science-focused",
+   "Resources"
+  ],
+  "cons": [
+   "Busy",
+   "Priority for Science students"
+  ],
+  "bestFor": [
+   "group work"
+  ],
+  "noise": "moderate",
+  "crowd": "busy-peak-hours",
+  "outlets": "some",
+  "wifi": true,
+  "seating": "medium",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Building hours",
+  "open24h": false,
+  "tags": [
+   "whiteboards"
+  ],
+  "hiddenGem": false,
+  "sources": [
+   "https://learningspaces.ubc.ca/find-space/informal-learning-spaces"
+  ],
+  "confidence": "partial"
+ },
+ {
+  "id": "irshdc",
+  "name": "IRSHDC Study Spaces",
+  "buildingCode": "IRSC",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "faculty",
+  "summary": "Indian Residential School History and Dialogue Centre reading spaces.",
+  "pros": [
+   "Quiet and reflective"
+  ],
+  "cons": [
+   "Limited seating"
+  ],
+  "bestFor": [
+   "quiet reading"
+  ],
+  "noise": "quiet",
+  "crowd": "usually-empty",
+  "outlets": "unknown",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Centre hours",
+  "open24h": false,
+  "tags": [
+   "quiet"
+  ],
+  "hiddenGem": true,
+  "sources": [],
+  "confidence": "inferred"
+ },
+ {
+  "id": "nitobe-garden",
+  "name": "Nitobe Memorial Garden",
+  "buildingCode": "NITO",
+  "nearBuildingCode": null,
+  "lat": null,
+  "lng": null,
+  "floor": null,
+  "type": "outdoor",
+  "summary": "Japanese garden with benches for calm reading (admission applies).",
+  "pros": [
+   "Peaceful"
+  ],
+  "cons": [
+   "Admission; weather",
+   "No outlets"
+  ],
+  "bestFor": [
+   "quick break"
+  ],
+  "noise": "silent",
+  "crowd": "usually-empty",
+  "outlets": "none",
+  "wifi": true,
+  "seating": "small",
+  "bookableRooms": false,
+  "bookingUrl": null,
+  "food": "nearby",
+  "access": "public",
+  "hours": "Seasonal garden hours",
+  "open24h": false,
+  "tags": [
+   "outdoor"
+  ],
+  "hiddenGem": false,
+  "sources": [],
+  "confidence": "partial"
+ }
+]

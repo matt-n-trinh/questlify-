@@ -4,10 +4,10 @@ import { useEffect, useMemo, useState, type ComponentType } from "react";
 import clsx from "clsx";
 import {
   Brain, Check, Clock, Coffee, Compass, Flame, Footprints, Gem, Landmark, Library, MapPin,
-  Map as MapIcon, Shuffle, Sparkles, Timer, Trophy, Utensils, CalendarDays, Navigation, Users,
+  Map as MapIcon, Shuffle, Sparkles, Timer, Trophy, Utensils, CalendarDays, Navigation,
   type LucideProps,
 } from "lucide-react";
-import { Button, Card, PanelHeader, Pill, ProgressBar, SegmentedControl } from "@/components/ui";
+import { Button, Card, EmptyState, PanelHeader, Pill, ProgressBar, SectionTitle, SegmentedControl } from "@/components/ui";
 import { useGame } from "@/store/game";
 import { QUESTS } from "@/data/quests";
 import { getEvents, eventStatus } from "@/data/events";
@@ -21,10 +21,6 @@ const ICONS: Record<string, IconType> = {
   timer: Timer, clock: Clock, "map-pin": MapPin, trophy: Trophy, shuffle: Shuffle, coffee: Coffee,
   footprints: Footprints, library: Library, map: MapIcon, landmark: Landmark, gem: Gem,
   compass: Compass, utensils: Utensils, flame: Flame, brain: Brain,
-};
-
-const CATEGORY_TONE: Record<CampusEvent["category"], "default" | "accent" | "gold" | "success" | "xp" | "danger"> = {
-  club: "accent", academic: "xp", social: "gold", sports: "danger", wellness: "success", food: "gold",
 };
 
 function formatCountdown(ms: number) {
@@ -44,7 +40,7 @@ function resetLabel(cadence: QuestCadence, now: Date) {
   if (cadence === "weekly") {
     const next = startOfWeek(now);
     next.setDate(next.getDate() + 7);
-    return `resets Monday (${formatCountdown(next.getTime() - now.getTime())})`;
+    return `resets in ${formatCountdown(next.getTime() - now.getTime())}`;
   }
   return "one-time";
 }
@@ -60,7 +56,7 @@ export function QuestsPanel() {
     return () => clearInterval(t);
   }, []);
 
-  const discovered = useGame((s) => s.discovered);
+  const visited = useGame((s) => s.visited);
   const sessions = useGame((s) => s.sessions);
   const checkins = useGame((s) => s.checkins);
   const activeCheckIn = useGame((s) => s.activeCheckIn);
@@ -69,26 +65,25 @@ export function QuestsPanel() {
   const claimedEvents = useGame((s) => s.claimedEvents);
 
   const rows = useMemo(() => {
-    const streak = computeStreak(sessions, frozenDays, now).current;
     const input = {
-      discovered,
+      visited,
       sessions,
       checkins: activeCheckIn ? [activeCheckIn, ...checkins] : checkins,
-      streak,
+      streak: computeStreak(sessions, frozenDays, now).current,
     };
-    return QUESTS.map((quest) => {
-      const progress = questProgress(quest, input, now);
-      const claimed = Boolean(claimedQuests[questPeriodKey(quest, now)]);
-      return { quest, progress, claimed };
-    });
-  }, [discovered, sessions, checkins, activeCheckIn, frozenDays, claimedQuests, now]);
+    return QUESTS.map((quest) => ({
+      quest,
+      progress: questProgress(quest, input, now),
+      claimed: Boolean(claimedQuests[questPeriodKey(quest, now)]),
+    }));
+  }, [visited, sessions, checkins, activeCheckIn, frozenDays, claimedQuests, now]);
 
   const readyCount = rows.filter((r) => r.progress.done && !r.claimed).length;
 
   const sections: { cadence: QuestCadence; title: string }[] = [
     { cadence: "daily", title: "Daily" },
     { cadence: "weekly", title: "Weekly" },
-    { cadence: "story", title: "Story" },
+    { cadence: "story", title: "Milestones" },
   ];
 
   return (
@@ -96,16 +91,10 @@ export function QuestsPanel() {
       <PanelHeader
         title="Quests"
         subtitle={readyCount > 0 ? `${readyCount} ready to claim` : "Complete goals to earn XP"}
-        right={
-          readyCount > 0 ? (
-            <Pill tone="gold" className="animate-pulse">
-              <Sparkles size={12} /> {readyCount} ready
-            </Pill>
-          ) : undefined
-        }
       />
-      <div className="px-5 pb-4">
+      <div className="px-4 pb-3">
         <SegmentedControl
+          className="w-full"
           value={tab}
           onChange={setTab}
           options={[
@@ -116,18 +105,17 @@ export function QuestsPanel() {
       </div>
 
       {tab === "quests" ? (
-        <div className="space-y-6 px-5">
+        <div className="space-y-4 px-4">
           {sections.map((sec) => (
             <section key={sec.cadence}>
-              <div className="mb-2 flex items-baseline justify-between">
-                <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-muted">{sec.title}</h3>
-                <span className="text-xs text-muted">{resetLabel(sec.cadence, now)}</span>
-              </div>
-              <div className="space-y-3">
+              <SectionTitle right={<span className="text-[11px] text-muted">{resetLabel(sec.cadence, now)}</span>}>
+                {sec.title}
+              </SectionTitle>
+              <div className="space-y-2">
                 {rows
                   .filter((r) => r.quest.cadence === sec.cadence)
                   .map((r) => (
-                    <QuestCard key={r.quest.id} {...r} discovered={discovered} />
+                    <QuestCard key={r.quest.id} {...r} visited={visited} />
                   ))}
               </div>
             </section>
@@ -144,97 +132,80 @@ function QuestCard({
   quest,
   progress,
   claimed,
-  discovered,
+  visited,
 }: {
   quest: Quest;
   progress: { current: number; target: number; done: boolean; ratio: number };
   claimed: boolean;
-  discovered: Record<string, string>;
+  visited: Record<string, string>;
 }) {
   const Icon = ICONS[quest.icon] ?? Sparkles;
   const ready = progress.done && !claimed;
   const unit = quest.goal.type === "studyMinutes" ? " min" : "";
   const goal = quest.goal;
 
-  const goToPlace = (id: string) => {
-    const g = useGame.getState();
-    g.selectPlace(id, true);
-    g.setPanel("explore");
-  };
-
   return (
-    <Card
-      className={clsx(
-        "relative overflow-hidden transition",
-        claimed && "opacity-60",
-        ready && "border-gold/60 shadow-[0_0_24px_-6px] shadow-gold/50",
-      )}
-    >
+    <Card className={clsx("space-y-3", claimed && "opacity-60", ready && "border-gold/60")}>
       <div className="flex items-start gap-3">
         <div
           className={clsx(
-            "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl",
-            claimed ? "bg-success/12 text-success" : ready ? "bg-gold/20 text-gold" : "bg-accent-soft text-accent",
+            "flex size-10 shrink-0 items-center justify-center rounded-xl",
+            claimed ? "bg-success/12 text-success" : ready ? "bg-gold/20 text-amber-700 dark:text-gold" : "bg-accent-soft text-accent",
           )}
         >
-          {claimed ? <Check size={20} /> : <Icon size={20} />}
+          {claimed ? <Check size={18} aria-hidden /> : <Icon size={18} aria-hidden />}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <h4 className="font-display text-[15px] font-semibold leading-tight">{quest.title}</h4>
-            <Pill tone="xp" className="shrink-0">+{quest.xp} XP</Pill>
+            <h4 className="text-sm font-semibold leading-snug">{quest.title}</h4>
+            <span className="shrink-0 text-xs font-medium tabular-nums text-xp">+{quest.xp} XP</span>
           </div>
-          <p className="mt-1 text-xs text-muted">{quest.description}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-muted">{quest.description}</p>
         </div>
       </div>
 
       {goal.type === "visit" && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5">
           {goal.placeIds.map((id) => {
             const p = PLACE_BY_ID[id];
             if (!p) return null;
-            const seen = Boolean(discovered[id]);
+            const seen = Boolean(visited[id]);
             return (
               <button
                 key={id}
-                onClick={() => goToPlace(id)}
-                title={`Show ${p.name} on the map`}
+                type="button"
+                onClick={() => useGame.getState().selectPlace(id)}
                 className={clsx(
-                  "inline-flex items-center gap-1 rounded-full border px-2 py-1 text-[11px] font-medium transition hover:-translate-y-px",
-                  seen
-                    ? "border-success/30 bg-success/10 text-success"
-                    : "border-line bg-surface text-fg hover:border-accent/50 hover:text-accent",
+                  "inline-flex h-8 max-w-full items-center gap-1 rounded-full px-3 text-xs font-medium transition active:scale-[0.97]",
+                  seen ? "bg-success/12 text-success" : "bg-surface-2 text-fg hover:text-accent",
                 )}
               >
-                {seen ? <Check size={11} /> : <Navigation size={11} />}
-                {p.name}
+                {seen ? <Check size={12} aria-hidden /> : <Navigation size={12} aria-hidden />}
+                <span className="truncate">{p.name}</span>
               </button>
             );
           })}
         </div>
       )}
 
-      <div className="mt-3 flex items-center gap-3">
-        <ProgressBar value={progress.ratio} tone={claimed ? "success" : ready ? "gold" : "accent"} className="flex-1" />
-        <span className="text-xs font-medium tabular-nums text-muted">
-          {progress.current}/{progress.target}
-          {unit}
-        </span>
-      </div>
+      {!claimed && (
+        <div className="flex items-center gap-3">
+          <ProgressBar value={progress.ratio} tone={ready ? "gold" : "accent"} className="flex-1" />
+          <span className="text-xs font-medium tabular-nums text-muted">
+            {progress.current}/{progress.target}
+            {unit}
+          </span>
+        </div>
+      )}
 
       {ready && (
-        <Button
-          variant="gold"
-          size="md"
-          className="mt-3 w-full animate-pulse font-semibold"
-          onClick={() => useGame.getState().claimQuest(quest.id)}
-        >
-          <Sparkles size={16} /> Claim +{quest.xp} XP
+        <Button variant="gold" className="h-11 w-full" onClick={() => useGame.getState().claimQuest(quest.id)}>
+          Claim +{quest.xp} XP
         </Button>
       )}
       {claimed && (
-        <div className="mt-2 flex items-center gap-1 text-xs font-medium text-success">
-          <Check size={12} /> Claimed
+        <div className="flex items-center gap-1 text-xs font-medium text-success">
+          <Check size={12} aria-hidden /> Claimed
         </div>
       )}
     </Card>
@@ -255,8 +226,8 @@ function EventsTab({ now, claimedEvents }: { now: Date; claimedEvents: Record<st
   const group = (title: string, list: CampusEvent[]) =>
     list.length > 0 && (
       <section>
-        <h3 className="mb-2 font-display text-sm font-semibold uppercase tracking-wider text-muted">{title}</h3>
-        <div className="space-y-3">
+        <SectionTitle>{title}</SectionTitle>
+        <div className="space-y-2">
           {list.map((ev) => (
             <EventCard key={ev.id} ev={ev} isLive={eventStatus(ev, now) === "live"} done={Boolean(claimedEvents[ev.id])} />
           ))}
@@ -265,17 +236,13 @@ function EventsTab({ now, claimedEvents }: { now: Date; claimedEvents: Record<st
     );
 
   return (
-    <div className="space-y-6 px-5">
+    <div className="space-y-4 px-4">
       {events.length === 0 && (
-        <Card className="text-center text-sm text-muted">
-          <CalendarDays className="mx-auto mb-2" size={24} /> No events right now. Check back soon.
-        </Card>
+        <EmptyState icon={<CalendarDays size={22} />} title="No events right now" body="Check back soon." />
       )}
       {group("Live now", live)}
       {group("Upcoming", upcoming)}
-      <p className="text-center text-[11px] text-muted">
-        Sample events — real ones will come from UBC Events, AMS clubs and admin posts.
-      </p>
+      <p className="text-center text-[11px] text-muted">Sample events. Real ones will come from UBC Events and AMS clubs.</p>
     </div>
   );
 }
@@ -285,57 +252,32 @@ function EventCard({ ev, isLive, done }: { ev: CampusEvent; isLive: boolean; don
   const start = new Date(ev.start);
   const end = new Date(ev.end);
 
-  const showOnMap = () => {
-    const g = useGame.getState();
-    g.selectPlace(ev.placeId, true);
-    g.setPanel("explore");
-  };
-
   return (
-    <Card className={clsx("transition", done && "opacity-70", isLive && !done && "border-danger/40")}>
+    <Card className={clsx("space-y-2", done && "opacity-70")}>
       <div className="flex items-start justify-between gap-2">
-        <h4 className="font-display text-[15px] font-semibold leading-tight">{ev.title}</h4>
-        {isLive && !done && (
-          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-danger/12 px-2 py-0.5 text-[11px] font-bold text-danger">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-danger opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-danger" />
-            </span>
-            LIVE
-          </span>
-        )}
+        <h4 className="text-sm font-semibold leading-snug">{ev.title}</h4>
+        {isLive && !done && <Pill tone="danger">Live</Pill>}
         {done && (
-          <Pill tone="success" className="shrink-0">
-            <Check size={11} /> Completed
+          <Pill tone="success">
+            <Check size={11} aria-hidden /> Done
           </Pill>
         )}
       </div>
-      <div className="mt-1 flex items-center gap-1 text-xs text-muted">
-        <Users size={12} /> {ev.host}
-      </div>
-      <p className="mt-2 text-xs text-muted">{ev.description}</p>
-
-      <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <Pill tone={CATEGORY_TONE[ev.category]} className="capitalize">{ev.category}</Pill>
-        <Pill tone="xp">+{ev.xp} XP</Pill>
-      </div>
-
-      <div className="mt-3 space-y-1 text-xs">
+      <p className="text-xs leading-relaxed text-muted">{ev.description}</p>
+      <div className="space-y-1 text-xs text-muted">
         <div className="flex items-center gap-1.5">
-          <CalendarDays size={13} className="text-muted" />
+          <CalendarDays size={13} aria-hidden />
           {dateFmt.format(start)}, {timeFmt.format(start)} – {timeFmt.format(end)}
         </div>
         <div className="flex items-center gap-1.5">
-          <MapPin size={13} className="text-muted" />
-          {place?.name ?? "Campus"}
+          <MapPin size={13} aria-hidden />
+          <span className="truncate">{place?.name ?? "Campus"}</span>
+          <span className="ml-auto shrink-0 font-medium text-xp">+{ev.xp} XP</span>
         </div>
       </div>
-
-      {!done && (
-        <p className="mt-3 text-[11px] text-muted">Check in at the location while the event is live to complete it.</p>
-      )}
-      <Button variant="outline" size="sm" className="mt-3" onClick={showOnMap}>
-        <Navigation size={14} /> Show on map
+      {!done && <p className="text-[11px] text-muted">Check in there while it is live to complete it.</p>}
+      <Button variant="outline" className="h-10 w-full" onClick={() => useGame.getState().selectPlace(ev.placeId)}>
+        <Navigation size={14} aria-hidden /> Show on map
       </Button>
     </Card>
   );

@@ -1,42 +1,55 @@
-export type PlaceKind = "study" | "landmark" | "food" | "shop";
-export type ZoneId = "north" | "central" | "east" | "west" | "south" | "far-south";
-export type Rarity = "common" | "rare" | "legendary";
+export type PlaceKind = "study" | "cafe" | "food";
 
 export interface Place {
   id: string;
   kind: PlaceKind;
   name: string;
-  category: string;
-  building?: string | null;
   buildingCode?: string | null;
+  building?: string | null;
   floor?: string | null;
   lat: number;
   lng: number;
-  zone: ZoneId;
-  rarity: Rarity;
-  description: string;
-  hours?: string | null;
-  noiseLevel?: string | null;
-  outlets?: string | null;
-  seating?: string | null;
+  /** study spot sub-type: library, commons, lounge, atrium, cafe, outdoor, faculty, residence */
+  type?: string | null;
+  summary: string;
+  pros: string[];
+  cons: string[];
+  bestFor?: string[];
+  noise?: "silent" | "quiet" | "moderate" | "social" | string | null;
+  crowd?: "usually-packed" | "busy-peak-hours" | "moderate" | "usually-empty" | string | null;
+  outlets?: "many" | "some" | "few" | "none" | "unknown" | string | null;
   wifi?: boolean | null;
-  groupRooms?: boolean | null;
-  bookable?: boolean | null;
+  seating?: string | null;
+  bookableRooms?: boolean;
+  bookingUrl?: string | null;
   food?: string | null;
-  accessible?: boolean | null;
-  priceLevel?: string | null;
-  cuisine?: string | null;
-  acceptsMealPlan?: boolean | null;
-  studyFriendly?: boolean | null;
-  website?: string | null;
+  access?: "public" | "students" | "faculty-only" | "residents-only" | string | null;
+  hours?: string | null;
+  open24h?: boolean;
   tags: string[];
-  coordsConfidence: string;
+  hiddenGem?: boolean;
+  /** how well the details are verified: sourced | partial | inferred */
+  confidence: string;
   sources: string[];
+  website?: string | null;
+  /** domain used to fetch the business logo (favicon) */
+  logoDomain?: string | null;
 }
 
 export interface LatLng {
   lat: number;
   lng: number;
+}
+
+export interface Room {
+  id: number;
+  lid: number;
+  library: string;
+  name: string;
+  group: string;
+  capacity: number;
+  photo?: string | null;
+  bookUrl: string;
 }
 
 export type StudyType = "pomodoro" | "focus" | "manual";
@@ -57,10 +70,10 @@ export interface CheckIn {
   endedAt?: string;
 }
 
-export type QuestCadence = "daily" | "weekly" | "story" | "event";
+export type QuestCadence = "daily" | "weekly" | "story";
 
 export type QuestGoal =
-  | { type: "discover"; count: number; kind?: PlaceKind; zone?: ZoneId; rarity?: Rarity }
+  | { type: "newPlaces"; count: number; kind?: PlaceKind }
   | { type: "visit"; placeIds: string[] }
   | { type: "studyMinutes"; minutes: number; atPlaceKind?: PlaceKind }
   | { type: "checkins"; count: number; kind?: PlaceKind; distinct?: boolean }
@@ -75,7 +88,6 @@ export interface Quest {
   goal: QuestGoal;
   xp: number;
   icon: string; // lucide icon name hint, rendered by UI
-  eventId?: string;
 }
 
 export interface CampusEvent {

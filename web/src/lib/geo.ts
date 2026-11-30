@@ -1,19 +1,24 @@
-import { circle, featureCollection, polygon, union, difference } from "@turf/turf";
-import type { Feature, MultiPolygon, Polygon } from "geojson";
+import campus from "@/data/campus.json";
+import type { Feature, Polygon } from "geojson";
 import type { LatLng } from "./types";
 
-/** Centre of UBC Vancouver campus */
-export const UBC_CENTER: LatLng = { lat: 49.2635, lng: -123.2485 };
+/** Official UBC Vancouver campus outline (incl. Wesbrook + University Village). */
+export const CAMPUS = campus as unknown as Feature<Polygon>;
 
-/** [west, south, east, north] — the area covered by fog */
-export const FOG_BOUNDS: [number, number, number, number] = [-123.275, 49.240, -123.220, 49.280];
+/** Centre of the academic core (Main Mall / IKB) */
+export const UBC_CENTER: LatLng = { lat: 49.2646, lng: -123.2500 };
 
-/** Radius (m) within which a place counts as "you are here" for check-in / discovery */
-export const CHECKIN_RADIUS_M = 75;
-/** Radius (m) of fog cleared around every point the player has stood */
-export const REVEAL_RADIUS_M = 110;
-/** Minimum spacing (m) between recorded breadcrumb points */
-export const BREADCRUMB_SPACING_M = 30;
+/** [west, south, east, north] of the campus outline */
+export const CAMPUS_BOUNDS: [number, number, number, number] = (() => {
+  let w = 180, s = 90, e = -180, n = -90;
+  for (const [x, y] of CAMPUS.geometry.coordinates[0]) {
+    w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y);
+  }
+  return [w, s, e, n];
+})();
+
+/** Within this distance (m) of a place you can check in using real GPS. */
+export const CHECKIN_RADIUS_M = 100;
 
 export function distanceMeters(a: LatLng, b: LatLng): number {
   const R = 6371000;
@@ -26,42 +31,26 @@ export function distanceMeters(a: LatLng, b: LatLng): number {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-/**
- * Builds the fog polygon: the campus rectangle with holes cut out around
- * every revealed point. Returned as a single Feature for a Mapbox fill layer.
- */
-export function buildFogPolygon(revealed: LatLng[], radiusM = REVEAL_RADIUS_M): Feature<Polygon | MultiPolygon> {
-  const [w, s, e, n] = FOG_BOUNDS;
-  const box = polygon([[[w, s], [e, s], [e, n], [w, n], [w, s]]]);
-  if (revealed.length === 0) return box;
-
-  const circles = revealed.map((p) =>
-    circle([p.lng, p.lat], radiusM / 1000, { steps: 32, units: "kilometers" }),
-  );
-  let holes: Feature<Polygon | MultiPolygon> | null = circles[0];
-  if (circles.length > 1) {
-    holes = union(featureCollection(circles)) as Feature<Polygon | MultiPolygon> | null;
-  }
-  if (!holes) return box;
-  const fog = difference(featureCollection([box, holes]));
-  return (fog as Feature<Polygon | MultiPolygon>) ?? box;
+export function formatDistance(m: number) {
+  return m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`;
 }
 
-/** Soft "edge glow" rings around revealed points, used for the reveal animation. */
-export function revealCircle(p: LatLng, radiusM = REVEAL_RADIUS_M) {
-  return circle([p.lng, p.lat], radiusM / 1000, { steps: 40, units: "kilometers" });
+/** ~80 m per minute walking */
+export function walkMinutes(m: number) {
+  return Math.max(1, Math.round(m / 80));
 }
 
-/** Compass bearing in degrees (0 = north, clockwise) from a to b. */
-export function bearingDeg(a: LatLng, b: LatLng): number {
-  const toRad = (d: number) => (d * Math.PI) / 180;
-  const y = Math.sin(toRad(b.lng - a.lng)) * Math.cos(toRad(b.lat));
-  const x =
-    Math.cos(toRad(a.lat)) * Math.sin(toRad(b.lat)) -
-    Math.sin(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.cos(toRad(b.lng - a.lng));
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
-}
-
-export function compassLabel(deg: number): string {
-  return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(deg / 45) % 8];
+/** A world-sized polygon with the campus cut out: used to grey-out everything that isn't UBC. */
+export function outsideCampusMask(): Feature<Polygon> {
+  return {
+    type: "Feature",
+    properties: {},
+    geometry: {
+      type: "Polygon",
+      coordinates: [
+        [[-180, -85], [180, -85], [180, 85], [-180, 85], [-180, -85]],
+        [...CAMPUS.geometry.coordinates[0]].reverse(),
+      ],
+    },
+  };
 }

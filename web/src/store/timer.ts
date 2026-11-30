@@ -5,6 +5,12 @@ import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { useGame } from "@/store/game";
 
+
+/** Longest focus stopwatch session that gets logged (minutes). */
+const MAX_FOCUS_MIN = 180;
+/** A pomodoro that ended more than this long ago (app closed) is not logged. */
+const STALE_GRACE_MS = 10 * 60_000;
+
 export type TimerKind = "pomodoro" | "focus";
 export type PomoPhase = "focus" | "break";
 
@@ -118,8 +124,13 @@ export const useTimer = create<TimerState>()(
       stopFocus: () => {
         const s = get();
         if (s.kind !== "focus") return;
-        const minutes = Math.floor((Date.now() - s.startedAt) / 60000);
+        const raw = Math.floor((Date.now() - s.startedAt) / 60000);
+        // A stopwatch left running for hours is almost certainly forgotten: cap what gets logged.
+        const minutes = Math.min(raw, MAX_FOCUS_MIN);
         set({ kind: null, running: false });
+        if (raw > MAX_FOCUS_MIN) {
+          useGame.getState().pushToast({ title: "Capped at 3 hours", body: "Long sessions are capped. Log extra time manually if you really studied.", tone: "info" });
+        }
         if (minutes >= 1) {
           useGame.getState().addStudySession({ type: "focus", startedAt: new Date(s.startedAt).toISOString(), minutes });
         } else {
@@ -135,6 +146,12 @@ export const useTimer = create<TimerState>()(
         if (s.phase === "focus") {
           // Guard first (synchronously), then record: safe against double calls.
           if (s.lastRecordedStart === s.startedAt) return;
+          // Finished long ago while the app was closed: we can't know you studied, so don't award it.
+          if (now - s.endsAt > STALE_GRACE_MS) {
+            set({ lastRecordedStart: s.startedAt, kind: null, running: false, phase: "focus" });
+            useGame.getState().pushToast({ title: "Pomodoro expired", body: "It ended while the app was closed, so it wasn't logged.", tone: "info" });
+            return;
+          }
           const breakEnd = s.endsAt + s.breakMin * 60000;
           set({
             lastRecordedStart: s.startedAt,

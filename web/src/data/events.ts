@@ -13,6 +13,11 @@ function at(dayOffset: number, hour: number, minute = 0) {
 }
 
 export function getEvents(): CampusEvent[] {
+  // ids include the date so each (rolling) sample event can be completed once per occurrence
+  return SAMPLE().map((e) => ({ ...e, id: `${e.id}-${e.start.slice(0, 10)}` }));
+}
+
+function SAMPLE(): CampusEvent[] {
   return [
     {
       id: "ev-late-night-ikb",
@@ -26,39 +31,23 @@ export function getEvents(): CampusEvent[] {
       id: "ev-clubs-showcase",
       title: "Clubs Showcase in the Nest",
       description: "Meet 60+ AMS clubs. Visit and check in to complete the quest.",
-      placeId: "ams-nest-main",
+      placeId: "nest-floors-2-3",
       start: at(1, 11), end: at(1, 16),
       host: "AMS (sample)", category: "club", source: "sample", xp: 150,
     },
     {
       id: "ev-farmers-market",
       title: "UBC Farm Market Pop-up",
-      description: "Local produce and treats on Main Mall. Grab a snack between classes.",
-      placeId: "main-mall-library-walk-tables",
+      description: "Local produce and treats outside the Nest. Grab a snack between classes.",
+      placeId: "food-ams-nest-food-court",
       start: at(2, 10), end: at(2, 14),
       host: "UBC Farm (sample)", category: "food", source: "sample", xp: 80,
-    },
-    {
-      id: "ev-tbirds-game",
-      title: "Thunderbirds Home Game",
-      description: "Cheer on the T-Birds. Bonus XP for checking in at the stadium.",
-      placeId: "lm-thunderbird-stadium",
-      start: at(3, 19), end: at(3, 21, 30),
-      host: "UBC Thunderbirds (sample)", category: "sports", source: "sample", xp: 100,
-    },
-    {
-      id: "ev-moa-free-night",
-      title: "MOA Free Thursday Evening",
-      description: "Explore the Museum of Anthropology after hours.",
-      placeId: "lm-museum-of-anthropology",
-      start: at(4, 17), end: at(4, 21),
-      host: "Museum of Anthropology (sample)", category: "social", source: "sample", xp: 130,
     },
     {
       id: "ev-wellness-walk",
       title: "Nitobe Mindful Walk",
       description: "A 30-minute guided slow walk through Nitobe Memorial Garden. Study break approved.",
-      placeId: "lm-nitobe-memorial-garden",
+      placeId: "nitobe-garden",
       start: at(5, 12), end: at(5, 13),
       host: "UBC Wellbeing (sample)", category: "wellness", source: "sample", xp: 90,
     },
@@ -66,7 +55,7 @@ export function getEvents(): CampusEvent[] {
       id: "ev-cs-study-group",
       title: "CPSC Midterm Review Group",
       description: "Peer-led review session in the ICICS atrium.",
-      placeId: "cs-icics-atrium",
+      placeId: "iccs-atrium-x-wing",
       start: at(6, 15), end: at(6, 18),
       host: "CSSS (sample)", category: "academic", source: "sample", xp: 110,
     },

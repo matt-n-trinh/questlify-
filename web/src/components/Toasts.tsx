@@ -1,37 +1,39 @@
 "use client";
 
-import { Sparkles, Zap, Info, AlertTriangle } from "lucide-react";
+import { AlertTriangle, Info, Sparkles, Zap } from "lucide-react";
 import { useGame } from "@/store/game";
 
 const TONE = {
-  xp: { Icon: Zap, tile: "bg-xp/15 text-xp", bar: "bg-xp", edge: "bg-xp" },
-  unlock: { Icon: Sparkles, tile: "bg-gold/20 text-gold", bar: "bg-gold", edge: "bg-gold" },
-  info: { Icon: Info, tile: "bg-accent-soft text-accent", bar: "bg-accent", edge: "bg-accent" },
-  warn: { Icon: AlertTriangle, tile: "bg-danger/15 text-danger", bar: "bg-danger", edge: "bg-danger" },
+  xp: { Icon: Zap, tile: "bg-xp/12 text-xp" },
+  unlock: { Icon: Sparkles, tile: "bg-gold/20 text-amber-700 dark:text-gold" },
+  info: { Icon: Info, tile: "bg-accent-soft text-accent" },
+  warn: { Icon: AlertTriangle, tile: "bg-danger/12 text-danger" },
 };
 
 export function Toasts() {
-  const toasts = useGame((s) => s.toasts);
+  const toasts = useGame((s) => s.toasts).slice(-3);
   const dismiss = useGame((s) => s.dismissToast);
   return (
-    <div className="pointer-events-none absolute bottom-24 right-4 z-40 flex w-80 flex-col gap-2" aria-live="polite">
+    <div
+      className="pointer-events-none absolute inset-x-3 top-16 z-40 flex flex-col items-center gap-2 md:inset-x-auto md:right-4 md:top-[68px] md:items-end"
+      aria-live="polite"
+    >
       {toasts.map((t) => {
-        const { Icon, tile, bar, edge } = TONE[t.tone ?? "info"];
+        const { Icon, tile } = TONE[t.tone ?? "info"];
         return (
           <button
             key={t.id}
+            type="button"
             onClick={() => dismiss(t.id)}
-            className="glass toast-in pointer-events-auto relative flex items-start gap-3 overflow-hidden rounded-2xl py-3 pl-4 pr-3 text-left"
+            className="toast-in pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border border-line bg-surface-solid px-3 py-2.5 text-left shadow-lg md:w-72"
           >
-            <span className={`absolute inset-y-0 left-0 w-1 ${edge}`} aria-hidden />
-            <div className={`grid size-9 shrink-0 place-items-center rounded-xl ${tile}`}>
-              <Icon className="size-[18px]" />
+            <div className={`grid size-8 shrink-0 place-items-center rounded-lg ${tile}`}>
+              <Icon className="size-4" aria-hidden />
             </div>
-            <div className="min-w-0 pb-1">
-              <div className="text-sm font-semibold leading-snug">{t.title}</div>
-              {t.body && <div className="mt-0.5 text-xs leading-snug text-muted">{t.body}</div>}
+            <div className="min-w-0">
+              <div className="truncate text-sm font-medium leading-snug">{t.title}</div>
+              {t.body && <div className="truncate text-xs leading-snug text-muted">{t.body}</div>}
             </div>
-            <span className={`toast-bar absolute inset-x-0 bottom-0 h-[3px] opacity-70 ${bar}`} aria-hidden />
           </button>
         );
       })}

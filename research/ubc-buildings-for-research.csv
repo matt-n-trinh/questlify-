@@ -1,0 +1,336 @@
+BLDG_CODE,NAME,USAGE,ADDRESS,LAT,LNG
+AERL,AERL (Aquatic Ecosystems Research Laboratory),Academic,2202 Main Mall,49.26376,-123.250977
+NEST,AMS Student Nest,Services,6133 University Boulevard,49.266573,-123.249801
+AYOH,AYO Smart Home,Other,5935 Agronomy Road,49.263038,-123.243407
+ALSC,Abdul Ladha Science Student Centre,Services,2055 East Mall,49.266083,-123.251356
+ACOM,Acadia Commonsblock,Services,"2707 Tennis Crescent, Building 1",49.262634,-123.237352
+ACAH,Acadia House,StudentHousing,2700 Acadia Road,49.26288,-123.235908
+APR3,Acadia Park Residence - Fairview Place,StudentHousing,5501 Fairview Place,49.263269,-123.236838
+APRH,Acadia Park Residence - Highrise,StudentHousing,2725 Melfa Road,49.26237,-123.236813
+APR1,Acadia Park Residence - Melfa Lane,StudentHousing,2500 Melfa Lane,49.264247,-123.2371
+APR2,Acadia Park Residence - Montgomery Place,StudentHousing,5501 Montgomery Place,49.264815,-123.238725
+APR4,Acadia Park Residence - Pearkes Lane,StudentHousing,2500 Pearkes Lane,49.264274,-123.239427
+APRP,Acadia Park Residence - President's Row,StudentHousing,5501 Presidents Row,49.265326,-123.238984
+APR5,Acadia Park Residence - Tennis Crescent,StudentHousing,2621 Tennis Crescent,49.263483,-123.237716
+APR6,Acadia Park Residence - Yalta Place,StudentHousing,5501 Yalta Place,49.26414,-123.238234
+ALRD,Allard Hall,Academic,1822 East Mall,49.270044,-123.253297
+AMBS,Ambulance Station,Services,2333 Wesbrook Mall,49.263243,-123.243597
+ANSO,Anthropology and Sociology Building,Academic,6303 NW Marine Drive,49.270316,-123.257691
+ARTC,Arts Student Centre,Services,1860 East Mall,49.269292,-123.253051
+ACEN,Asian Centre,Academic,1871 West Mall,49.266752,-123.25871
+AUDX,"Auditorium Annex Offices - A, B",Academic,1924 West Mall,49.266585,-123.256621
+BINN,B.C. Binning Studios,Academic,6373 University Boulevard,49.264604,-123.254879
+BETY,Beaty Biodiversity Centre,Academic,2212 Main Mall,49.263372,-123.250353
+BERW,Berwick Child Development Centre,Services,2765 Osoyoos Crescent,49.260588,-123.238932
+BRDF,Bioenergy Research and Demonstration Facility,Operations,2337 Lower Mall,49.260266,-123.254619
+BIOL,Biological Sciences Building,Academic,6270 University Boulevard,49.264469,-123.251339
+BRC,Biomedical Research Centre,Academic,2222 Health Sciences Mall,49.264116,-123.247194
+BRCE,Brock Commons East - Tallwood House,Commons,"6088 Walter Gage Road, Building 1",49.269507,-123.251313
+BRCN,Brock Commons North,Commons,6177 Walter Gage Road,49.269586,-123.25262
+BRCS,Brock Commons South,Commons,6180 Walter Gage Road,49.26907,-123.252352
+BRCK,Brock Hall,Services,1874 East Mall,49.268639,-123.252062
+BUCH,Buchanan Building,Academic,1866 Main Mall,49.268701,-123.254441
+BUTO,Buchanan Tower,Academic,1873 East Mall,49.268579,-123.253487
+BONR,Building Operations Nursery,Operations,6029 Nurseries Road,49.244432,-123.229225
+BOSS,Building Operations Storage Shed,Operations,2214 Lower Mall,49.262185,-123.254414
+CHOI,C.K. Choi Building for the Institute of Asian Research,Academic,1855 West Mall,49.267267,-123.257949
+CIRS,CIRS (Centre for Interactive Research on Sustainability),Academic,2260 West Mall,49.262051,-123.25308
+CCP,Campus & Community Planning,Administrative,2210 West Mall,49.262441,-123.253282
+CEC,Campus Energy Centre,Operations,6130 Agronomy Road,49.261648,-123.245083
+CRYC,Carey Centre,Other,5920 Iona Drive,49.27152,-123.248908
+CRYC1,Carey College Lot 40,Other,,49.271747,-123.24857
+CRYH,Carey Hall,Other,1815 Wesbrook Mall,49.271737,-123.248532
+CGPC,Cecil Green Park Coach House,Administrative,6323 Cecil Green Park Road,49.271001,-123.25847
+CGPH,Cecil Green Park House,Services,6251 Cecil Green Park Road,49.271387,-123.25769
+CGSQ,Cecil Green Squash Court,Athletics,"6251 Cecil Green Park Road, Building 1",49.271421,-123.257059
+CCM,Centre for Comparative Medicine,Academic,4145 Wesbrook Mall,49.246819,-123.233554
+CHAN,Chan Centre for the Performing Arts,Services,6265 Crescent Road,49.269771,-123.25511
+GUNN,Chan Gunn Pavilion,Academic,2553 Wesbrook Mall,49.260939,-123.241655
+CHPL,Chapel of the Epiphany,Other,6030 Chancellor Boulevard,49.271559,-123.252272
+CHBE,Chemical and Biological Engineering Building,Academic,2360 East Mall,49.262481,-123.247066
+CHEM,"Chemistry Building - B, C, D, E",Academic,2036 Main Mall,49.265817,-123.252665
+CHPH,Chemistry Physics Building A,Academic,6221 University Boulevard,49.265736,-123.251513
+CCS1,Child Care Services - Acadia,Services,2865 Revelstoke Court,49.260896,-123.234734
+MCC2,Child Care Services - Barish,Services,2835 Revelstoke Court,49.260465,-123.23552
+CCS2,Child Care Services - Kittiwake/Salal,Services,5655 Osoyoos Crescent,49.259997,-123.235278
+CCS3,Child Care Services - Little Goslings/Coho,Services,5590 Osoyoos Crescent,49.25992,-123.234048
+CCS4,Child Care Services - Little Raven/Pacific Spirit,Services,5580 Osoyoos Crescent,49.260216,-123.233802
+CCS5,Child Care Services - Sandpiper/Auklet,Services,5615 Osoyoos Crescent,49.26026,-123.234743
+MCC1,Child Care Services - Saw-Whet,Services,2850 Salmo Court,49.260393,-123.236502
+CCS6,Child Care Services - Sitka/Discovery,Services,5620 Osoyoos Crescent,49.259762,-123.234519
+CCS7,Child Care Services - Summer of 73/Lilliput,Services,5690 Osoyoos Crescent,49.25945,-123.23547
+CCS8,Child Care Services - Tillicum/Canada Goose,Services,5660 Osoyoos Crescent,49.259596,-123.234985
+MCC3,Child Care Services - Willow,Services,2845 Revelstoke Court,49.260828,-123.235327
+CCSA,Child Care Services Administration Building,Services,2881 Acadia Road,49.26093,-123.234257
+CEME,Civil and Mechanical Engineering Building,Academic,6250 Applied Science Lane,49.262545,-123.248881
+CEML,Civil and Mechanical Engineering Laboratories,Academic,2275 East Mall,49.263129,-123.249337
+MINL,Coal and Mineral Processing Laboratory,Academic,2332 West Mall,49.261169,-123.252039
+CSB,Continuing Studies Building,Academic,2121 West Mall,49.263338,-123.255014
+FBIC,Dan On Food and Beverage Innovation Centre,Services,2220 East Mall,49.263897,-123.248195
+DLAM,David Lam Management Research Centre,Academic,2033 Main Mall,49.265711,-123.254319
+STRG,David Strangway Building,Academic,5950 University Boulevard,49.265839,-123.246173
+CBH,Djavad Mowafaghian Centre for Brain Health,Services,2215 Wesbrook Mall,49.264275,-123.244569
+RIX,Donald Rix Building,Administrative,2389 Health Sciences Mall,49.261972,-123.2463
+DSOM,Dorothy Somerset Studios,Academic,6361 University Boulevard,49.264692,-123.254593
+THUN,Doug Mitchell Thunderbird Sports Centre,Athletics,6066 Thunderbird Boulevard,49.260341,-123.241931
+KENN,Douglas T. Kenny Building,Academic,2136 West Mall,49.263332,-123.253859
+ESB,Earth Sciences Building,Academic,2207 Main Mall,49.263067,-123.252188
+EOS,Earth and Ocean Sciences,Academic,6339 Stores Road,49.26251,-123.25249
+ESC,Engineering Student Centre,Academic,2335 Engineering Road,49.262188,-123.249278
+ENV2,Environmental Services Facility - Incinerator,Operations,"6025 Nurseries Road, Building 2",49.243679,-123.229006
+ENV1,Environmental Services Facility - Lab,Operations,"6025 Nurseries Road, Building 5",49.243333,-123.228656
+ENV3,Environmental Services Facility - Natural Gas Station,Operations,"6025 Nurseries Road, Building 7",49.24362,-123.228203
+ENV4,Environmental Services Facility - Office,Operations,"6025 Nurseries Road, Building 1",49.243471,-123.228986
+ENV5,Environmental Services Facility - PCB Equipment Storage,Operations,"6025 Nurseries Road, Building 4",49.243362,-123.228049
+ENV6,Environmental Services Facility - Solvent Storage Area,Operations,"6025 Nurseries Road, Building 3",49.243731,-123.228605
+ENV7,Environmental Services Facility - Waste Processing & Storage,Operations,"6025 Nurseries Road, Building 6",49.243446,-123.22872
+EXCH,Exchange Residence,StudentHousing,5960 Student Union Boulevard,49.268567,-123.247692
+FERC,FERIC,Administrative,2601 East Mall,49.257752,-123.244537
+FPIN,FPInnovations,Research,2665 East Mall,49.256786,-123.244468
+FAR1,Fairview Crescent Residence - Building 1,StudentHousing,2600 Fairview Crescent,49.26332,-123.239653
+FAR2,Fairview Crescent Residence - Building 2,StudentHousing,2763 Fairview Crescent,49.263001,-123.239796
+FNLH,First Nations Longhouse,Academic,1985 West Mall,49.265561,-123.257188
+FNH,"Food, Nutrition and Health Building",Academic,2205 East Mall,49.264014,-123.249744
+FSC,Forest Sciences Centre,Academic,2424 Main Mall,49.260597,-123.247827
+FORW,Frank Forward Building,Academic,6350 Stores Road,49.26169,-123.251692
+FRAS,Fraser Hall,StudentHousing,2550 Wesbrook Mall,49.261506,-123.240766
+PARF,Fraser River Parkade,Parking,6440 Memorial Road,49.266067,-123.258042
+FRAT,Fraternity Village,StudentHousing,2880 Wesbrook Mall,49.259653,-123.238849
+KAIS,Fred Kaiser Building,Academic,2332 Main Mall,49.262371,-123.250082
+LASR,Frederic Lasserre Building,Academic,6333 Memorial Road,49.267591,-123.255979
+FRWO,Frederic Wood Theatre,Services,6354 Crescent Road,49.268053,-123.256958
+FRDM,Friedman Building,Academic,2177 Wesbrook Mall,49.265368,-123.246237
+GASG,Gas Gun Facility,Academic,6301 Stadium Road,49.256017,-123.246052
+GWHB,Gateway Health Building,Administrative,5955 University Boulevard,49.266745,-123.246505
+GATN,Gateway North,Administrative,2047 Wesbrook Mall,49.267204,-123.246884
+GEOG,Geography Building,Academic,1984 West Mall,49.265984,-123.256128
+CUNN,George Cunningham Building,Academic,2146 East Mall,49.264787,-123.248732
+GMCG,Gerald McGavin Building,Administrative,2386 East Mall,49.261791,-123.246762
+RUGC,Gerald McGavin UBC Rugby Centre,Athletics,2765 Wesbrook Mall,49.259582,-123.241314
+SHRM,Gordon B. Shrum Building,Academic,6088 University Boulevard,49.265643,-123.247325
+GRT2,Granite Terrace - Commercial,Commercial,5923 Berton Avenue,49.255066,-123.236109
+GRN1,Green College - A North,StudentHousing,"6201 Cecil Green Park Road, Building 5",49.271155,-123.255667
+GRN3,Green College - A South,StudentHousing,"6201 Cecil Green Park Road, Building 6",49.270941,-123.255231
+GRN4,Green College - Admin,StudentHousing,"6201 Cecil Green Park Road, Building 8",49.270987,-123.256308
+GRN5,Green College - B East,StudentHousing,"6201 Cecil Green Park Road, Building 7",49.270843,-123.25601
+GRN6,Green College - D Coach House,StudentHousing,"6201 Cecil Green Park Road, Building 2",49.271144,-123.256534
+GRN8,Green College - D Commons,Services,"6201 Cecil Green Park Road, Building 3",49.271298,-123.256687
+GRN7,Green College - D Graham House,Services,"6201 Cecil Green Park Road, Building 4",49.27128,-123.256266
+GRN9,Green College - Guest House,StudentHousing,"6201 Cecil Green Park Road, Building 1",49.27086,-123.256515
+GRN2,Green College - Kitchen/Laundry,StudentHousing,"6201 Cecil Green Park Road, Building 9",49.270989,-123.255578
+GRN10,Green College - Principal's Residence,StudentHousing,6205 Cecil Green Park Road,49.270911,-123.256949
+GRWC,Greenwood Commons,Housing,2660 Wesbrook Mall,49.260948,-123.240072
+MCML,HR MacMillan Building,Academic,2357 Main Mall,49.261066,-123.250746
+PARH,Health Sciences Parkade,Parking,2250 Health Sciences Mall,49.263405,-123.247842
+HEBB,Hebb Building,Academic,2045 East Mall,49.266129,-123.251663
+MCLD,Hector J. MacLeod Building,Academic,2356 Main Mall,49.261716,-123.249401
+HENN,Hennings Building,Academic,6224 Agricultural Road,49.266445,-123.252196
+ANGU,Henry Angus Building,Academic,2053 Main Mall,49.26511,-123.253877
+HILL,Hillel House - Diamond Foundation Centre for Jewish Campus Life,Other,6145 Student Union Boulevard,49.268604,-123.251324
+HORT,Horticulture Building,Academic,6394 Stores Road,49.261402,-123.252773
+DMP,Hugh Dempster Pavilion,Academic,6245 Agronomy Road,49.261242,-123.248057
+COMP,In-Vessel Composting Facility,Operations,6035 Nurseries Road,49.244905,-123.228014
+IRSC,Indian Residential School History and Dialogue Centre (IRSHDC),Academic,1985 Learners' Walk,49.266994,-123.253741
+ICCS,Institute for Computing Information and Cognitive Systems / Computer Science Building,Academic,2366 Main Mall,49.261174,-123.248832
+INTL,International House,Services,1783 West Mall,49.2678,-123.25896
+IONA,Iona Building,Academic,6000 Iona Drive,49.270988,-123.250309
+IBLC,Irving K. Barber Learning Centre,Academic,1961 East Mall,49.267595,-123.252738
+MCDN,JB Macdonald Building,Academic,2199 Wesbrook Mall,49.265345,-123.24533
+SOWK,Jack Bell Building for the School of Social Work,Academic,2080 West Mall,49.264462,-123.255094
+KIDS,Kids Club,Services,2855 Acadia Road,49.261725,-123.234805
+CLCK,Ladner Clock Tower,Services,1956 Main Mall,49.267351,-123.253656
+LAX,Landscape Architecture Annex,Academic,2371 Main Mall,49.260657,-123.250061
+UCEN,Leon and Thea Koerner University Centre,Academic,6331 Crescent Road,49.268901,-123.257225
+PARC,Library PARC@UBC,Academic,6049 Nurseries Road,49.245082,-123.229708
+LSC,Life Sciences Centre,Academic,2350 Health Sciences Mall,49.262548,-123.245112
+LIU,Liu Institute for Global Issues,Academic,6476 NW Marine Drive,49.267549,-123.259267
+LMHH,Lower Mall Header House,Operations,2331 Lower Mall,49.260535,-123.254838
+LMPF,Lower Mall Precinct - Old Fire Hall,Services,6558 University Boulevard,49.262567,-123.257376
+LMPP,Lower Mall Precinct - Podium Amenity,Services,6115 South Street,49.262709,-123.256318
+LMP1,Lower Mall Precinct - Tower 1,StudentHousing,6530 University Boulevard,49.26294,-123.256687
+LMP2,Lower Mall Precinct - Tower 2,StudentHousing,2145 Lower Mall,49.262616,-123.256056
+LMP3,Lower Mall Precinct - Tower 3,StudentHousing,6555 South Street,49.262304,-123.256659
+LMP4,Lower Mall Precinct - Tower 4,StudentHousing,6575 South Street,49.262147,-123.257569
+LMP5,Lower Mall Precinct - Tower 5,StudentHousing,6590 University Boulevard,49.262376,-123.25809
+LMP6,Lower Mall Precinct - Tower 6,StudentHousing,6560 University Boulevard,49.262752,-123.257685
+LMRS,Lower Mall Research Station,Operations,2259 Lower Mall,49.260553,-123.255524
+MBAH,MBA House,StudentHousing,3385 Wesbrook Mall,49.253876,-123.235169
+MSUB,Main Substation,Operations,2446 Health Sciences Mall,49.261347,-123.24437
+MAR1,Marine Drive Residence - 1 Simon Lee,StudentHousing,"2205 Lower Mall, Building 1",49.261998,-123.255881
+MAR2,Marine Drive Residence - 2,StudentHousing,"2205 Lower Mall, Building 2",49.261877,-123.256765
+MAR3,Marine Drive Residence - 3 Commonsblock,Services,"2205 Lower Mall, Building 3",49.26141,-123.256859
+MAR4,Marine Drive Residence - 4,StudentHousing,"2205 Lower Mall, Building 4",49.261563,-123.255361
+MAR5,Marine Drive Residence - 5,StudentHousing,"2205 Lower Mall, Building 5",49.261115,-123.254905
+MAR6,Marine Drive Residence - 6,StudentHousing,"2205 Lower Mall, Building 6",49.261079,-123.256063
+MBOL,Mary Bollert Hall,Academic,6253 NW Marine Drive,49.270579,-123.256017
+MARF,Materials Recovery Facility,Operations,6055 Nurseries Road,49.245784,-123.228539
+MATX,Mathematics Annex,Academic,1986 Mathematics Road,49.266103,-123.254848
+MATH,Mathematics Building,Academic,1984 Mathematics Road,49.26645,-123.255556
+MEDC,Medical Sciences Block C,Academic,2176 Health Sciences Mall,49.264969,-123.247871
+MSL,Michael Smith Laboratories,Academic,2185 East Mall,49.264575,-123.250174
+BART,Morris and Helen Belkin Art Gallery,Services,1825 Main Mall,49.26817,-123.25619
+MOA,Museum of Anthropology,Services,6393 NW Marine Drive,49.269499,-123.259423
+MUSC,Music Building,Academic,6361 Memorial Road,49.26744,-123.256778
+NRC,NRC Institute for Fuel Cell Innovation,Research,4250 Wesbrook Mall,49.245182,-123.232287
+NSDC,National Soccer Development Centre,Athletics,3065 Wesbrook Mall,49.257149,-123.239979
+SCRF,Neville Scarfe Building,Academic,2125 Main Mall,49.263965,-123.253095
+NITO,Nitobe Memorial Garden,Services,1895 Lower Mall,49.266168,-123.259189
+PARN,North Parkade,Parking,6115 Student Union Boulevard,49.269028,-123.250913
+OAB,Old Administration Building,Administrative,6328 Memorial Road,49.267105,-123.255511
+AUDI,Old Auditorium,Services,6344 Memorial Road,49.266903,-123.256099
+OBCC,Old Barn Community Centre,Other,6308 Thunderbird Boulevard,49.258911,-123.248269
+ORCC,Orchard Commons - Childcare,Services,2378 West Mall,49.260376,-123.252031
+ORCH,"Orchard Commons - Vantage College, Bartlett/Braeburn House",Commons,6363 Agronomy Road,49.260461,-123.251332
+IRC,P. A. Woodward Instructional Resources Centre,Academic,2194 Health Sciences Mall,49.264822,-123.246848
+PANH,Panhellenic House,StudentHousing,2770 Wesbrook Mall,49.260104,-123.239567
+PHRM,Pharmaceutical Sciences Building,Academic,2405 Wesbrook Mall,49.262279,-123.243346
+VNR01,Place Vanier Residence - Aldyen Hamber House,StudentHousing,"1935 Lower Mall, Building 13",49.265266,-123.258795
+VNR02,Place Vanier Residence - Cariboo House,StudentHousing,"1935 Lower Mall, Building 6",49.263743,-123.258968
+VNR03,Place Vanier Residence - Commonsblock,Services,"1935 Lower Mall, Building 1",49.26465,-123.258583
+VNR04,Place Vanier Residence - Dorothy Mawdsley House,StudentHousing,"1935 Lower Mall, Building 10",49.264868,-123.259505
+VNR05,Place Vanier Residence - Kootenay House,StudentHousing,"1935 Lower Mall, Building 3",49.263879,-123.257632
+VNR06,Place Vanier Residence - Korea House,StudentHousing,"1935 Lower Mall, Building 9",49.264613,-123.26001
+VNR07,Place Vanier Residence - Margaret Mackenzie House,StudentHousing,"1935 Lower Mall, Building 12",49.265692,-123.259143
+VNR08,Place Vanier Residence - Okanagan House,StudentHousing,"1935 Lower Mall, Building 2",49.264345,-123.257764
+VNR09,Place Vanier Residence - Phyllis Ross House,StudentHousing,"1935 Lower Mall, Building 11",49.265329,-123.259614
+VNR10,Place Vanier Residence - Robson House,StudentHousing,"1935 Lower Mall, Building 7",49.263907,-123.258426
+VNR11,Place Vanier Residence - Sherwood Lett House,StudentHousing,"1935 Lower Mall, Building 4",49.26339,-123.257513
+VNR12,Place Vanier Residence - Tec De Monterrey House,StudentHousing,"1935 Lower Mall, Building 8",49.264041,-123.259538
+VNR13,Place Vanier Residence - Tweedsmuir House,StudentHousing,"1935 Lower Mall, Building 5",49.263472,-123.258301
+PLS1,Plant Science Field Station,Academic,"2613 West Mall, Building 2",49.256307,-123.249481
+PLS2,Plant Science Garage,Academic,"2613 West Mall, Building 1",49.25644,-123.249256
+PGRA,Point Grey Apartments,StudentHousing,2875 Osoyoos Crescent,49.259968,-123.237998
+PONA,Ponderosa Annex A,Administrative,2011 West Mall,49.265167,-123.256382
+PONB,Ponderosa Annex B,Administrative,2029 West Mall,49.264844,-123.255962
+PONC,Ponderosa Annex C,Administrative,2021 West Mall,49.264854,-123.256275
+PONE,Ponderosa Annex E,Administrative,2034 Lower Mall,49.264675,-123.256694
+PONF,Ponderosa Annex F,Administrative,2008 Lower Mall,49.264919,-123.257153
+PONG,Ponderosa Annex G,Administrative,2044 Lower Mall,49.264507,-123.256434
+PCE,Ponderosa Commons East - Audain Art Centre/Spruce House,Commons,6398 University Boulevard,49.263781,-123.25441
+PCN,Ponderosa Commons North - Oak/Cedar House,Commons,6445 University Boulevard,49.264092,-123.256151
+PCW,Ponderosa Commons West - Arbutus/Maple House,Commons,6488 University Boulevard,49.263441,-123.25562
+PSAB,Public Safety Building - RCMP + Fire,Services,2990 Wesbrook Mall,49.258943,-123.238113
+PAPC,Pulp and Paper Centre,Research,2385 East Mall,49.261416,-123.247568
+RCN,Recreation Centre North,Athletics,6140 Student Union Boulevard,49.267999,-123.250396
+RITS,Ritsumeikan-UBC House,StudentHousing,6460 Agronomy Road,49.260102,-123.252997
+OSB1,Robert F. Osborne Centre - Unit 1,Academic,"6108 Thunderbird Boulevard, Building 1",49.260296,-123.24372
+OSB2,Robert F. Osborne Centre - Unit 2,Academic,"6108 Thunderbird Boulevard, Building 2",49.259976,-123.244315
+ALUM,Robert H. Lee Alumni Centre,Services,6163 University Boulevard,49.265946,-123.249909
+RSCU,Rodney Graham Millennial Time Machine,Services,1940 Main Mall,49.267524,-123.2545
+PARR,Rose Garden Parkade,Parking,6278 NW Marine Drive,49.269116,-123.2563
+RUGB,Rugby Pavilion,Athletics,2584 East Mall,49.258676,-123.244014
+SBUS,Sauder Expansion,Academic,2046 West Mall,49.265093,-123.254889
+SPPH,School of Population & Public Health,Academic,2206 East Mall,49.26424,-123.248416
+STAO,Sing Tao Building,Academic,6388 Crescent Road,49.267832,-123.25776
+SOPR,Sopron House,StudentHousing,2730 Acadia Road,49.262179,-123.23534
+SCWH,South Campus Warehouse,Operations,4120 Wesbrook Mall,49.246256,-123.231863
+SPPA,Spirit Park Apartments,StudentHousing,2715 Osoyoos Crescent,49.261491,-123.239374
+STJN,St. John Hospice,Services,6389 Stadium Road,49.25551,-123.247358
+STMK,St. Mark's College,Other,5935 Iona Drive,49.272277,-123.249169
+SERC,Staging Environmental Research Centre,Operations,6045 Nurseries Road,49.245383,-123.228053
+STRX,Stores Road Annex,Academic,6368 Stores Road,49.261667,-123.252359
+SRC,Student Recreation Centre,Athletics,6000 Student Union Boulevard,49.268304,-123.248976
+TEF3,TEF (Technology Enterprise Facility) 3,Administrative,6190 Agronomy Road,49.261156,-123.246299
+TRF01,TRIUMF - ARIEL,Research,"4004 Wesbrook Mall, Building 4",49.247701,-123.229976
+TRF02,TRIUMF - Accelerator,Research,"4004 Wesbrook Mall, Building 7",49.247272,-123.229286
+TRF03,TRIUMF - Accelerator Trailer,Research,"4004 Wesbrook Mall, Building 15",49.246851,-123.230129
+TRF04,TRIUMF - Badge Room,Research,"4004 Wesbrook Mall, Building 2",49.247498,-123.230295
+TRF05,TRIUMF - Compressor Building,Research,"4004 Wesbrook Mall, Building 14",49.246664,-123.229909
+TRF06,TRIUMF - Equipment Marque,Research,"4004 Wesbrook Mall, Building 20",49.246738,-123.230714
+TRF08,TRIUMF - Hazardous Storage,Research,"4004 Wesbrook Mall, Building 13",49.246732,-123.229328
+TRF09,TRIUMF - ISAC 1,Research,"4004 Wesbrook Mall, Building 6",49.247869,-123.229483
+TRF10,TRIUMF - ISAC 2,Research,"4004 Wesbrook Mall, Building 5",49.248293,-123.2294
+TRF29,TRIUMF - Institute of Advanced Medical Isotopes (IAMI),Research,"4004 Wesbrook Mall, Building 28",49.246796,-123.228275
+TRF11,TRIUMF - Liquid Helium Storage,Research,"4004 Wesbrook Mall, Building 18",49.246923,-123.230786
+TRF12,TRIUMF - Machine Shop Materials,Research,"4004 Wesbrook Mall, Building 24",49.246383,-123.22983
+TRF13,TRIUMF - Nina Storage Shelter,Research,"4004 Wesbrook Mall, Building 23",49.246,-123.230435
+TRF14,"TRIUMF - Offices, Laboratory & Workshops",Research,4004 Wesbrook Mall,49.247655,-123.230598
+TRF15,TRIUMF - Plant Storage,Research,"4004 Wesbrook Mall, Building 27",49.246011,-123.22963
+TRF28,TRIUMF - Shipping/Workshop,Research,6095 Nurseries Road,49.246246,-123.230068
+TRF17,TRIUMF - Stores Building,Research,"4004 Wesbrook Mall, Building 22",49.246544,-123.230587
+TRF18,TRIUMF - Trailer A,Research,"4004 Wesbrook Mall, Building 21",49.246586,-123.230325
+TRF20,TRIUMF - Trailer GG,Research,"4004 Wesbrook Mall, Building 26",49.246197,-123.229348
+TRF21,TRIUMF - Trailer HH & FF,Research,"4004 Wesbrook Mall, Building 3",49.248316,-123.230643
+TRF22,TRIUMF - Trailer LL,Research,"4004 Wesbrook Mall, Building 17",49.246893,-123.230972
+TRF24,TRIUMF - Trailer PP,Research,"4004 Wesbrook Mall, Building 25",49.246359,-123.229145
+TRF25,TRIUMF - Trailer Q,Research,"4004 Wesbrook Mall, Building 19",49.24682,-123.23062
+TRF26,TRIUMF - Trailer RR,Research,"4004 Wesbrook Mall, Building 16",49.247137,-123.230834
+TELS,Telus Hub,Other,5895 Berton Avenue,49.255225,-123.235473
+BARN,The Barn - Owl Child Care,Services,2323 Main Mall,49.261931,-123.251115
+BRIM,The Brimacombe Building,Academic,2355 East Mall,49.26186,-123.248073
+LSK,The Leonard S. Klinck Building,Academic,6356 Agricultural Road,49.265433,-123.255339
+THEA,Thea Koerner House,Services,6371 Crescent Road,49.268436,-123.257867
+TFPB,Theatre-Film Production Building,Academic,6358 University Boulevard,49.263869,-123.253928
+THSP,Third Space,Services,6363 Biological Sciences Road,49.263008,-123.253241
+PART,Thunderbird Parkade,Parking,6085 Thunderbird Boulevard,49.261655,-123.243068
+THR1,Thunderbird Residence - Cassiar,StudentHousing,6205 Thunderbird Boulevard,49.260243,-123.246685
+THR4,Thunderbird Residence - Coast,StudentHousing,6395 Thunderbird Boulevard,49.25897,-123.250361
+THR5,Thunderbird Residence - Hazelton,StudentHousing,2410 West Mall,49.259569,-123.250846
+THR2,Thunderbird Residence - Monashee,StudentHousing,6285 Thunderbird Boulevard,49.259933,-123.247557
+THR3,Thunderbird Residence - Selkirk,StudentHousing,6335 Thunderbird Boulevard,49.259278,-123.249493
+STAD,Thunderbird Stadium,Athletics,6288 Stadium Road,49.254767,-123.244579
+TMHL,Timothy Hall,Other,5950 Iona Drive,49.271035,-123.248723
+TFS,Totem Field Studios,Academic,2613 West Mall,49.256128,-123.249001
+TPR1,Totem Park Residence - Commonsblock,Services,"2525 West Mall, Building 1",49.25804,-123.252981
+TPR2,Totem Park Residence - Dene/Nootka House,StudentHousing,"2525 West Mall, Building 2",49.258715,-123.253225
+TPR6,Totem Park Residence - Haida/Salish House,StudentHousing,"2525 West Mall, Building 6",49.257476,-123.252622
+TPR3,Totem Park Residence - Kwakiutl/Shuswap House,StudentHousing,"2525 West Mall, Building 3",49.259362,-123.252324
+TPR7,Totem Park Residence - c̓əsnaʔəm leləm̓,StudentHousing,"2525 West Mall, Building 7",49.256811,-123.251637
+TPR5,Totem Park Residence - həm̓ləsəm̓ House,StudentHousing,"2525 West Mall, Building 5",49.258604,-123.251195
+TPR4,Totem Park Residence - q̓ələχən House,StudentHousing,"2525 West Mall, Building 4",49.259167,-123.251545
+AQUA,UBC Aquatic Centre,Athletics,6080 Student Union Boulevard,49.267789,-123.248595
+BTC,UBC Baseball Rose Indoor Training Centre,Athletics,3085 Wesbrook Mall,49.256214,-123.239512
+BOOK,UBC Bookstore / NCE,Services,6200 University Boulevard,49.264988,-123.250592
+BOT2,UBC Botanical Garden - Admin/Campbell Building,Services,"6804 SW Marine Drive, Building 3",49.253896,-123.251116
+BOT8,UBC Botanical Garden - Alpine Garden Greenhouse,Services,"6804 SW Marine Drive, Building 6",49.253645,-123.245842
+BOT4,UBC Botanical Garden - Garden Pavilion,Services,"6804 SW Marine Drive, Building 5",49.25326,-123.247116
+BOT3,UBC Botanical Garden - Reception Centre,Services,"6804 SW Marine Drive, Building 2",49.254155,-123.251275
+BOT5,UBC Botanical Garden - Scholar's Retreat,Services,6380 Stadium Road,49.254985,-123.24692
+BOT1,UBC Botanical Garden - Shop/Gatehouse Entrance,Services,"6804 SW Marine Drive, Building 1",49.254038,-123.250549
+BOT7,UBC Botanical Garden - Ting Lookout,Services,"6804 SW Marine Drive, Building 4",49.254091,-123.25166
+BOT6,UBC Botanical Garden - Workshop (Trailer),Operations,6450 Stadium Road,49.254769,-123.24764
+BON1,UBC Botanical Garden Nursery - Greenhouses,Operations,"3929 Wesbrook Mall, Building 2",49.249451,-123.234972
+BON2,UBC Botanical Garden Nursery - Workshop,Operations,"3929 Wesbrook Mall, Building 1",49.249533,-123.234449
+CNSL,UBC Counselling Services Annex,Services,1930 East Mall,49.268227,-123.25199
+TRAN,UBC Exchange,Operations,1985 Wesbrook Mall,49.267759,-123.247429
+FRM3,UBC Farm - Children's Greenhouse,Operations,"3461 Ross Drive, Building 2",49.251477,-123.239793
+FRM1,UBC Farm - Farm Centre,Academic,"3461 Ross Drive, Building 1",49.251583,-123.240127
+FRM4,UBC Farm - Greenhouse 1,Operations,"3461 Ross Drive, Building 3",49.251148,-123.238931
+FRM5,UBC Farm - Greenhouse 2,Operations,"3461 Ross Drive, Building 4",49.251043,-123.239002
+FRM2,UBC Farm - Harvest Hut/Market,Academic,"3461 Ross Drive, Building 5",49.250758,-123.237933
+YURT,UBC Farm - Yurt,Academic,3465 Ross Drive,49.25126,-123.239913
+FOOT,UBC Football Academic Centre,Athletics,6298 Stadium Road,49.255246,-123.24502
+DPAV,UBC Hospital - Detwiller Pavilion,Services,2255 Wesbrook Mall,49.26356,-123.244471
+KPAV,UBC Hospital - Koerner Pavilion,Services,2211 Wesbrook Mall,49.264151,-123.245991
+PPAV,UBC Hospital - Purdy Pavilion,Services,2221 Wesbrook Mall,49.263267,-123.245953
+LIFE,UBC Life Building,Academic,6138 Student Union Boulevard,49.267434,-123.250062
+RESP,UBC Research Ponds,Academic,4069 Wesbrook Mall,49.247161,-123.232721
+TENN,UBC Tennis Centre,Athletics,6160 Thunderbird Boulevard,49.259487,-123.243836
+PUMP,UBC Water Pump Station,Operations,6355 University Boulevard,49.264621,-123.254161
+ULOT,University Boulevard Lot,Parking,6131 University Boulevard,49.266722,-123.248943
+UHIL,University Hill Secondary School,Other,3228 Ross Drive,49.254268,-123.238731
+USB,University Services Building,Operations,2329 West Mall,49.2613,-123.253785
+VST,Vancouver School of Theology,Other,6015 Walter Gage Road,49.270391,-123.251044
+VNRP,Vanier Pump Station,Operations,"1935 Lower Mall, Building 14",49.264821,-123.260251
+KLIB,Walter C. Koerner Library,Academic,1958 Main Mall,49.26665,-123.255125
+WGR1,Walter H. Gage Residence - Commonsblock,Services,"5959 Student Union Boulevard, Building 1",49.269529,-123.249831
+WGR4,Walter H. Gage Residence - East Tower,StudentHousing,"5959 Student Union Boulevard, Building 3",49.269645,-123.249158
+WGR2,Walter H. Gage Residence - Gage Apartments,StudentHousing,"5959 Student Union Boulevard, Building 5",49.270145,-123.249022
+WGR5,Walter H. Gage Residence - North Tower,StudentHousing,"5959 Student Union Boulevard, Building 4",49.269841,-123.250029
+WGR6,Walter H. Gage Residence - South Tower,StudentHousing,"5959 Student Union Boulevard, Building 2",49.2692,-123.24972
+WGR3,Walter H. Gage Residence - West Coast Suites (Gage Court),StudentHousing,5961 Student Union Boulevard,49.269593,-123.248586
+MGYM,War Memorial Gymnasium,Athletics,6081 University Boulevard,49.266772,-123.247656
+EDC,Wayne and William White Engineering Design Centre,Academic,2345 East Mall,49.262333,-123.248164
+WESB,Wesbrook Building,Academic,6174 University Boulevard,49.265251,-123.249156
+WCOM,Wesbrook Community Centre,Other,3335 Webber Lane,49.254008,-123.237712
+WPRO,Wesbrook Professional Centre,Commercial,3313 Shrum Lane,49.254484,-123.236356
+WMAX,West Mall Annex,Academic,1933 West Mall,49.26625,-123.257156
+SWNG,West Mall Swing Space Building,Academic,2175 West Mall,49.262795,-123.254384
+PARW,West Parkade,Parking,2140 Lower Mall,49.262596,-123.255018
+WDL,Wood Fluid and Thermal Treatments Laboratory,Academic,2324 West Mall,49.261475,-123.252249
+WLIB,Woodward Library,Academic,2198 Health Sciences Mall,49.264563,-123.24757
+QTYN,tə šxʷhəleləm̓s tə k̓ʷaƛ̓kʷəʔaʔɬ (Saltwater) - qʷta:yθən leləm̓ (Sturgeon),StudentHousing,"5955 Student Union Boulevard, Building 1",49.269217,-123.248518
+QLCN,tə šxʷhəleləm̓s tə k̓ʷaƛ̓kʷəʔaʔɬ (Saltwater) - q̓əlɬaləməcən leləm̓ (Orca),StudentHousing,5965 Student Union Boulevard,49.268822,-123.249653
+SQMK,tə šxʷhəleləm̓s tə k̓ʷaƛ̓kʷəʔaʔɬ (Saltwater) - sqimək̓ʷ leləm̓ (Octopus),StudentHousing,1875 Wesbrook Mall,49.270523,-123.248315
+SLWT,tə šxʷhəleləm̓s tə k̓ʷaƛ̓kʷəʔaʔɬ (Saltwater) - sɬewət̕ leləm̓ (Herring),StudentHousing,1945 Wesbrook Mall,49.269589,-123.247923
+TMES,tə šxʷhəleləm̓s tə k̓ʷaƛ̓kʷəʔaʔɬ (Saltwater) - təməs leləm̓ (Sea Otter),StudentHousing,1885 Wesbrook Mall,49.270168,-123.248031
