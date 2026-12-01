@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Compass, Swords, Timer, Trophy, UserRound, LocateFixed, Loader2, Moon, Sun, Flame, LogOut, X } from "lucide-react";
+import { Compass, Swords, Timer, Trophy, UserRound, LocateFixed, Loader2, Moon, Sun, Flame, LogOut, X, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useShallow } from "zustand/react/shallow";
 import { MapView } from "./map/MapView";
@@ -80,6 +80,7 @@ function useShortcuts() {
       else if (e.key === "Escape") {
         if (st.selectedPlaceId) st.selectPlace(null);
         else if (st.selectedGroup) st.selectGroup(null);
+        else if (window.innerWidth >= 768) st.setPanel(null);
       } else if (e.key === "/") {
         e.preventDefault();
         st.setPanel("explore");
@@ -93,7 +94,9 @@ function useShortcuts() {
 
 export function AppShell() {
   const isDesktop = useIsDesktop();
-  const panel = useGame((s) => s.panel) ?? "explore";
+  const rawPanel = useGame((s) => s.panel);
+  const panel = rawPanel ?? "explore";
+  const collapsed = isDesktop && rawPanel === null;
   const { status, start } = useLocation();
   useShortcuts();
   const Panel = PANELS[panel];
@@ -106,13 +109,17 @@ export function AppShell() {
 
       {isDesktop ? (
         <>
-          <aside className="glass absolute bottom-4 left-4 top-4 z-20 flex w-[400px] flex-col overflow-hidden rounded-3xl">
+          {collapsed ? (
+            <CollapsedRail />
+          ) : (
+          <aside className="glass panel-in absolute bottom-4 left-4 top-4 z-20 flex w-[372px] flex-col overflow-hidden rounded-3xl">
             <SidebarHeader />
             <DesktopTabs />
             <div ref={sidebarScroll} key={panel} className="panel-in scroll-thin min-h-0 flex-1 overflow-y-auto">
               <Panel />
             </div>
           </aside>
+          )}
           <div className="pointer-events-none absolute right-4 top-4 z-20 flex items-start gap-2">
             <StatusChips />
             <MapButtons status={status} onLocate={start} />
@@ -220,7 +227,34 @@ function SidebarHeader() {
       </div>
       <StreakBadge />
       <AvatarButton />
+      <button
+        onClick={() => useGame.getState().setPanel(null)}
+        className="grid size-8 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg"
+        aria-label="Minimize panel"
+        title="Minimize panel (Esc)"
+      >
+        <PanelLeftClose className="size-4" />
+      </button>
     </div>
+  );
+}
+
+/** Minimized sidebar: a slim vertical bar of icons; any icon reopens the panel. */
+function CollapsedRail() {
+  const setPanel = useGame((s) => s.setPanel);
+  const claimable = useClaimableCount();
+  return (
+    <nav className="glass fade-in absolute left-4 top-4 z-20 flex w-14 flex-col items-center gap-1 rounded-2xl py-2" aria-label="Sections">
+      <button onClick={() => setPanel("explore")} className="mb-1 grid size-10 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-fg" aria-label="Expand panel" title="Expand panel">
+        <PanelLeftOpen className="size-5" />
+      </button>
+      {TABS.map(({ id, label, Icon }) => (
+        <button key={id} onClick={() => setPanel(id)} title={label} aria-label={label} className="relative grid size-10 place-items-center rounded-xl text-muted hover:bg-surface-2 hover:text-fg">
+          <Icon className="size-5" />
+          {id === "quests" && claimable > 0 && <span className="absolute right-1 top-1 size-2 rounded-full bg-gold" />}
+        </button>
+      ))}
+    </nav>
   );
 }
 

@@ -659,7 +659,17 @@ function RoomsSection({ buildingCode }: { buildingCode: string }) {
         {shown.map((r) => (
           <li key={r.id} className="rounded-2xl border border-line bg-surface-solid p-3">
             <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0">
+              {r.photo && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={r.photo.startsWith("//") ? `https:${r.photo}` : r.photo}
+                  alt={`Room ${r.name}`}
+                  loading="lazy"
+                  className="size-12 shrink-0 rounded-xl object-cover"
+                  onError={(e) => (e.currentTarget.style.display = "none")}
+                />
+              )}
+              <div className="min-w-0 flex-1">
                 <div className="truncate text-[13px] font-semibold">
                   Room {r.name} <span className="font-normal text-muted">· {r.capacity} seats</span>
                 </div>

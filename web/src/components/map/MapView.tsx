@@ -74,7 +74,7 @@ export function MapView() {
 
   /** Space covered by UI so the map centres things in the visible area. */
   const padding = useMemo(() => {
-    if (isDesktop) return { left: panel ? 432 : 0, top: 0, right: 0, bottom: 0 };
+    if (isDesktop) return { left: panel ? 404 : 0, top: 0, right: 0, bottom: 0 };
     // match the bottom sheet: tab bar (64) + sheet height; when the sheet is full, aim above it
     const h = typeof window !== "undefined" ? window.innerHeight : 800;
     const sheetPx = sheet === "peek" ? 178 : Math.round((h - 64) * (sheet === "half" ? 0.52 : 0.88));
