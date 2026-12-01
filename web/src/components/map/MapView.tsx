@@ -7,6 +7,7 @@ import { KIND_META, logoUrl } from "@/data/places";
 import { getEvents, eventStatus } from "@/data/events";
 import { CAMPUS, CAMPUS_BOUNDS, UBC_CENTER, outsideCampusMask } from "@/lib/geo";
 import { PIN_GROUPS, type PinGroup } from "@/lib/pins";
+import { buildingBadge } from "@/lib/badges";
 import { useGame } from "@/store/game";
 import { useIsDesktop } from "@/lib/useMedia";
 import type { Place } from "@/lib/types";
@@ -22,7 +23,7 @@ const ICONS: Record<"book" | "coffee" | "utensils", string> = {
 
 /** Zoom above which pin labels / food pins show (keeps the overview clean). */
 const STUDY_LABEL_ZOOM = 16.4;
-const EAT_PIN_ZOOM = 15.6;
+const EAT_PIN_ZOOM = 16.2;
 const EAT_LABEL_ZOOM = 17.2;
 
 function matches(p: Place, kindFilter: Record<string, boolean>, q: string) {
@@ -313,10 +314,18 @@ function renderPin(
   dot.dataset.sig = sig;
   label.textContent = labelText;
   dot.className = "uq-pin-dot";
+  dot.style.color = "";
+  dot.style.borderColor = "";
   dot.style.background = meta.color;
 
-  // Logo for single businesses that have one; otherwise a category icon.
-  if (single && first.logoDomain) {
+  const badge = g.kind === "study" ? buildingBadge(g.buildingCode) : null;
+  if (badge) {
+    dot.classList.add("badge");
+    dot.style.background = badge.bg;
+    dot.style.color = badge.fg;
+    dot.style.borderColor = badge.border ?? "#fff";
+    dot.textContent = badge.text;
+  } else if (single && first.logoDomain) {
     dot.classList.add("logo");
     dot.innerHTML = `<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${escapeHtml(logoUrl(first.logoDomain, 64))}">`;
     const img = dot.querySelector("img")!;

@@ -147,3 +147,23 @@
   .uq-pin.eat .uq-pin-dot { width: 26px; height: 26px; }
   .uq-pin-count { min-width: 16px; height: 16px; font-size: 9px; line-height: 16px; top: -6px; right: -6px; }
 }
+
+/* study buildings: text badge (faculty colours) */
+.uq-pin-dot.badge {
+  width: auto;
+  min-width: 34px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 9px;
+  font: 800 11px/1 var(--font-inter), ui-sans-serif, sans-serif;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .uq-pin-dot.badge { height: 22px; min-width: 28px; padding: 0 5px; font-size: 10px; }
+}
+
+/* study badges always above food pins */
+.uq-pin.study { z-index: 2; }
+.uq-pin.eat { z-index: 1; }
+.uq-pin.selected { z-index: 3; }

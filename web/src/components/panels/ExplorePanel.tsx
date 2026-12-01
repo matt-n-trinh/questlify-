@@ -19,6 +19,7 @@ import type { Place, PlaceKind } from "@/lib/types";
 import type { RoomAvailability } from "@/app/api/rooms/route";
 import { Button, EmptyState, PanelHeader, Pill, SectionTitle } from "@/components/ui";
 import { useIsDesktop } from "@/lib/useMedia";
+import { buildingBadge } from "@/lib/badges";
 
 export function ExplorePanel() {
   const selectedId = useGame((s) => s.selectedPlaceId);
@@ -38,6 +39,17 @@ function KindIcon({ kind, className }: { kind: PlaceKind; className?: string }) 
 function PlaceAvatar({ place, size = 40 }: { place: Place; size?: number }) {
   const [broken, setBroken] = useState(false);
   const meta = KIND_META[place.kind];
+  const badge = place.kind === "study" ? buildingBadge(place.buildingCode) : null;
+  if (badge) {
+    return (
+      <span
+        className="grid shrink-0 place-items-center rounded-xl border-2 font-extrabold leading-none tracking-wide"
+        style={{ width: size, height: size, background: badge.bg, color: badge.fg, borderColor: badge.border ?? badge.bg, fontSize: Math.max(8, size / (badge.text.length > 4 ? 5.2 : 3.8)) }}
+      >
+        {badge.text}
+      </span>
+    );
+  }
   if (place.logoDomain && !broken) {
     return (
       <span className="grid shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-white" style={{ width: size, height: size }}>
