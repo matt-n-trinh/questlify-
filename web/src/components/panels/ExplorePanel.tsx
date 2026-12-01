@@ -20,10 +20,20 @@ import type { RoomAvailability } from "@/app/api/rooms/route";
 import { Button, EmptyState, PanelHeader, Pill, SectionTitle } from "@/components/ui";
 import { useIsDesktop } from "@/lib/useMedia";
 import { buildingBadge } from "@/lib/badges";
+import { DirectionsPanel } from "./DirectionsPanel";
+import { START_POINTS } from "@/lib/directions";
+import { CAMPUS_BOUNDS } from "@/lib/geo";
+
+function onCampus(p: { lat: number; lng: number }) {
+  const [w, s, e, n] = CAMPUS_BOUNDS;
+  return p.lng >= w && p.lng <= e && p.lat >= s && p.lat <= n;
+}
 
 export function ExplorePanel() {
   const selectedId = useGame((s) => s.selectedPlaceId);
   const group = useGame((s) => s.selectedGroup);
+  const route = useGame((s) => s.route);
+  if (route && PLACE_BY_ID[route.destId]) return <DirectionsPanel key={route.destId} route={route} />;
   if (selectedId && PLACE_BY_ID[selectedId]) return <PlaceDetail key={selectedId} place={PLACE_BY_ID[selectedId]} />;
   if (group && group.ids.length) return <GroupView key={group.key} groupKey={group.key} ids={group.ids} />;
   return <PlaceList />;
@@ -210,6 +220,8 @@ function PlaceList() {
           }} />
         )}
 
+        {!search && <QuickRoutes />}
+
         <div className="flex items-center justify-between pt-1 text-xs text-muted">
           <span>{list.length} {list.length === 1 ? "place" : "places"}</span>
           <span>{userLocation ? "Nearest first" : "Best documented first"}</span>
@@ -270,6 +282,40 @@ function RoomsShortcut({ onOpen }: { onOpen: (code: string) => void }) {
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+/** One-tap walking directions to the nearest spot of a kind. */
+function QuickRoutes() {
+  const userLocation = useGame((s) => s.userLocation);
+  const routeStart = useGame((s) => s.routeStart);
+  const openDirections = useGame((s) => s.openDirections);
+  const origin =
+    userLocation && onCampus(userLocation) ? userLocation : START_POINTS.find((p) => p.id === routeStart) ?? START_POINTS[0];
+  const nearest = (ok: (p: Place) => boolean) =>
+    PLACES.filter(ok).reduce<Place | null>((best, p) => (!best || distanceMeters(origin, p) < distanceMeters(origin, best) ? p : best), null);
+  const items = [
+    { label: "Nearest quiet spot", Icon: Volume2, place: nearest((p) => p.kind === "study" && (p.noise === "silent" || p.noise === "quiet") && p.access !== "residents-only") },
+    { label: "Nearest coffee", Icon: Coffee, place: nearest((p) => p.kind === "cafe") },
+  ];
+  return (
+    <div className="grid grid-cols-2 gap-2">
+      {items.map(({ label, Icon, place }) =>
+        place ? (
+          <button
+            key={label}
+            onClick={() => openDirections(place.id)}
+            className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5 text-left transition hover:bg-accent-soft"
+          >
+            <Icon className="size-4 shrink-0 text-accent" />
+            <span className="min-w-0">
+              <span className="block text-[13px] font-medium leading-tight">{label}</span>
+              <span className="block truncate text-[11px] text-muted">{place.name}</span>
+            </span>
+          </button>
+        ) : null,
+      )}
     </div>
   );
 }
@@ -364,7 +410,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
   const quests = QUESTS.filter((q) => q.goal.type === "visit" && q.goal.placeIds.includes(p.id));
   const rooms = p.kind === "study" && p.buildingCode ? ROOMS_BY_BUILDING[p.buildingCode] : undefined;
   const minutesHere = here && activeCheckIn ? Math.max(0, Math.round((now.getTime() - new Date(activeCheckIn.startedAt).getTime()) / 60000)) : 0;
-  const directions = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}&travelmode=walking`;
+  const openDirections = useGame((s) => s.openDirections);
 
   const facts: { icon: typeof Volume2; label: string; value: string }[] = [];
   if (p.kind === "study") {
@@ -416,14 +462,9 @@ function PlaceDetail({ place: p }: { place: Place }) {
             <LogIn className="size-4" /> Check in · +{XP.checkIn + (visited[p.id] ? 0 : XP.newPlace)} XP
           </Button>
         )}
-        <a
-          href={directions}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex h-10 items-center gap-2 rounded-xl border border-line bg-surface-solid px-4 text-sm font-medium transition hover:bg-surface-2"
-        >
+        <Button variant="outline" onClick={() => openDirections(p.id)}>
           <Navigation className="size-4" /> Directions
-        </a>
+        </Button>
       </div>
       <div className="px-4">
         {!allowed.ok && <p className="mt-2 text-xs text-muted">{allowed.reason}</p>}

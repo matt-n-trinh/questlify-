@@ -167,3 +167,25 @@
 .uq-pin.study { z-index: 2; }
 .uq-pin.eat { z-index: 1; }
 .uq-pin.selected { z-index: 3; }
+
+/* start of a walking route (when not starting at the live GPS dot) */
+.uq-route-start {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #fff;
+  border: 4px solid #1a73e8;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.4);
+}
+
+/* end of a walking route: the entrance you're heading to */
+.uq-route-end {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px 999px 999px 0;
+  transform: rotate(-45deg);
+  background: #dc2626;
+  border: 3px solid #fff;
+  box-shadow: 0 3px 8px rgba(15, 23, 42, 0.4);
+  margin-bottom: 6px;
+}

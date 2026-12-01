@@ -42,6 +42,9 @@ export function MapView() {
   const mapRef = useRef<mapboxgl.Map | null>(null);
   const markersRef = useRef<Map<string, { marker: mapboxgl.Marker; root: HTMLDivElement }>>(new Map());
   const meRef = useRef<mapboxgl.Marker | null>(null);
+  const startRef = useRef<mapboxgl.Marker | null>(null);
+  const endRef = useRef<mapboxgl.Marker | null>(null);
+  const fittedRef = useRef<number | null>(null);
   const [ready, setReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(TOKEN ? null : "Missing NEXT_PUBLIC_MAPBOX_TOKEN");
   const [now, setNow] = useState(() => new Date());
@@ -58,6 +61,7 @@ export function MapView() {
   const flyTo = useGame((s) => s.flyTo);
   const panel = useGame((s) => s.panel);
   const sheet = useGame((s) => s.sheet);
+  const route = useGame((s) => s.route);
 
   const eventPlaceIds = useMemo(() => {
     const soon = now.getTime() + 24 * 3600 * 1000;
@@ -136,6 +140,25 @@ export function MapView() {
 
     map.on("style.load", () => {
       // Grey out everything that isn't UBC, and outline the campus.
+      // walking route (white casing + blue line)
+      map.addSource("route", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+      map.addLayer({
+        id: "route-casing",
+        type: "line",
+        source: "route",
+        slot: "top",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": "#ffffff", "line-width": 9, "line-opacity": 0.95, "line-emissive-strength": 1 },
+      });
+      map.addLayer({
+        id: "route-line",
+        type: "line",
+        source: "route",
+        slot: "top",
+        layout: { "line-join": "round", "line-cap": "round" },
+        paint: { "line-color": "#1a73e8", "line-width": 5.5, "line-emissive-strength": 1 },
+      });
+
       map.addSource("outside", { type: "geojson", data: outsideCampusMask() });
       map.addLayer({
         id: "outside-mask",
@@ -231,6 +254,49 @@ export function MapView() {
       });
     }
   }, [ready, kindFilter, search, selectedPlaceId, selectedGroup, visited, eventPlaceIds]);
+
+  // ---------- walking route ----------
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const src = map.getSource("route") as mapboxgl.GeoJSONSource | undefined;
+    src?.setData(route?.data ? route.data.geometry : { type: "FeatureCollection", features: [] });
+
+    // start marker (only when the route doesn't start at the live blue dot)
+    if (route && !route.from.live) {
+      if (!startRef.current) {
+        const el = document.createElement("div");
+        el.className = "uq-route-start";
+        startRef.current = new mapboxgl.Marker({ element: el, anchor: "center" }).setLngLat([route.from.lng, route.from.lat]).addTo(map);
+      } else startRef.current.setLngLat([route.from.lng, route.from.lat]);
+    } else {
+      startRef.current?.remove();
+      startRef.current = null;
+    }
+
+    // destination door
+    if (route?.status === "ok") {
+      if (!endRef.current) {
+        const el = document.createElement("div");
+        el.className = "uq-route-end";
+        endRef.current = new mapboxgl.Marker({ element: el, anchor: "bottom" }).setLngLat([route.to.lng, route.to.lat]).addTo(map);
+      } else endRef.current.setLngLat([route.to.lng, route.to.lat]);
+    } else if (!route) {
+      endRef.current?.remove();
+      endRef.current = null;
+    }
+
+    // frame the whole route once per new route
+    if (route?.status === "ok" && route.data && fittedRef.current !== route.nonce) {
+      fittedRef.current = route.nonce;
+      const coords = route.data.geometry.geometry.coordinates;
+      const b = coords.reduce((bb, c) => bb.extend(c as [number, number]), new mapboxgl.LngLatBounds(coords[0] as [number, number], coords[0] as [number, number]));
+      const pad = { top: padding.top + 70, bottom: padding.bottom + 50, left: padding.left + 50, right: padding.right + 70 };
+      map.fitBounds(b, { padding: pad, maxZoom: 18, duration: 1000, pitch: 40 });
+    }
+    // padding is read when framing only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [route, ready]);
 
   // ---------- user location ----------
   useEffect(() => {

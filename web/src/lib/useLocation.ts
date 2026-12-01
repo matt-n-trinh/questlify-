@@ -28,9 +28,12 @@ export function useLocation() {
         setUserLocation({ lat: latitude, lng: longitude, accuracy });
       },
       (err) => {
-        // a timeout is temporary (e.g. indoors) — keep watching
-        if (err.code === err.TIMEOUT) return;
-        setStatus(err.code === err.PERMISSION_DENIED ? "denied" : "unavailable");
+        // timeouts / "position unavailable" are often temporary (indoors, weak signal): keep watching
+        if (err.code !== err.PERMISSION_DENIED) {
+          setStatus((cur) => (cur === "on" ? cur : "unavailable"));
+          return;
+        }
+        setStatus("denied");
         if (watchId.current !== null) navigator.geolocation.clearWatch(watchId.current);
         watchId.current = null;
       },

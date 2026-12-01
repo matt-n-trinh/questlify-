@@ -199,6 +199,27 @@ for p in places:
     if p["kind"] == "study" and p.get("buildingCode") in by_building:
         p["bookableRooms"] = True
 
+# ---------------- building entrances (for walking directions) ----------------
+uid_to_code = {}
+for r in csv.DictReader(open(f"{R}/ubc-geodata/ubcv_buildings_simple.csv", encoding="utf-8-sig")):
+    uid_to_code[r["BLDG_UID"]] = r["BLDG_CODE"]
+used = {p["buildingCode"] for p in places if p.get("buildingCode")}
+entrances = {}
+for f in json.load(open(f"{R}/ubc-geodata/ubcv_building_entraces.geojson"))["features"]:
+    pr = f["properties"]
+    code = uid_to_code.get(pr.get("BLDG_UID"))
+    if code not in used or pr.get("STATUS") not in (None, "Current"):
+        continue
+    lng, lat = f["geometry"]["coordinates"][:2]
+    entrances.setdefault(code, []).append({
+        "lat": round(lat, 6), "lng": round(lng, 6),
+        "main": pr.get("ENTRANCE_TYPE") in ("Primary", "Secondary"),
+        "accessible": pr.get("ACCESSIBLE") == 1,
+        "card": pr.get("CARD_READER") == 1,
+    })
+json.dump(entrances, open(f"{OUT}/entrances.json", "w"), separators=(",", ":"))
+print("entrances for", len(entrances), "of", len(used), "buildings")
+
 json.dump(places, open(f"{OUT}/places.json", "w"), ensure_ascii=False, separators=(",", ":"))
 json.dump(by_building, open(f"{OUT}/rooms.json", "w"), ensure_ascii=False, indent=1)
 json.dump(json.load(open(f"{R}/campus.json")), open(f"{OUT}/campus.json", "w"), separators=(",", ":"))

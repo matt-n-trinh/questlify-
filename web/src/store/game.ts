@@ -21,6 +21,26 @@ import {
   uid,
 } from "@/lib/game";
 import type { CheckIn, LatLng, PlaceKind, StudySession, Toast, XpEvent } from "@/lib/types";
+import { CAMPUS_BOUNDS } from "@/lib/geo";
+import { START_POINTS, bestEntrance, buildingEntrances, fetchRouteToBuilding, type WalkingRoute } from "@/lib/directions";
+
+export interface ActiveRoute {
+  destId: string;
+  from: LatLng & { label: string; live: boolean };
+  /** where the route ends: the best building entrance (or the place itself) */
+  to: LatLng;
+  status: "loading" | "ok" | "error";
+  data: WalkingRoute | null;
+  error?: string;
+  nonce: number;
+}
+
+let routeAbort: AbortController | null = null;
+
+function onCampus(p: LatLng) {
+  const [w, s, e, n] = CAMPUS_BOUNDS;
+  return p.lng >= w && p.lng <= e && p.lat >= s && p.lat <= n;
+}
 
 export type PanelId = "explore" | "quests" | "study" | "leaderboard" | "profile";
 export type SheetSize = "peek" | "half" | "full";
@@ -64,6 +84,10 @@ interface GameState {
   toasts: Toast[];
   flyTo: (LatLng & { zoom?: number; nonce: number }) | null;
   celebration: { level: number; title: string; nonce: number } | null;
+  /** Walking directions currently shown on the map. */
+  route: ActiveRoute | null;
+  /** Where routes start when GPS isn't usable: a START_POINTS id. */
+  routeStart: string;
 
   // ---- actions ----
   setUserLocation: (l: UserLocation | null) => void;
@@ -78,6 +102,10 @@ interface GameState {
   requestFlyTo: (p: LatLng, zoom?: number) => void;
   clearCelebration: () => void;
   setDemoMode: (v: boolean) => void;
+  /** Start (or restart) walking directions to a place. */
+  openDirections: (destId: string) => void;
+  setRouteStart: (id: string) => void;
+  clearRoute: () => void;
 
   /** Whether the user may check in here right now, and why not. */
   canCheckIn: (placeId: string) => { ok: boolean; reason?: string; distance?: number };
@@ -115,6 +143,7 @@ const initialProgress = {
   streakFreezes: 1,
   onboarded: false,
   demoMode: true,
+  routeStart: "nest",
 };
 
 export const useGame = create<GameState>()(
@@ -131,6 +160,7 @@ export const useGame = create<GameState>()(
       toasts: [],
       flyTo: null,
       celebration: null,
+      route: null,
 
       awardXp: (amount, reason) => {
         if (amount <= 0) return;
@@ -171,6 +201,47 @@ export const useGame = create<GameState>()(
       requestFlyTo: (p, zoom) => set({ flyTo: { lat: p.lat, lng: p.lng, zoom, nonce: Date.now() } }),
       clearCelebration: () => set({ celebration: null }),
       setDemoMode: (demoMode) => set({ demoMode }),
+
+      openDirections: (destId) => {
+        const dest = PLACE_BY_ID[destId];
+        if (!dest) return;
+        const s = get();
+        // real GPS if we have a fix on campus; otherwise the chosen starting point
+        const gps = s.userLocation && onCampus(s.userLocation) ? s.userLocation : null;
+        const sp = START_POINTS.find((p) => p.id === s.routeStart) ?? START_POINTS[0];
+        const from = gps
+          ? { lat: gps.lat, lng: gps.lng, label: "Your location", live: true }
+          : { lat: sp.lat, lng: sp.lng, label: sp.label, live: false };
+        const to = bestEntrance(dest.buildingCode, from) ?? { lat: dest.lat, lng: dest.lng };
+        const nonce = Date.now();
+        routeAbort?.abort();
+        routeAbort = new AbortController();
+        set({
+          route: { destId, from, to, status: "loading", data: s.route?.destId === destId ? s.route.data : null, nonce },
+          selectedPlaceId: destId,
+          panel: "explore",
+          // phones: half-height sheet so the route is visible on the map
+          ...(s.sheet !== "half" ? { sheet: "half" as SheetSize } : {}),
+        });
+        const signal = routeAbort.signal;
+        fetchRouteToBuilding(from, buildingEntrances(dest.buildingCode), to, signal)
+          .then(({ to: door, route: data }) => {
+            if (get().route?.nonce === nonce) set({ route: { ...get().route!, to: door, status: "ok", data } });
+          })
+          .catch((e: Error) => {
+            if (e.name === "AbortError") return;
+            if (get().route?.nonce === nonce) set({ route: { ...get().route!, status: "error", error: e.message } });
+          });
+      },
+      setRouteStart: (routeStart) => {
+        set({ routeStart });
+        const r = get().route;
+        if (r && !r.from.live) get().openDirections(r.destId);
+      },
+      clearRoute: () => {
+        routeAbort?.abort();
+        set({ route: null });
+      },
 
       canCheckIn: (placeId) => {
         const s = get();
@@ -313,6 +384,7 @@ export const useGame = create<GameState>()(
         streakFreezes: s.streakFreezes,
         onboarded: s.onboarded,
         demoMode: s.demoMode,
+        routeStart: s.routeStart,
       }),
       // drop progress that points at places that no longer exist (after data updates)
       merge: (persisted, current) => {
