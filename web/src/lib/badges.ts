@@ -10,20 +10,20 @@ export interface Badge {
 }
 
 const F = {
-  library: { bg: "#0055B7", fg: "#ffffff" }, // UBC blue
-  sauder: { bg: "#ffffff", fg: "#0a7d3b", border: "#0a7d3b" }, // white + green
-  engineering: { bg: "#c8102e", fg: "#ffffff" }, // red
-  science: { bg: "#1d4ed8", fg: "#ffffff", border: "#93c5fd" },
-  arts: { bg: "#7c3aed", fg: "#ffffff" },
-  law: { bg: "#1e293b", fg: "#f2c94c" },
-  forestry: { bg: "#14532d", fg: "#ffffff" },
-  education: { bg: "#ea580c", fg: "#ffffff" },
-  pharmacy: { bg: "#0f766e", fg: "#ffffff" },
-  medicine: { bg: "#0e7490", fg: "#ffffff" },
-  students: { bg: "#111827", fg: "#ffffff" }, // AMS / student life
-  residence: { bg: "#ffffff", fg: "#6d28d9", border: "#6d28d9" },
-  culture: { bg: "#b45309", fg: "#ffffff" },
-  outdoor: { bg: "#15803d", fg: "#ffffff" },
+  arts: { bg: "#7c3aed", fg: "#ffffff" }, // purple
+  sauder: { bg: "#15803d", fg: "#ffffff" }, // green
+  engineering: { bg: "#dc2626", fg: "#ffffff" }, // red
+  science: { bg: "#2563eb", fg: "#ffffff" }, // blue
+  library: { bg: "#ffffff", fg: "#0f172a", border: "#cbd5e1" }, // white
+  residence: { bg: "#f59e0b", fg: "#1f2937" }, // amber (dorms)
+  students: { bg: "#111827", fg: "#ffffff" }, // black (Nest, Life, Brock)
+  law: { bg: "#7f1d1d", fg: "#ffffff" }, // maroon
+  forestry: { bg: "#14532d", fg: "#ffffff" }, // dark green
+  education: { bg: "#db2777", fg: "#ffffff" }, // pink
+  pharmacy: { bg: "#0d9488", fg: "#ffffff" }, // teal (health)
+  medicine: { bg: "#0d9488", fg: "#ffffff" }, // teal (health)
+  culture: { bg: "#92400e", fg: "#ffffff" }, // brown
+  outdoor: { bg: "#65a30d", fg: "#ffffff" }, // leaf green
 };
 
 const BY_CODE: Record<string, [string, keyof typeof F]> = {
