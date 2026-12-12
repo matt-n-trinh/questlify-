@@ -17,6 +17,12 @@ export const auth =
       })
     : null;
 
+export async function supportsGoogle(signal: AbortSignal) {
+  if (!url || !key) return false;
+  const response = await fetch(url + "/auth/v1/settings", { headers: { apikey: key }, signal });
+  return response.ok && (await response.json()).external?.google === true;
+}
+
 export type Report = { scope: string; status: string; updated: string; votes: number };
 type Cloud = {
   session: Session | null;

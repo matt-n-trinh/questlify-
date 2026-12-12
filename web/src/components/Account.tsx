@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { auth, database, useCloud, type Report } from "@/lib/cloud";
+import { auth, database, supportsGoogle, useCloud, type Report } from "@/lib/cloud";
 import { selectStats, initialProgress, useGame } from "@/store/game";
 import { Install } from "./Install";
 
@@ -161,6 +161,12 @@ export function AccountSync() {
 }
 
 export function Account() {
+  const [googleEnabled, setGoogleEnabled] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    supportsGoogle(controller.signal).then(setGoogleEnabled).catch(() => {});
+    return () => controller.abort();
+  }, []);
   const session = useCloud((s) => s.session);
   const conflict = useCloud((s) => s.conflict);
   const message = useCloud((s) => s.message);
@@ -224,9 +230,11 @@ export function Account() {
         </>
       ) : (
         <>
-          <button className="q-field" disabled={busy} onClick={() => signIn(true)}>
-            Continue with Google
-          </button>
+          {googleEnabled && (
+            <button className="q-field" disabled={busy} onClick={() => signIn(true)}>
+              Continue with Google
+            </button>
+          )}
           <form
             className="flex gap-2"
             onSubmit={(e) => {
