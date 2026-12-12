@@ -126,9 +126,21 @@
 .uq-pin.selected .uq-pin-label {
   display: block;
 }
-.uq-hide-eat .uq-pin.eat:not(.selected) {
-  visibility: hidden;
+.uq-pin.offset-food .uq-pin-inner { translate: 29px 17px; }
+.uq-pin.cluster .uq-pin-count, .uq-pin.cluster .uq-pin-label { display: none; }
+.uq-pin.cluster::after {
+  content: attr(data-total);
+  position: absolute;
+  inset: -6px -8px auto auto;
+  padding: 2px 5px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  background: #102951;
+  pointer-events: none;
 }
+.uq-pin.cluster.offset-food::after { translate: 29px 17px; }
 
 /* ---------- user location ---------- */
 .uq-me {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Account } from "../Account";
 import clsx from "clsx";
 import { Coffee, Flame, Library, type LucideIcon, Map, MapPin, Moon, Sunrise, Timer } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -123,7 +124,7 @@ function Settings() {
         variant="outline"
         className="w-full text-danger"
         onClick={() => {
-          if (window.confirm("Reset all progress on this device? This cannot be undone.")) resetProgress();
+          if (window.confirm("Reset your progress, including your synced save if signed in? This cannot be undone.")) resetProgress();
         }}
       >
         Reset progress
@@ -205,6 +206,7 @@ export function ProfilePanel() {
   return (
     <div className="pb-6">
       <PanelHeader title="Profile" subtitle={level.title} />
+      <div className="mb-3 px-4"><Account/></div>
 
       <div className="space-y-3 px-4">
         <Card className="space-y-4">

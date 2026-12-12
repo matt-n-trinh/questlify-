@@ -31,11 +31,11 @@ export function Onboarding() {
   if (onboarded) return null;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Welcome to UBC Quest" className="fade-in absolute inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+    <div role="dialog" aria-modal="true" aria-label="Welcome to Questlify" className="fade-in absolute inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
       <div className="pop-in max-h-full w-full max-w-sm overflow-y-auto rounded-3xl border border-line bg-surface-solid p-6 shadow-2xl">
         <div className="flex items-center gap-3">
           <LogoMark className="size-11 shrink-0" />
-          <h1 className="font-display text-xl font-semibold tracking-tight">UBC Quest</h1>
+          <h1 className="font-display text-xl font-semibold tracking-tight">Questlify</h1>
         </div>
         <p className="mt-4 text-[15px] leading-relaxed text-muted">
           Find the best study spots at UBC, check in, and level up your study habit.

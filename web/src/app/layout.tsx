@@ -7,7 +7,9 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const display = Space_Grotesk({ variable: "--font-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "UBC Quest — study spots, food & rooms at UBC",
+  applicationName: "Questlify",
+  appleWebApp: { capable: true, title: "Questlify" },
+  title: "Questlify — study spots, food & rooms at UBC",
   description: "Find the best study spots at UBC with honest pros & cons, see which library rooms are free right now, find coffee and food, and level up your study habit.",
 };
 

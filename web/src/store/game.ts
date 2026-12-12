@@ -42,7 +42,7 @@ function onCampus(p: LatLng) {
   return p.lng >= w && p.lng <= e && p.lat >= s && p.lat <= n;
 }
 
-export type PanelId = "explore" | "quests" | "study" | "leaderboard" | "profile";
+export type PanelId = "explore" | "quests" | "study" | "rooms" | "profile";
 export type SheetSize = "peek" | "half" | "full";
 /** One map pin = all study spots, or all places to eat, in one building. */
 export interface PinGroupRef {
@@ -54,7 +54,14 @@ export interface UserLocation extends LatLng {
   accuracy: number;
 }
 
-interface GameState {
+export interface GameState {
+  favorites: string[];
+  recent: string[];
+  toggleFavorite: (id: string) => void;
+  roomQuery: string;
+  openRooms: (query: string) => void;
+  openOnly: boolean;
+  setOpenOnly: (on: boolean) => void;
   // ---- persisted progress ----
   displayName: string;
   avatarColor: string;
@@ -128,7 +135,9 @@ const CHECKIN_COOLDOWN_MS = 60 * 60_000;
 
 const ALL_KINDS: Record<PlaceKind, boolean> = { study: true, cafe: true, food: true };
 
-const initialProgress = {
+export const initialProgress = {
+  favorites: [] as string[],
+  recent: [] as string[],
   displayName: "You",
   avatarColor: "#2563eb",
   xp: 0,
@@ -142,7 +151,7 @@ const initialProgress = {
   frozenDays: [] as string[],
   streakFreezes: 1,
   onboarded: false,
-  demoMode: true,
+  demoMode: false,
   routeStart: "nest",
 };
 
@@ -157,6 +166,13 @@ export const useGame = create<GameState>()(
       selectedGroup: null,
       kindFilter: ALL_KINDS,
       search: "",
+      openOnly: false,
+      setOpenOnly: (openOnly) => set({ openOnly }),
+      roomQuery: "",
+      openRooms: (roomQuery) => set({ roomQuery, panel: "rooms", sheet: "full" }),
+      toggleFavorite: (id) => set(s => ({
+        favorites: s.favorites.includes(id) ? s.favorites.filter(x => x !== id) : [id, ...s.favorites],
+      })),
       toasts: [],
       flyTo: null,
       celebration: null,
@@ -184,7 +200,10 @@ export const useGame = create<GameState>()(
         if (g) set({ panel: "explore", ...(get().sheet === "peek" ? { sheet: "half" as SheetSize } : {}) });
       },
       selectPlace: (id, fly = true) => {
-        set({ selectedPlaceId: id });
+        set(s => ({
+          selectedPlaceId: id,
+          recent: id ? [id, ...s.recent.filter(x => x !== id)].slice(0, 12) : s.recent,
+        }));
         if (id) {
           set({ panel: "explore", ...(get().sheet === "peek" ? { sheet: "half" as SheetSize } : {}) });
           const pl = PLACE_BY_ID[id];
@@ -311,9 +330,15 @@ export const useGame = create<GameState>()(
         const full: StudySession = { ...sess, placeId, id: uid() };
         const streakBefore = computeStreak(s.sessions, s.frozenDays).current;
         set({ sessions: [full, ...s.sessions].slice(0, 1000) });
+        const before = minutesByDay(s.sessions)[dayKey(sess.startedAt)] ?? 0;
+        const milestones = [25, 60, 120].filter(n => before < n && before + sess.minutes >= n);
         const amt = studyXp(sess.minutes, atStudy, sess.type === "pomodoro");
         get().awardXp(amt, `${sess.minutes} min ${sess.type === "manual" ? "logged" : "studied"}`);
         get().pushToast({ title: `+${amt} XP`, body: `${sess.minutes} min of study${atStudy ? " · checked-in boost" : ""}`, tone: "xp" });
+        for (const milestone of milestones) {
+          get().awardXp(milestone, "Daily focus · " + milestone + " min");
+          get().pushToast({ title: "+" + milestone + " XP · Focus bonus", body: milestone + " minutes today", tone: "unlock" });
+        }
         const streakAfter = computeStreak(get().sessions, get().frozenDays).current;
         if (streakAfter > streakBefore) {
           get().pushToast({ title: `🔥 ${streakAfter}-day streak`, body: "Come back tomorrow to keep it going.", tone: "unlock" });
@@ -370,6 +395,8 @@ export const useGame = create<GameState>()(
       version: 2,
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => ({
+        favorites: s.favorites,
+        recent: s.recent,
         displayName: s.displayName,
         avatarColor: s.avatarColor,
         xp: s.xp,

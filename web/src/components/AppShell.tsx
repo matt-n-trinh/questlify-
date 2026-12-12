@@ -2,7 +2,7 @@
 
 import clsx from "clsx";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Compass, Swords, Timer, Trophy, UserRound, LocateFixed, Loader2, Moon, Sun, Flame, LogOut, X, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Compass, Swords, Timer, DoorOpen, UserRound, LocateFixed, Loader2, Moon, Sun, Flame, LogOut, X, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useShallow } from "zustand/react/shallow";
 import { MapView } from "./map/MapView";
@@ -12,8 +12,9 @@ import { LevelUpCelebration } from "./LevelUpCelebration";
 import { TimerChip } from "./TimerChip";
 import { ExplorePanel } from "./panels/ExplorePanel";
 import { StudyPanel } from "./panels/StudyPanel";
-import { QuestsPanel } from "./panels/QuestsPanel";
-import { LeaderboardPanel } from "./panels/LeaderboardPanel";
+import { QuestHub, XpChip } from "./QuestHub";
+import { AccountSync } from "./Account";
+import { RoomsPanel } from "./panels/RoomsPanel";
 import { ProfilePanel } from "./panels/ProfilePanel";
 import { useGame, selectStats, type PanelId, type SheetSize } from "@/store/game";
 import { PLACE_BY_ID } from "@/data/places";
@@ -25,16 +26,16 @@ import { useIsDesktop } from "@/lib/useMedia";
 const PANELS: Record<PanelId, () => React.ReactNode> = {
   explore: ExplorePanel,
   study: StudyPanel,
-  quests: QuestsPanel,
-  leaderboard: LeaderboardPanel,
+  quests: QuestHub,
+  rooms: RoomsPanel,
   profile: ProfilePanel,
 };
 
 const TABS: { id: PanelId; label: string; Icon: typeof Compass }[] = [
   { id: "explore", label: "Explore", Icon: Compass },
+  { id: "rooms", label: "Rooms", Icon: DoorOpen },
   { id: "study", label: "Study", Icon: Timer },
   { id: "quests", label: "Quests", Icon: Swords },
-  { id: "leaderboard", label: "Ranks", Icon: Trophy },
   { id: "profile", label: "Me", Icon: UserRound },
 ];
 
@@ -140,6 +141,7 @@ export function AppShell() {
         </>
       )}
 
+      <AccountSync />
       <Toasts />
       <LevelUpCelebration />
       <Onboarding />
@@ -222,7 +224,7 @@ function SidebarHeader() {
     <div className="flex items-center gap-3 border-b border-line px-4 py-3">
       <LogoMark className="size-9" />
       <div className="min-w-0 flex-1 leading-tight">
-        <div className="font-display text-[15px] font-semibold tracking-tight">UBC Quest</div>
+        <div className="font-display text-[15px] font-semibold tracking-tight">Questlify</div>
         <div className="text-[11px] text-muted">Study spots · food · rooms</div>
       </div>
       <StreakBadge />
@@ -293,6 +295,7 @@ function StatusChips() {
   const place = active ? PLACE_BY_ID[active.placeId] : null;
   return (
     <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+      <XpChip />
       <TimerChip />
       {place && (
         <div className="glass fade-in flex h-10 max-w-[260px] items-center gap-1 rounded-full pl-3 pr-1 text-sm">
@@ -369,7 +372,7 @@ function MobileTopBar() {
               selectGroup(null);
               setSheet("full");
             }}
-            placeholder="Search spots, cafés, buildings"
+            placeholder="Search rooms, food, buildings"
             className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
             enterKeyHint="search"
           />

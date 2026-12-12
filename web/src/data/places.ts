@@ -1,9 +1,28 @@
+import buildings from "./buildings.json";
 import raw from "./places.json";
 import roomsRaw from "./rooms.json";
 import type { Place, PlaceKind, Room } from "@/lib/types";
 
 /** Study spots (researched) + cafés & food (official UBC open data). Built by scripts/build-data.py */
-export const PLACES: Place[] = raw as Place[];
+const cuisines: [RegExp, string][] = [
+  [/pizza|mercante|nicli/i, "Italian pizza"], [/sushi|honour roll|ramen|nori/i, "Japanese"],
+  [/poke/i, "poke bowls"], [/chicken|triple o|burger|A&W|McDonald/i, "burgers chicken"],
+  [/pho real/i, "Vietnamese noodles"], [/boba|tea|chatime|thirstyyy/i, "bubble tea"],
+  [/sandwich|subs|subway|chachi|delly/i, "sandwiches"], [/chipotle/i, "Mexican burritos"],
+  [/neptune|dabao|noodle emporium/i, "Chinese"], [/tandoori/i, "Indian"],
+  [/ice cream|rain or shine/i, "ice cream"], [/brew|pub|lounge|crafthouse/i, "pub"],
+  [/starbucks|coffee|tim hortons|bean|caffè|blenz/i, "coffee"], [/bakery|baking/i, "bakery"],
+];
+const venues = (raw as Place[]).map(p => p.kind === "study" ? p : {
+  ...p, tags: [...p.tags, ...cuisines.filter(([pattern]) => pattern.test(p.name)).map(([,tag]) => tag)],
+});
+const directory: Place[] = buildings.map(b => ({
+  id: "building-" + b.code, name: b.name, buildingCode: b.code, building: b.address,
+  kind: "study", type: "building", lat: b.lat, lng: b.lng, tags: [b.usage, b.address],
+  summary: b.usage + " · " + b.address + (b.status === "Complete" ? "" : " · Construction listed, check access"),
+  pros: [], cons: [], confidence: "sourced", sources: ["https://github.com/UBCGeodata/ubc-geospatial-opendata"],
+}));
+export const PLACES: Place[] = [...venues, ...directory];
 export const PLACE_BY_ID: Record<string, Place> = Object.fromEntries(PLACES.map((p) => [p.id, p]));
 
 /** Bookable UBC Library rooms (LibCal) grouped by building code. */

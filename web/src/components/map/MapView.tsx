@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import { useTheme } from "next-themes";
+import { matchesPlace, campusTime, hoursAt, TEACHING } from "@/lib/discovery";
+import { PLACE_BY_ID, ROOMS_BY_BUILDING } from "@/data/places";
 import { KIND_META, logoUrl } from "@/data/places";
 import { getEvents, eventStatus } from "@/data/events";
 import { CAMPUS, CAMPUS_BOUNDS, UBC_CENTER, outsideCampusMask } from "@/lib/geo";
@@ -11,6 +13,7 @@ import { buildingBadge } from "@/lib/badges";
 import { useGame } from "@/store/game";
 import { useIsDesktop } from "@/lib/useMedia";
 import type { Place } from "@/lib/types";
+
 import "./map.css";
 
 const TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
@@ -21,21 +24,10 @@ const ICONS: Record<"book" | "coffee" | "utensils", string> = {
   utensils: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
 };
 
-/** Zoom above which pin labels / food pins show (keeps the overview clean). */
 const STUDY_LABEL_ZOOM = 16.4;
-const EAT_PIN_ZOOM = 16.2;
-const EAT_LABEL_ZOOM = 17.2;
-
-function matches(p: Place, kindFilter: Record<string, boolean>, q: string) {
-  if (!kindFilter[p.kind]) return false;
-  if (!q) return true;
-  return (
-    p.name.toLowerCase().includes(q) ||
-    (p.building ?? "").toLowerCase().includes(q) ||
-    p.tags.some((t) => t.toLowerCase().includes(q)) ||
-    (p.buildingCode ?? "").toLowerCase() === q
-  );
-}
+const EAT_LABEL_ZOOM = 16.5;
+const studyCodes = new Set(PIN_GROUPS.filter(g => g.kind === "study" && g.places.some(p => p.type !== "building")).map(g => g.buildingCode));
+const roomBuildings = new Set([...TEACHING.map(r => r.code), ...Object.keys(ROOMS_BY_BUILDING), "NEST", "DLAM"]);
 
 export function MapView() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -57,6 +49,8 @@ export function MapView() {
   const selectedPlaceId = useGame((s) => s.selectedPlaceId);
   const selectedGroup = useGame((s) => s.selectedGroup);
   const kindFilter = useGame((s) => s.kindFilter);
+  const openOnly = useGame(s => s.openOnly);
+  const [mapRevision, setMapRevision] = useState(0);
   const search = useGame((s) => s.search);
   const flyTo = useGame((s) => s.flyTo);
   const panel = useGame((s) => s.panel);
@@ -134,9 +128,10 @@ export function MapView() {
       const c = map.getContainer();
       c.classList.toggle("uq-show-labels", z >= STUDY_LABEL_ZOOM);
       c.classList.toggle("uq-show-eat-labels", z >= EAT_LABEL_ZOOM);
-      c.classList.toggle("uq-hide-eat", z < EAT_PIN_ZOOM);
+
     };
     map.on("zoom", updateZoomClasses);
+    map.on("moveend", () => setMapRevision(n => n + 1));
 
     map.on("style.load", () => {
       // Grey out everything that isn't UBC, and outline the campus.
@@ -209,7 +204,34 @@ export function MapView() {
     if (!map || !ready) return;
     const q = search.trim().toLowerCase();
 
+    const clock = campusTime(now);
+    const rooms = panel === "rooms";
+    const clusters: { x: number; y: number; root: HTMLDivElement; ids: string[] }[] = [];
     for (const g of PIN_GROUPS) {
+      const selected = g.places.some(p => p.id === selectedPlaceId) || selectedGroup?.key === g.key;
+      const visible = g.places.filter(p => {
+        if (rooms) return p.type === "building" && roomBuildings.has(p.buildingCode ?? "");
+        if (p.id === selectedPlaceId) return true;
+        if (p.type === "building" && !q && (map.getZoom() < 17 || g.places.length > 1)) return false;
+        return kindFilter[p.kind] && matchesPlace(p, q) && (!openOnly || hoursAt(p, clock)?.open);
+      });
+      const point = map.project([g.lng, g.lat]);
+      const skip = !visible.length || point.x < -120 || point.y < -120 ||
+        point.x > map.getContainer().clientWidth + 120 || point.y > map.getContainer().clientHeight + 120;
+      if (skip) {
+        markersRef.current.get(g.key)?.marker.remove();
+        markersRef.current.delete(g.key);
+        continue;
+      }
+      if (g.kind === "eat" && !selected && map.getZoom() < 17) {
+        const cluster = clusters.find(c => Math.hypot(c.x - point.x, c.y - point.y) < 39);
+        if (cluster) {
+          cluster.ids.push(...visible.map(p => p.id));
+          markersRef.current.get(g.key)?.marker.remove();
+          markersRef.current.delete(g.key);
+          continue;
+        }
+      }
       let entry = markersRef.current.get(g.key);
       if (!entry) {
         const root = document.createElement("div");
@@ -221,8 +243,12 @@ export function MapView() {
         const open = (ev: Event) => {
           ev.stopPropagation();
           const st = useGame.getState();
-          const visible = g.places.filter((p) => matches(p, st.kindFilter, st.search.trim().toLowerCase()));
-          const list = visible.length ? visible : g.places;
+          if (st.panel === "rooms" && g.buildingCode) {
+            st.openRooms(g.buildingCode);
+            st.requestFlyTo(g, 17);
+            return;
+          }
+          const list = (root.dataset.ids ?? "").split(",").map(id => PLACE_BY_ID[id]).filter(Boolean);
           if (list.length === 1) {
             st.selectGroup(null);
             st.selectPlace(list[0].id, true);
@@ -245,15 +271,28 @@ export function MapView() {
         entry = { marker, root };
         markersRef.current.set(g.key, entry);
       }
-      renderPin(entry.root, g, {
-        visible: g.places.filter((p) => matches(p, kindFilter, q)),
-        selected:
-          g.places.some((p) => p.id === selectedPlaceId) || selectedGroup?.key === g.key,
-        visited: g.places.some((p) => visited[p.id]),
-        hasEvent: g.places.some((p) => eventPlaceIds.has(p.id)),
+      const ids = visible.map(p => p.id);
+      const root = entry.root;
+      root.dataset.ids = ids.join(",");
+      root.classList.remove("cluster");
+      root.classList.toggle("offset-food", g.kind === "eat" && kindFilter.study && !q && !openOnly &&
+        !!g.buildingCode && studyCodes.has(g.buildingCode));
+      renderPin(root, g, {
+        visible, selected: !rooms && selected,
+        visited: g.places.some(p => visited[p.id]),
+        hasEvent: g.places.some(p => eventPlaceIds.has(p.id)),
       });
+      if (g.kind === "eat" && !selected) clusters.push({ x: point.x, y: point.y, root, ids });
     }
-  }, [ready, kindFilter, search, selectedPlaceId, selectedGroup, visited, eventPlaceIds]);
+    for (const { root, ids } of clusters) {
+      if (ids.length === root.dataset.ids?.split(",").length) continue;
+      root.dataset.ids = ids.join(",");
+      root.classList.add("cluster");
+      root.dataset.total = String(ids.length);
+      root.setAttribute("aria-label", ids.length + " nearby food and coffee options");
+      root.title = ids.length + " nearby food and coffee options";
+    }
+  }, [ready, kindFilter, search, selectedPlaceId, selectedGroup, visited, eventPlaceIds, now, openOnly, panel, mapRevision]);
 
   // ---------- walking route ----------
   useEffect(() => {

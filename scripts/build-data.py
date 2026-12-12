@@ -38,9 +38,13 @@ def dist_m(a, b):
 buildings = {}
 for r in csv.DictReader(open(f"{R}/ubc-geodata/ubcv_buildings_simple.csv", encoding="utf-8-sig")):
     try:
-        buildings[r["BLDG_CODE"]] = {"code": r["BLDG_CODE"], "name": r["NAME"], "lat": float(r["LAT"]), "lng": float(r["LONG"])}
+        buildings[r["BLDG_CODE"]] = {"code": r["BLDG_CODE"], "name": r["NAME"], "address": r["PRIMARY_ADDRESS"], "usage": r["BLDG_USAGE"], "status": r["CONSTR_STATUS"], "lat": float(r["LAT"]), "lng": float(r["LONG"])}
     except ValueError:
         pass
+
+
+with open(f"{OUT}/buildings.json", "w") as out:
+    json.dump(list(buildings.values()), out, ensure_ascii=False, separators=(",", ":"))
 
 
 def nearest_building(lat, lng, max_m=70):

@@ -1,5 +1,7 @@
 "use client";
 
+import { campusTime, hoursAt, matchesPlace, TEACHING } from "@/lib/discovery";
+import { PlaceExtras, SavedButton, Shelf } from "../PlaceExtras";
 import clsx from "clsx";
 import { useEffect, useMemo, useState } from "react";
 import { useShallow } from "zustand/react/shallow";
@@ -129,6 +131,8 @@ function PlaceList() {
   const selectPlace = useGame((s) => s.selectPlace);
   const selectGroup = useGame((s) => s.selectGroup);
   const isDesktop = useIsDesktop();
+  const now = useNow();
+  const openOnly = useGame(s => s.openOnly);
   const [quiet, setQuiet] = useState(false);
   const [rooms, setRooms] = useState(false);
 
@@ -138,31 +142,31 @@ function PlaceList() {
   const list = useMemo(() => {
     const q = search.trim().toLowerCase();
     return PLACES.filter((p) => kindFilter[p.kind])
-      .filter(
-        (p) =>
-          !q ||
-          p.name.toLowerCase().includes(q) ||
-          (p.building ?? "").toLowerCase().includes(q) ||
-          p.tags.some((t) => t.toLowerCase().includes(q)) ||
-          (p.buildingCode ?? "").toLowerCase() === q,
-      )
+      .filter(p => (q || p.type !== "building") && matchesPlace(p, q))
+      .filter(p => !openOnly || hoursAt(p, campusTime(now))?.open)
       .filter((p) => !quiet || p.noise === "silent" || p.noise === "quiet")
       .filter((p) => !rooms || p.bookableRooms)
       .map((p) => ({ p, d: userLocation ? distanceMeters(p, userLocation) : null }))
       .sort((a, b) => {
+        if (q) {
+          const rank = (p: Place) => p.name.toLowerCase() === q || p.buildingCode?.toLowerCase() === q ? 0 :
+            p.name.toLowerCase().includes(q) ? 1 : 2;
+          const delta = rank(a.p) - rank(b.p);
+          if (delta) return delta;
+        }
         if (a.d !== null && b.d !== null) return a.d - b.d;
         // study spots first, best-documented first, then alphabetical
         const k = (x: Place) => (x.kind === "study" ? 0 : 1);
         const c = (x: Place) => (x.confidence === "sourced" ? 0 : x.confidence === "partial" ? 1 : 2);
         return k(a.p) - k(b.p) || c(a.p) - c(b.p) || a.p.name.localeCompare(b.p.name);
       });
-  }, [search, kindFilter, userLocation, quiet, rooms]);
+  }, [search, kindFilter, userLocation, quiet, rooms, openOnly, now]);
 
   return (
     <div className="pb-6">
       <PanelHeader
         title="Explore campus"
-        subtitle={`${PLACES.filter((p) => p.kind === "study").length} study spots · ${PLACES.filter((p) => p.kind !== "study").length} places to eat`}
+        subtitle={`${PLACES.filter((p) => p.kind === "study" && p.type !== "building").length} study spots · ${PLACES.filter((p) => p.kind !== "study").length} places to eat`}
       />
       <div className="space-y-3 px-4">
         {/* search (phones use the top search bar) */}
@@ -172,7 +176,7 @@ function PlaceList() {
             id="place-search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search spots, cafés, buildings…  ( / )"
+            placeholder="Search rooms, food, buildings…  ( / )"
             className="h-10 w-full rounded-xl border border-line bg-surface-2 pl-9 pr-9 text-sm outline-none placeholder:text-muted focus:border-accent/50 focus:bg-surface-solid"
           />
           {search && (
@@ -196,6 +200,7 @@ function PlaceList() {
             </button>
           ))}
           <span className="mx-1 w-px shrink-0 bg-line" />
+          <button className="q-chip shrink-0" aria-pressed={openOnly} onClick={() => useGame.getState().setOpenOnly(!openOnly)}>Open now</button>
           <button
             onClick={() => setQuiet((v) => !v)}
             className={clsx("h-8 shrink-0 rounded-full px-3.5 text-[13px] font-medium transition", quiet ? "bg-accent text-white" : "bg-surface-2 text-muted hover:text-fg")}
@@ -210,7 +215,12 @@ function PlaceList() {
           </button>
         </div>
 
-        {!search && active !== "cafe" && active !== "food" && !quiet && !rooms && (
+        {!search && active === "all" && !quiet && !rooms && !openOnly && <Shelf/>}
+        {search && list.some(({p}) => p.buildingCode && (p.bookableRooms || TEACHING.some(r => r.code === p.buildingCode))) &&
+          <button className="q-link" onClick={() => useGame.getState().openRooms(search)}>Search rooms for “{search}” →</button>}
+        {(active === "food" || active === "cafe") && list.length > 0 &&
+          <button className="q-link" onClick={() => selectPlace(list[Math.floor(Math.random()*list.length)].p.id)}>Surprise me →</button>}
+        {!search && !openOnly && active !== "cafe" && active !== "food" && !quiet && !rooms && (
           <RoomsShortcut onOpen={(code) => {
             const g = PIN_GROUP_BY_KEY[`study:${code}`];
             if (g) {
@@ -220,7 +230,7 @@ function PlaceList() {
           }} />
         )}
 
-        {!search && <QuickRoutes />}
+        {!search && active === "all" && !openOnly && <QuickRoutes />}
 
         <div className="flex items-center justify-between pt-1 text-xs text-muted">
           <span>{list.length} {list.length === 1 ? "place" : "places"}</span>
@@ -248,6 +258,7 @@ function PlaceList() {
                       {p.kind === "study" ? `${p.building ?? ""}${placeMeta(p) ? ` · ${placeMeta(p)}` : ""}` : placeMeta(p)}
                     </div>
                   </div>
+                  {hoursAt(p, campusTime(now)) && <span className="max-w-24 text-right text-xs text-muted">{hoursAt(p, campusTime(now))?.label}</span>}
                   {d !== null && <span className="shrink-0 text-xs tabular-nums text-muted">{formatDistance(d)}</span>}
                 </button>
               </li>
@@ -337,7 +348,7 @@ function GroupView({ groupKey, ids }: { groupKey: string; ids: string[] }) {
     <div className="pb-6">
       <BackBar onBack={() => selectGroup(null)} label="All places" />
       <div className="px-4 pb-3 pt-1">
-        <h2 className="font-display text-xl font-semibold leading-tight tracking-tight">{g.building ?? places[0].name}</h2>
+        <h2 className="font-display text-xl font-semibold leading-tight tracking-tight">{places.some(p => p.buildingCode !== g.buildingCode) ? "Nearby food & coffee" : g.building ?? places[0].name}</h2>
         <p className="mt-1 text-[13px] text-muted">
           {places.length} {g.kind === "study" ? "study spots" : "places to eat"}
           {d !== null && ` · ${formatDistance(d)} · ${walkMinutes(d)} min walk`}
@@ -428,14 +439,14 @@ function PlaceDetail({ place: p }: { place: Place }) {
       <BackBar onBack={() => selectPlace(null)} label={selectedGroup ? "Back" : "All places"} />
 
       <div className="flex items-start gap-3 px-4 pt-1">
-        <PlaceAvatar place={p} size={48} />
+        <SavedButton place={p} />
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-xl font-semibold leading-tight tracking-tight">{p.name}</h2>
           <p className="mt-0.5 text-[13px] text-muted">
             {[p.building, p.floor ? `Floor ${p.floor}` : null].filter(Boolean).join(" · ") || meta.label}
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
-            <Pill tone="accent">{meta.short}</Pill>
+            <Pill tone="accent">{p.type === "building" ? "Building" : meta.short}</Pill>
             {visited[p.id] && <Pill tone="success"><CheckCircle2 className="size-3" /> Visited</Pill>}
             {p.hiddenGem && <Pill tone="gold"><Star className="size-3" /> Hidden gem</Pill>}
             {p.open24h && <Pill tone="xp">24 h</Pill>}
@@ -480,6 +491,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
       </div>
 
       <div className="mt-5 space-y-5 px-4">
+        <PlaceExtras place={p} now={now}/>
         {p.summary && <p className="text-[14px] leading-relaxed">{p.summary}</p>}
 
         {(p.pros.length > 0 || p.cons.length > 0) && (
@@ -546,21 +558,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
 
         {rooms && p.buildingCode && <RoomsSection buildingCode={p.buildingCode} />}
 
-        {p.kind === "study" && (
-          <a
-            href="https://ubseats.ca"
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 rounded-2xl border border-line bg-surface-solid p-3.5 text-[13px] transition hover:bg-surface-2"
-          >
-            <DoorOpen className="size-4 shrink-0 text-accent" />
-            <span className="flex-1">
-              <span className="font-medium">Empty classrooms nearby?</span>
-              <span className="block text-xs text-muted">Check UBSeats for free classrooms by building and time.</span>
-            </span>
-            <ExternalLink className="size-4 text-muted" />
-          </a>
-        )}
+        {p.bookingUrl && !rooms && <a className="q-link" href={p.bookingUrl} target="_blank" rel="noreferrer">Official booking <ExternalLink size={14}/></a>}
 
         {events.length > 0 && (
           <div>
@@ -641,6 +639,7 @@ function RoomsSection({ buildingCode }: { buildingCode: string }) {
 
   useEffect(() => {
     const ctrl = new AbortController();
+    const poll = setInterval(() => setNonce(n => n + 1), 120000);
     fetch(`/api/rooms?building=${encodeURIComponent(buildingCode)}`, { signal: ctrl.signal })
       .then(async (r) => {
         const j = await r.json();
@@ -650,7 +649,7 @@ function RoomsSection({ buildingCode }: { buildingCode: string }) {
       .catch((e: Error) => {
         if (e.name !== "AbortError") setState({ status: "error", message: e.message });
       });
-    return () => ctrl.abort();
+    return () => { clearInterval(poll); ctrl.abort(); };
   }, [buildingCode, nonce]);
 
   const refresh = () => {
@@ -666,7 +665,7 @@ function RoomsSection({ buildingCode }: { buildingCode: string }) {
         </button>
       }
     >
-      Group study rooms · today
+      <button className="q-link" onClick={() => useGame.getState().openRooms(buildingCode)}>Rooms · choose date →</button>
     </SectionTitle>
   );
 

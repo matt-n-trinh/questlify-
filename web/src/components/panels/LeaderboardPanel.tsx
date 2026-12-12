@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import clsx from "clsx";
 import { useShallow } from "zustand/react/shallow";
 import { PanelHeader, SegmentedControl } from "@/components/ui";
-import { MOCK_USERS, type LeaderboardEntry } from "@/data/mockUsers";
+import { auth, database, useCloud } from "@/lib/cloud";
+import type { LeaderboardEntry } from "@/data/mockUsers";
 import { formatMinutes, levelInfo } from "@/lib/game";
 import { selectStats, useGame } from "@/store/game";
 
@@ -79,6 +80,29 @@ function RankRow({ entry, rank, category }: { entry: LeaderboardEntry; rank: num
 }
 
 export function LeaderboardPanel() {
+  const ready = useCloud(s => s.ready);
+  const [others, setOthers] = useState<LeaderboardEntry[]>([]);
+  const [listed,setListed] = useState(false);
+  const [error,setError] = useState(false);
+  useEffect(() => {
+    if (!ready) return;
+    let cancelled = false;
+    async function load() {
+      const {data,error} = await database().rpc("quest_ranks");
+      if (cancelled) return;
+      if (error) { setError(true); return; }
+      const rows = data as LeaderboardEntry[];
+      setListed(rows.some(r => r.isYou));
+      setOthers(rows.filter(r => !r.isYou));
+    }
+    void load();
+    return () => { cancelled = true; };
+  }, [ready]);
+  async function changeListing() {
+    const {error} = await database().from("quest_saves").update({listed:!listed}).eq("owner",useCloud.getState().session!.user.id);
+    setError(!!error);
+    if (!error) setListed(!listed);
+  }
   const [category, setCategory] = useState<Category>("xp");
 
   // Primitive fields only, so useShallow can bail out of re-renders correctly.
@@ -100,7 +124,7 @@ export function LeaderboardPanel() {
 
   const entries = useMemo<LeaderboardEntry[]>(
     () => [
-      ...MOCK_USERS,
+      ...(ready ? others : []),
       {
         id: "you",
         name: me.name,
@@ -115,7 +139,7 @@ export function LeaderboardPanel() {
         isYou: true,
       },
     ],
-    [me],
+    [me, others, ready],
   );
 
   const ranked = useMemo(() => {
@@ -129,11 +153,12 @@ export function LeaderboardPanel() {
 
   return (
     <div className="pb-6">
-      <PanelHeader title="Leaderboard" subtitle="You vs. sample classmates" />
+      <PanelHeader title="Leaderboard" subtitle={ready ? "Your standing among participating students" : "Personal stats · guest view"} />
 
       <div className="space-y-3 px-4">
         <SegmentedControl<Category> className="w-full" value={category} options={CATEGORIES} onChange={setCategory} />
 
+        {ready && <button className="q-link" onClick={changeListing}>{listed ? "Leave leaderboard" : "Join leaderboard"}</button>}
         <ol className="space-y-2">
           {top.map((e, i) => (
             <RankRow key={e.id} entry={e} rank={i + 1} category={category} />
@@ -149,7 +174,7 @@ export function LeaderboardPanel() {
           </>
         )}
 
-        <p className="pt-2 text-center text-[11px] text-muted">Sample classmates. A live leaderboard comes with accounts.</p>
+        <p className="pt-2 text-center text-[11px] text-muted">{error ? "Ranking service unavailable" : ready ? "Participation shares your display name and totals with signed-in students." : auth ? "Sign in to join the leaderboard." : "Online rankings are offline."}</p>
       </div>
     </div>
   );
