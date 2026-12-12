@@ -145,6 +145,7 @@ export function ProfilePanel() {
         avatarColor: s.avatarColor,
         xp: s.xp,
         xpLog: s.xpLog,
+        reports: s.reports,
         visited: s.visited,
         sessions: s.sessions,
         frozenDays: s.frozenDays,
@@ -166,7 +167,7 @@ export function ProfilePanel() {
     .map((id) => PLACE_BY_ID[id])
     .filter((pl): pl is (typeof PLACES)[number] => !!pl);
   const countKind = (k: PlaceKind) => visitedPlaces.filter((pl) => pl.kind === k).length;
-  const totalKind = (k: PlaceKind) => PLACES.filter((pl) => pl.kind === k).length;
+  const totalKind = (k: PlaceKind) => PLACES.filter((pl) => pl.kind === k && pl.type !== "building").length;
 
   const yesterdayKey = dayKey(shiftDays(now, -1));
   const freezeUsedForYesterday = p.frozenDays.includes(yesterdayKey);
@@ -179,6 +180,9 @@ export function ProfilePanel() {
 
   const libraryCount = visitedPlaces.filter((pl) => pl.kind === "study" && pl.type === "library").length;
   const badges: BadgeDef[] = [
+    { id:"scout", title:"Campus scout", desc:"Share a campus report",icon:MapPin,earned:p.reports >= 1 },
+    { id:"guide", title:"Local guide", desc:"Share 25 campus reports",icon:Map,earned:p.reports >= 25 },
+    { id:"hero", title:"Community hero", desc:"Share 100 campus reports",icon:Flame,earned:p.reports >= 100 },
     { id: "first", title: "First check-in", desc: "Visit your first spot", icon: MapPin, earned: p.placesVisited >= 1 },
     {
       id: "owl",
@@ -251,7 +255,7 @@ export function ProfilePanel() {
         <div className="grid grid-cols-2 gap-3">
           <Stat label="Study time" value={formatMinutes(p.studyMinutes)} />
           <Stat label="Time at spots" value={formatMinutes(p.minutesAtPlaces)} />
-          <Stat label="Places visited" value={`${p.placesVisited} / ${PLACES.length}`} />
+          <Stat label="Places visited" value={`${p.placesVisited} / ${PLACES.filter(pl => pl.type !== "building").length}`} />
           <Stat label="Quests done" value={p.questsCompleted} />
         </div>
 

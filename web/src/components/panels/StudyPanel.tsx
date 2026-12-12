@@ -25,7 +25,7 @@ import { fmtClock, timerDisplayMs, useNow, useTimer, useTimerTicker } from "@/st
 
 type Mode = "pomodoro" | "focus" | "manual";
 
-const STUDY_PLACES = PLACES.filter((p) => p.kind === "study").sort((a, b) => a.name.localeCompare(b.name));
+const STUDY_PLACES = PLACES.filter((p) => p.kind === "study" && p.type !== "building").sort((a, b) => a.name.localeCompare(b.name));
 
 function relTime(iso: string, now: number) {
   const diff = Math.max(0, now - new Date(iso).getTime());

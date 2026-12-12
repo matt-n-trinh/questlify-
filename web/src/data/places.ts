@@ -13,8 +13,20 @@ const cuisines: [RegExp, string][] = [
   [/ice cream|rain or shine/i, "ice cream"], [/brew|pub|lounge|crafthouse/i, "pub"],
   [/starbucks|coffee|tim hortons|bean|caffè|blenz/i, "coffee"], [/bakery|baking/i, "bakery"],
 ];
+// UBC Food Services lists discounted outlets separately from campus partners.
+const discount = new Set(["DaBao","Hero | Harvest","Hero Coffee + Market","Mercante","Pacific Poke",
+  "Perugia Italian Caffè","Presto","Pho Real","Stir It Up","Subway Life","Triple O's"]);
+const partners = new Set(["Blue Chip Cafe","Browns Crafthouse","The Delly","The Downlow Chicken Shack",
+  "Grand Noodle Emporium","Great Dane Coffee","Honour Roll","Kyros Kitchen","Teadot","Starbucks Bookstore",
+  "Starbucks Kaiser","Starbucks Life","Tim Hortons Orca","Tim Hortons Lam","Tim Hortons Forestry"]);
+function diningTags(p: Place) {
+  if (discount.has(p.name) || (p.name === "Booster Juice" && p.buildingCode === "LIFE")) return ["Flex Dollars", "5% off with Flex"];
+  if (partners.has(p.name)) return ["Flex Dollars"];
+  if (["Feast", "Gather", "Open Kitchen"].includes(p.name)) return ["Residence dining", "Plant-based options"];
+  return [];
+}
 const venues = (raw as Place[]).map(p => p.kind === "study" ? p : {
-  ...p, tags: [...p.tags, ...cuisines.filter(([pattern]) => pattern.test(p.name)).map(([,tag]) => tag)],
+  ...p, tags: [...p.tags, ...diningTags(p), ...cuisines.filter(([pattern]) => pattern.test(p.name)).map(([,tag]) => tag)],
 });
 const directory: Place[] = buildings.map(b => ({
   id: "building-" + b.code, name: b.name, buildingCode: b.code, building: b.address,

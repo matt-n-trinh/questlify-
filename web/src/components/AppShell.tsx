@@ -119,7 +119,7 @@ export function AppShell() {
             <SidebarHeader />
             <DesktopTabs />
             <div ref={sidebarScroll} key={panel} className="panel-in scroll-thin min-h-0 flex-1 overflow-y-auto">
-              <Panel key={panel === "rooms" ? "rooms" : panel} />
+              <Panel />
             </div>
           </aside>
           )}

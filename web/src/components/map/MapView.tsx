@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import mapboxgl from "mapbox-gl";
 import { useTheme } from "next-themes";
-import { matchesPlace, campusTime, hoursAt, TEACHING } from "@/lib/discovery";
-import { PLACE_BY_ID, ROOMS_BY_BUILDING } from "@/data/places";
+import { matchesPlace, campusTime, hoursAt } from "@/lib/discovery";
+import { PLACE_BY_ID } from "@/data/places";
 import { KIND_META, logoUrl } from "@/data/places";
 import { getEvents, eventStatus } from "@/data/events";
 import { CAMPUS, CAMPUS_BOUNDS, UBC_CENTER, outsideCampusMask } from "@/lib/geo";
@@ -27,7 +27,6 @@ const ICONS: Record<"book" | "coffee" | "utensils", string> = {
 const STUDY_LABEL_ZOOM = 16.4;
 const EAT_LABEL_ZOOM = 16.5;
 const studyCodes = new Set(PIN_GROUPS.filter(g => g.kind === "study" && g.places.some(p => p.type !== "building")).map(g => g.buildingCode));
-const roomBuildings = new Set([...TEACHING.map(r => r.code), ...Object.keys(ROOMS_BY_BUILDING), "NEST", "DLAM"]);
 
 export function MapView() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -49,6 +48,7 @@ export function MapView() {
   const selectedPlaceId = useGame((s) => s.selectedPlaceId);
   const selectedGroup = useGame((s) => s.selectedGroup);
   const kindFilter = useGame((s) => s.kindFilter);
+  const roomPins = useGame(s => s.roomPins);
   const openOnly = useGame(s => s.openOnly);
   const [mapRevision, setMapRevision] = useState(0);
   const search = useGame((s) => s.search);
@@ -210,7 +210,7 @@ export function MapView() {
     for (const g of PIN_GROUPS) {
       const selected = g.places.some(p => p.id === selectedPlaceId) || selectedGroup?.key === g.key;
       const visible = g.places.filter(p => {
-        if (rooms) return p.type === "building" && roomBuildings.has(p.buildingCode ?? "");
+        if (rooms) return p.type === "building" && Object.hasOwn(roomPins, p.buildingCode ?? "");
         if (p.id === selectedPlaceId) return true;
         if (p.type === "building" && !q && (map.getZoom() < 17 || g.places.length > 1)) return false;
         return kindFilter[p.kind] && matchesPlace(p, q) && (!openOnly || hoursAt(p, clock)?.open);
@@ -282,6 +282,11 @@ export function MapView() {
         visited: g.places.some(p => visited[p.id]),
         hasEvent: g.places.some(p => eventPlaceIds.has(p.id)),
       });
+      const free = rooms ? roomPins[g.buildingCode ?? ""] : 0;
+      if (free > 0) {
+        root.dataset.free = String(free);
+        root.setAttribute("aria-label", root.title + " · " + free + " available");
+      } else delete root.dataset.free;
       if (g.kind === "eat" && !selected) clusters.push({ x: point.x, y: point.y, root, ids });
     }
     for (const { root, ids } of clusters) {
@@ -292,7 +297,7 @@ export function MapView() {
       root.setAttribute("aria-label", ids.length + " nearby food and coffee options");
       root.title = ids.length + " nearby food and coffee options";
     }
-  }, [ready, kindFilter, search, selectedPlaceId, selectedGroup, visited, eventPlaceIds, now, openOnly, panel, mapRevision]);
+  }, [ready, kindFilter, search, selectedPlaceId, selectedGroup, visited, eventPlaceIds, now, openOnly, panel, mapRevision, roomPins]);
 
   // ---------- walking route ----------
   useEffect(() => {

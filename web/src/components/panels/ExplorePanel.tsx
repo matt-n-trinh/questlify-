@@ -215,6 +215,10 @@ function PlaceList() {
           </button>
         </div>
 
+        {(active === "food" || active === "cafe") && <div className="flex flex-wrap gap-2">
+          {["Flex Dollars","5% off","Plant-based","Pizza","Bubble tea"].map(tag =>
+            <button className="q-chip" key={tag} aria-pressed={search === tag} onClick={() => setSearch(search === tag ? "" : tag)}>{tag}</button>)}
+        </div>}
         {!search && active === "all" && !quiet && !rooms && !openOnly && <Shelf/>}
         {search && list.some(({p}) => p.buildingCode && (p.bookableRooms || TEACHING.some(r => r.code === p.buildingCode))) &&
           <button className="q-link" onClick={() => useGame.getState().openRooms(search)}>Search rooms for “{search}” →</button>}
@@ -224,7 +228,7 @@ function PlaceList() {
           <RoomsShortcut onOpen={(code) => {
             const g = PIN_GROUP_BY_KEY[`study:${code}`];
             if (g) {
-              selectGroup({ key: g.key, ids: g.places.map((p) => p.id) });
+              selectGroup({ key: g.key, ids: g.places.filter(p => p.type !== "building").map((p) => p.id) });
               useGame.getState().requestFlyTo(g, 17.2);
             }
           }} />
@@ -457,7 +461,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
 
       {/* actions */}
       <div className="mt-4 flex gap-2 px-4">
-        {here ? (
+        {p.type !== "building" && (here ? (
           <Button variant="outline" className="flex-1" onClick={checkOut}>
             <LogOut className="size-4" /> Check out{minutesHere > 0 && ` · ${formatMinutes(minutesHere)}`}
           </Button>
@@ -472,14 +476,14 @@ function PlaceDetail({ place: p }: { place: Place }) {
           >
             <LogIn className="size-4" /> Check in · +{XP.checkIn + (visited[p.id] ? 0 : XP.newPlace)} XP
           </Button>
-        )}
+        ))}
         <Button variant="outline" onClick={() => openDirections(p.id)}>
           <Navigation className="size-4" /> Directions
         </Button>
       </div>
       <div className="px-4">
-        {!allowed.ok && <p className="mt-2 text-xs text-muted">{allowed.reason}</p>}
-        {allowed.ok && demoMode && !here && (d === null || (allowed.distance ?? 0) > 200) && (
+        {p.type !== "building" && !allowed.ok && <p className="mt-2 text-xs text-muted">{allowed.reason}</p>}
+        {p.type !== "building" && allowed.ok && demoMode && !here && (d === null || (allowed.distance ?? 0) > 200) && (
           <p className="mt-2 text-xs text-muted">Demo mode is on, so you can check in from anywhere (change in Me → Settings).</p>
         )}
         {error && <p className="mt-2 text-xs text-danger">{error}</p>}
@@ -492,6 +496,8 @@ function PlaceDetail({ place: p }: { place: Place }) {
 
       <div className="mt-5 space-y-5 px-4">
         <PlaceExtras place={p} now={now}/>
+        {p.type === "building" && PLACES.filter(v => v.type !== "building" && v.buildingCode === p.buildingCode).map(v =>
+          <button key={v.id} className="q-link block! text-left" onClick={() => selectPlace(v.id)}>{v.name} →</button>)}
         {p.summary && <p className="text-[14px] leading-relaxed">{p.summary}</p>}
 
         {(p.pros.length > 0 || p.cons.length > 0) && (
@@ -604,7 +610,7 @@ function PlaceDetail({ place: p }: { place: Place }) {
                 : "Some details (outlets, hours, floors) are still being verified."}
             </p>
           )}
-          {p.website && (
+          {p.kind === "study" && p.website && (
             <a href={p.website} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-medium text-accent hover:underline">
               Website <ExternalLink className="size-3" />
             </a>

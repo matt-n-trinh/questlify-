@@ -58,6 +58,7 @@ export interface GameState {
   favorites: string[];
   recent: string[];
   toggleFavorite: (id: string) => void;
+  roomPins: Record<string, number>;
   roomQuery: string;
   openRooms: (query: string) => void;
   openOnly: boolean;
@@ -65,6 +66,7 @@ export interface GameState {
   // ---- persisted progress ----
   displayName: string;
   avatarColor: string;
+  reports: number;
   xp: number;
   xpLog: XpEvent[];
   /** placeId -> ISO time of the first check-in there */
@@ -140,6 +142,7 @@ export const initialProgress = {
   recent: [] as string[],
   displayName: "You",
   avatarColor: "#2563eb",
+  reports: 0,
   xp: 0,
   xpLog: [] as XpEvent[],
   visited: {} as Record<string, string>,
@@ -168,6 +171,7 @@ export const useGame = create<GameState>()(
       search: "",
       openOnly: false,
       setOpenOnly: (openOnly) => set({ openOnly }),
+      roomPins: {},
       roomQuery: "",
       openRooms: (roomQuery) => set({ roomQuery, panel: "rooms", sheet: "full" }),
       toggleFavorite: (id) => set(s => ({
@@ -265,7 +269,7 @@ export const useGame = create<GameState>()(
       canCheckIn: (placeId) => {
         const s = get();
         const pl = PLACE_BY_ID[placeId];
-        if (!pl) return { ok: false, reason: "Unknown place" };
+        if (!pl || pl.type === "building") return { ok: false, reason: "Select a specific study or food venue." };
         if (s.userLocation) {
           const d = distanceMeters(pl, s.userLocation);
           // be forgiving with GPS accuracy (indoors it is often ±50 m)
@@ -399,6 +403,7 @@ export const useGame = create<GameState>()(
         recent: s.recent,
         displayName: s.displayName,
         avatarColor: s.avatarColor,
+        reports: s.reports,
         xp: s.xp,
         xpLog: s.xpLog,
         visited: s.visited,
