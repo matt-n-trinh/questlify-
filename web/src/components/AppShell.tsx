@@ -84,6 +84,8 @@ function useShortcuts() {
         else if (window.innerWidth >= 768) st.setPanel(null);
       } else if (e.key === "/") {
         e.preventDefault();
+        st.selectPlace(null);
+        st.selectGroup(null);
         st.setPanel("explore");
         requestAnimationFrame(() => document.getElementById("place-search")?.focus());
       } else if (e.key.toLowerCase() === "t") setTheme(resolvedTheme === "dark" ? "light" : "dark");
@@ -117,7 +119,7 @@ export function AppShell() {
             <SidebarHeader />
             <DesktopTabs />
             <div ref={sidebarScroll} key={panel} className="panel-in scroll-thin min-h-0 flex-1 overflow-y-auto">
-              <Panel />
+              <Panel key={panel === "rooms" ? "rooms" : panel} />
             </div>
           </aside>
           )}

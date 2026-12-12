@@ -149,6 +149,7 @@ export function Account() {
       session ? <>
         <p className="q-note">{message || "Syncing…"}</p>
         <button className="q-link" onClick={async () => {
+          if (!auth) return;
           const result = await auth.signOut({scope:"local"});
           setNotice(result.error?.message ?? "");
         }}>Sign out</button>

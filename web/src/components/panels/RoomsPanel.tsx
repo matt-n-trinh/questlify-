@@ -64,8 +64,10 @@ function Directions({code}: { code: string }) {
 
 export function RoomsPanel() {
   const query = useGame(s => s.roomQuery);
-  const [mode, setMode] = useState(() => query && TEACHING.some(r => matchesText(buildingText(r.code) + " " + r.room, query))
-    && !codes.some(c => matchesText(buildingText(c),query)) ? "class" : "library");
+  const [selection, choose] = useState<{query:string; mode:string} | null>(null);
+  const mode = selection?.query === query ? selection.mode :
+    query && TEACHING.some(r => matchesText(buildingText(r.code) + " " + r.room, query))
+    && !codes.some(c => matchesText(buildingText(c),query)) ? "class" : "library";
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [duration, setDuration] = useState(0);
@@ -102,12 +104,15 @@ export function RoomsPanel() {
   return <div className="pb-8">
     <PanelHeader title="Find a room" subtitle="UBC Vancouver · Pacific time"/>
     <div className="space-y-3 px-4">
-      <SegmentedControl value={mode} onChange={setMode} className="w-full"
+      <SegmentedControl value={mode} onChange={value => choose({query, mode:value})} className="w-full"
         options={[{label:"Bookable",value:"library"},{label:"Classrooms",value:"class"}]}/>
       <div className="relative">
         <Search size={16} className="absolute left-3 top-3 text-muted"/>
         <input className="q-field pl-9!" aria-label="Building or room" type="search" placeholder="Building or room number"
-          value={query} onChange={e => useGame.setState({roomQuery:e.target.value})}/>
+          value={query} onChange={e => {
+            choose({query:e.target.value,mode});
+            useGame.setState({roomQuery:e.target.value});
+          }}/>
       </div>
       {library && <div className="grid grid-cols-[1.25fr_1fr] gap-2">
         <label className="q-label">Date<input className="q-field" type="date" min={now.date} max={shiftDay(now.date,14)}
@@ -117,7 +122,7 @@ export function RoomsPanel() {
       </div>}
       <div className="grid grid-cols-2 gap-2">
         <label className="q-label">Group size<select className="q-field" value={size} onChange={e => setSize(+e.target.value)}>
-          {[1,2,4,6,8,10,12,20,40,80].map(n => <option key={n} value={n}>{n === 1 ? "Any size" : n + "+ seats"}</option>)}
+          {[1,2,4,6,8,10,12,20,40,80].map(n => <option key={n} value={n}>{n === 1  ? "Any size" : n + "+ seats"}</option>)}
         </select></label>
         {library ? <label className="q-label">Length<select className="q-field" value={duration} onChange={e => setDuration(+e.target.value)}>
           {[0,15,30,60,90,120,180].map(n => <option key={n} value={n}>{n ? n + " min" : "Any length"}</option>)}
