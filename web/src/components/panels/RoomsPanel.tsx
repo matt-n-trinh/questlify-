@@ -9,7 +9,6 @@ import {
   campusTime,
   clock,
   matchesText,
-  minutes,
   TEACHING,
 } from "@/lib/discovery";
 import { shiftDay, slots } from "@/lib/availability";
@@ -19,6 +18,9 @@ import { PanelHeader, SegmentedControl } from "../ui";
 import { Pulse } from "../Pulse";
 
 type Grid = { rooms: RoomAvailability[]; updatedAt: string; date: string };
+const calendarLabel = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Vancouver", weekday: "short", month: "short", day: "numeric",
+});
 const codes = Object.keys(ROOMS_BY_BUILDING);
 const official = [
   ["Sauder", "https://booking.sauder.ubc.ca/"],
@@ -101,7 +103,7 @@ export function RoomsPanel() {
   const [feature, setFeature] = useState("");
   const now = useClock();
   const day = date && date >= now.date ? date : now.date;
-  const start = time ? minutes(time) : day === now.date ? now.minute : 0;
+  const start = time ? Number(time) : day === now.date ? now.minute : 540;
   const past = day === now.date && start < now.minute;
   const library = mode === "library";
   const { grids, retry } = useGrids(day, library);
@@ -199,18 +201,22 @@ export function RoomsPanel() {
           <div className="grid grid-cols-[1.25fr_1fr] gap-2">
             <label className="q-label">
               Date
-              <input
-                className="q-field"
-                type="date"
-                min={now.date}
-                max={shiftDay(now.date, 14)}
-                value={day}
-                onChange={(e) => setDate(e.target.value)}
-              />
+              <select className="q-field" value={day} onChange={e => setDate(e.target.value)}>
+                {Array.from({length: 15}, (_, i) => {
+                  const value = shiftDay(now.date, i);
+                  const label = i === 0 ? "Today" : i === 1 ? "Tomorrow" : calendarLabel.format(new Date(value + "T12:00Z"));
+                  return <option key={value} value={value}>{label}</option>;
+                })}
+              </select>
             </label>
             <label className="q-label">
               Start
-              <input className="q-field" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+              <select className="q-field" value={time} onChange={e => setTime(e.target.value)}>
+                <option value="">{day === now.date ? "Now" : "9:00 am"}</option>
+                {Array.from({length:96}, (_, i) => i * 15)
+                  .filter(t => (day !== now.date || t >= now.minute || time === String(t)) && (day === now.date || t !== 540 || time === "540"))
+                  .map(t => <option value={t} key={t}>{clock(t)}</option>)}
+              </select>
             </label>
           </div>
         )}
@@ -252,7 +258,7 @@ export function RoomsPanel() {
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <button className="q-chip" aria-pressed={available} onClick={() => setAvailable(!available)}>
-                {time ? "Free at " + time : day === now.date ? "Free now" : "Free at midnight"}
+                {!time && day === now.date ? "Free now" : "Free at " + clock(start)}
               </button>
               <button
                 className="q-link"
@@ -289,7 +295,7 @@ export function RoomsPanel() {
                   {codes.some((c) => grids[c] !== null && grids[c]?.date !== day)
                     ? "Checking UBC Library…"
                     : rows.length
-                    ? rows.length + " rooms · Select a room for times"
+                    ? rows.length + (rows.length === 1 ? " room" : " rooms") + " · Select for times"
                     : "No matching library rooms. Try fewer seats or a different time."}
                 </p>
                 {rows.map(({ code, room, status, free, ranges, updated }) => (
@@ -338,12 +344,7 @@ export function RoomsPanel() {
                                 key={r.a}
                                 className="q-chip"
                                 onClick={() => {
-                                  const t = Math.max(start, r.a);
-                                  setTime(
-                                    String(Math.floor(t / 60)).padStart(2, "0") +
-                                      ":" +
-                                      String(t % 60).padStart(2, "0")
-                                  );
+                                  if (r.a > start) setTime(String(r.a));
                                 }}
                               >
                                 {r.label}
