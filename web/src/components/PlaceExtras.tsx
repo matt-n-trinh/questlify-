@@ -74,7 +74,7 @@ export function PlaceExtras({ place, now }: { place: Place; now: Date }) {
       ...TEACHING.filter((r) => r.code === code).map((r) => r.floor),
     ]),
   ].sort();
-  const scope = food || !code ? place.id : code + (floor ? ":floor:" + floor : "");
+  const scope = food || !code ? place.id : floor==="space"? code+":space:"+place.id:code + (floor ? ":floor:" + floor : "");
   const nearby = PLACES.filter(
     (p) =>
       p.kind === place.kind &&
@@ -150,7 +150,7 @@ export function PlaceExtras({ place, now }: { place: Place; now: Date }) {
         )}
       </div>
       <div className="q-card space-y-2">
-        {!food && code && floors.length > 0 && (
+        {!food && code && (floors.length > 0 || place.type!=="building") && (
           <select
             className="q-field"
             aria-label="Report location"
@@ -158,6 +158,7 @@ export function PlaceExtras({ place, now }: { place: Place; now: Date }) {
             onChange={(e) => setFloor(e.target.value)}
           >
             <option value="">Whole building</option>
+            {place.type!=="building" && <option value="space">{place.name}</option>}
             {floors.map((f) => (
               <option key={f} value={f}>
                 Floor {f}

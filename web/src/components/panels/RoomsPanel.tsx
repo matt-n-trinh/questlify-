@@ -15,6 +15,7 @@ import { shiftDay, slots } from "@/lib/availability";
 import { useGame } from "@/store/game";
 import type { RoomAvailability } from "@/app/api/rooms/route";
 import { PanelHeader, SegmentedControl } from "../ui";
+import { libraryScope } from "@/lib/reportTargets";
 import { Pulse } from "../Pulse";
 
 type Grid = { rooms: RoomAvailability[]; updatedAt: string; date: string };
@@ -359,6 +360,7 @@ export function RoomsPanel() {
                           Book at UBC <ExternalLink size={13} />
                         </a>
                       </div>
+                      <Pulse scope={libraryScope(code, room.name)} />
                     </div>
                   </details>
                 ))}

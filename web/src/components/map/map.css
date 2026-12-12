@@ -8,12 +8,17 @@
   cursor: pointer;
   outline: none;
 }
+.uq-pin:focus-visible .uq-pin-dot { outline: 3px solid var(--accent); outline-offset: 3px; }
+@keyframes uq-arrive {
+  from { opacity: 0; } to { opacity: 1; }
+}
 .uq-pin-inner {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  transition: transform 180ms ease-out, opacity 170ms ease-out, translate 180ms ease-out;
+  animation: uq-arrive 180ms ease-out;
   transform-origin: 50% 50%;
 }
 .uq-pin:hover .uq-pin-inner,
@@ -107,7 +112,8 @@
   top: calc(100% + 3px);
   left: 50%;
   transform: translateX(-50%);
-  max-width: 140px;
+  width: max-content;
+  max-width: 156px;
   padding: 1px 7px;
   border-radius: 8px;
   font: 600 11px/1.35 var(--font-inter), ui-sans-serif, sans-serif;
@@ -117,17 +123,34 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  display: none;
+  opacity: 0;
+  translate: 0 -3px;
+  transition: opacity 170ms ease-out, translate 190ms ease-out;
   pointer-events: none;
 }
-/* labels appear when zoomed in (class set on the map container) */
-.uq-show-labels .uq-pin.study .uq-pin-label,
-.uq-show-eat-labels .uq-pin.eat .uq-pin-label,
-.uq-pin.selected .uq-pin-label {
-  display: block;
+.uq-pin.study .uq-pin-label {
+  top: auto;
+  bottom: calc(100% + 5px);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+  padding: 3px 7px;
+  translate: 0 3px;
 }
+.uq-show-labels .uq-pin.study .uq-pin-label,
+.uq-show-eat-labels .uq-pin.eat .uq-pin-label {
+  opacity: 1;
+  translate: 0 0;
+}
+.uq-pin.directory { visibility: hidden; transition: visibility 0s 180ms; }
+.uq-pin.directory .uq-pin-inner { opacity: 0; }
+.uq-show-labels .uq-pin.directory { visibility: visible; transition-delay: 0s; }
+.uq-show-labels .uq-pin.directory .uq-pin-inner { opacity: 1; }
+.uq-pin.study:hover, .uq-pin.study:focus-visible { z-index: 4; }
 .uq-pin.offset-food .uq-pin-inner { translate: 29px 17px; }
-.uq-pin.cluster .uq-pin-count, .uq-pin.cluster .uq-pin-label { display: none; }
+.uq-pin.cluster .uq-pin-count { display: none; }
+.uq-pin.cluster.eat .uq-pin-label { opacity: 0; }
+.uq-pin.study[data-free] .uq-pin-label { bottom: calc(100% + 21px); }
 .uq-pin.cluster::after {
   content: attr(data-total);
   position: absolute;

@@ -1,6 +1,8 @@
 "use client";
 
 import { campusTime, hoursAt, matchesPlace, TEACHING } from "@/lib/discovery";
+import { Pulse } from "../Pulse";
+import { byBuilding } from "@/lib/reportTargets";
 import { PlaceExtras, SavedButton, Shelf } from "../PlaceExtras";
 import clsx from "clsx";
 import { useEffect, useMemo, useState } from "react";
@@ -343,7 +345,9 @@ function GroupView({ groupKey, ids }: { groupKey: string; ids: string[] }) {
   const visited = useGame((s) => s.visited);
   const userLocation = useGame((s) => s.userLocation);
   const g = PIN_GROUP_BY_KEY[groupKey];
-  const places = ids.map((id) => PLACE_BY_ID[id]).filter(Boolean);
+  const all = ids.map((id) => PLACE_BY_ID[id]).filter(Boolean);
+  const places = all.length>1 ? all.filter(p=>p.type!=="building"):all;
+  const building=g?.kind==="study" && g.buildingCode ? byBuilding.get(g.buildingCode):undefined;
   if (!g || !places.length) return null;
   const d = userLocation ? distanceMeters(g, userLocation) : null;
   const rooms = g.kind === "study" && g.buildingCode ? ROOMS_BY_BUILDING[g.buildingCode] : undefined;
@@ -352,12 +356,16 @@ function GroupView({ groupKey, ids }: { groupKey: string; ids: string[] }) {
     <div className="pb-6">
       <BackBar onBack={() => selectGroup(null)} label="All places" />
       <div className="px-4 pb-3 pt-1">
-        <h2 className="font-display text-xl font-semibold leading-tight tracking-tight">{places.some(p => p.buildingCode !== g.buildingCode) ? "Nearby food & coffee" : g.building ?? places[0].name}</h2>
+        <h2 className="font-display text-xl font-semibold leading-tight tracking-tight">{places.some(p => p.buildingCode !== g.buildingCode) ? "Nearby food & coffee" : building?.title ?? g.building ?? places[0].name}</h2>
         <p className="mt-1 text-[13px] text-muted">
           {places.length} {g.kind === "study" ? "study spots" : "places to eat"}
           {d !== null && ` · ${formatDistance(d)} · ${walkMinutes(d)} min walk`}
         </p>
       </div>
+      {building && <div className="q-card mx-4 mb-3">
+        <div className="mb-1 text-xs font-bold text-accent">Whole building</div>
+        <Pulse key={building.scope} scope={building.scope} />
+      </div>}
       <ul className="-mx-0 px-2">
         {places.map((p) => (
           <li key={p.id}>

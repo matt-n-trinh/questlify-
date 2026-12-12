@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 import { Compass, Swords, Timer, DoorOpen, UserRound, LocateFixed, Loader2, Moon, Sun, Flame, LogOut, X, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useShallow } from "zustand/react/shallow";
+import { CrowdReport } from "./CrowdReport";
 import { MapView } from "./map/MapView";
 import { Toasts } from "./Toasts";
 import { Onboarding } from "./Onboarding";
@@ -71,6 +72,7 @@ function useShortcuts() {
   const { resolvedTheme, setTheme } = useTheme();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (document.querySelector("dialog[open]")) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const el = e.target as HTMLElement | null;
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
@@ -327,7 +329,8 @@ function MapButtons({ status, onLocate, vertical }: { status: string; onLocate: 
   const dark = resolvedTheme === "dark";
   const btn = "glass pointer-events-auto grid size-10 place-items-center rounded-full text-fg transition hover:text-accent active:scale-95";
   return (
-    <div className={clsx("flex gap-2", vertical && "flex-col")}>
+    <div className={clsx("flex items-center gap-2", vertical && "flex-col items-end!")}>
+      <CrowdReport status={status} onLocate={onLocate} />
       <button
         className={clsx(btn, status === "on" && "text-accent")}
         aria-label="Show my location"
