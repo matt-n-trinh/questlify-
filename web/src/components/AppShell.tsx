@@ -133,7 +133,7 @@ export function AppShell() {
       ) : (
         <>
           <MobileTopBar />
-          <div className="pointer-events-none absolute right-3 top-[68px] z-20 flex flex-col items-end gap-2">
+          <div className="pointer-events-none absolute right-3 top-[calc(max(12px,env(safe-area-inset-top))+56px)] z-20 flex flex-col items-end gap-2">
             <MapButtons status={status} onLocate={start} vertical />
           </div>
           <BottomSheet>

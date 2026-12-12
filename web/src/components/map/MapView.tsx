@@ -28,6 +28,7 @@ const ICONS: Record<"book" | "coffee" | "utensils", string> = {
 
 const STUDY_LABEL_ZOOM = 16.4;
 const EAT_LABEL_ZOOM = 16.5;
+const DIRECTORY_ZOOM = 16.9;
 const studyCodes = new Set(
   PIN_GROUPS.filter((g) => g.kind === "study" && g.places.some((p) => p.type !== "building")).map(
     (g) => g.buildingCode
@@ -139,6 +140,7 @@ export function MapView() {
       const c = map.getContainer();
       c.classList.toggle("uq-show-labels", z >= STUDY_LABEL_ZOOM);
       c.classList.toggle("uq-show-eat-labels", z >= EAT_LABEL_ZOOM);
+      c.classList.toggle("uq-show-directory", z >= DIRECTORY_ZOOM);
     };
     map.on("zoom", updateZoomClasses);
     map.on("zoomend", updateZoomClasses);
@@ -255,7 +257,7 @@ export function MapView() {
     const el = map.getContainer();
     let lastSync = -Infinity;
     let lastBand = -1;
-    const band = () => (map.getZoom() >= 17 ? 2 : map.getZoom() >= STUDY_LABEL_ZOOM - 0.25 ? 1 : 0);
+    const band = () => (map.getZoom() >= 17 ? 2 : map.getZoom() >= DIRECTORY_ZOOM - 0.2 ? 1 : 0);
     const sync = () => {
       lastSync = performance.now();
       lastBand = band();
@@ -298,6 +300,18 @@ export function MapView() {
         if (!kept.has(key)) {
           entry.marker.remove();
           markers.delete(key);
+        }
+      }
+      // Reserve the name above study pins first. In dense blocks keep neighbouring
+      // directory badges clickable, then reveal their full names as space opens up.
+      const reserved = visiblePins.filter((p) => !p.directory && p.g.kind === "study");
+      const crowded = new Set<string>();
+      if (map.getZoom() < 18.1) {
+        for (const item of visiblePins) {
+          if (!item.directory) continue;
+          if (reserved.some((p) => Math.abs(p.x - item.x) < 145 && Math.abs(p.y - item.y) < 61))
+            crowded.add(item.g.key);
+          else reserved.push(item);
         }
       }
       for (const { g, visible, selected, directory, visited, hasEvent, free, offset, ids } of visiblePins) {
@@ -352,6 +366,7 @@ export function MapView() {
           visible.length,
           selected,
           directory,
+          crowded.has(g.key),
           visited,
           hasEvent,
           free,
@@ -363,6 +378,7 @@ export function MapView() {
         root.dataset.ids = ids.join(",");
         root.classList.toggle("cluster", cluster);
         root.classList.toggle("directory", directory);
+        root.classList.toggle("compact-name", crowded.has(g.key));
         root.classList.toggle("offset-food", offset);
         renderPin(root, g, { visible, selected: !rooms && selected, visited, hasEvent });
         if (free > 0) {
@@ -486,7 +502,8 @@ export function MapView() {
       center: [flyTo.lng, flyTo.lat],
       zoom: flyTo.zoom ?? map.getZoom(),
       duration: reduce ? 0 : 650,
-      retainPadding: false,
+      // Keep the visible centre as the pivot for subsequent +/- zoom gestures.
+      retainPadding: true,
       essential: true,
       padding,
     });

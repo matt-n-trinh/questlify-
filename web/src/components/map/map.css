@@ -144,8 +144,9 @@
 }
 .uq-pin.directory { visibility: hidden; transition: visibility 0s 180ms; }
 .uq-pin.directory .uq-pin-inner { opacity: 0; }
-.uq-show-labels .uq-pin.directory { visibility: visible; transition-delay: 0s; }
-.uq-show-labels .uq-pin.directory .uq-pin-inner { opacity: 1; }
+.uq-show-directory .uq-pin.directory { visibility: visible; transition-delay: 0s; }
+.uq-show-directory .uq-pin.directory .uq-pin-inner { opacity: 1; }
+.uq-pin.study.compact-name:not(:hover):not(:focus-visible) .uq-pin-label { opacity: 0; }
 .uq-pin.study:hover, .uq-pin.study:focus-visible { z-index: 4; }
 .uq-pin.offset-food .uq-pin-inner { translate: 29px 17px; }
 .uq-pin.cluster .uq-pin-count { display: none; }
